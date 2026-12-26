@@ -218,6 +218,7 @@ async function scanMultiChain() {
     showStatus('Hubungkan wallet terlebih dahulu.', true);
     return;
   }
+  const scanAccount=currentAccount;
 
   const btn = document.getElementById('scanChainsBtn');
   const status = document.getElementById('multiChainStatus');
@@ -249,7 +250,7 @@ async function scanMultiChain() {
 
   await Promise.all(rows.map(async item => {
     try {
-      const balance = await rpcBalance(item.chain, currentAccount);
+      const balance = await rpcBalance(item.chain, scanAccount);
       item.value.textContent = balance + ' ' + item.chain.symbol;
       success++;
     } catch (error) {
@@ -258,6 +259,11 @@ async function scanMultiChain() {
     }
   }));
 
+  if(currentAccount!==scanAccount){
+    status.textContent='Akun wallet berubah saat pemeriksaan. Jalankan ulang untuk akun terbaru.';
+    btn.disabled=!currentAccount;
+    return;
+  }
   status.textContent = success + ' dari 6 jaringan berhasil diperiksa.';
   btn.disabled = !currentAccount;
 }
@@ -336,6 +342,7 @@ async function scanTokens() {
     showStatus('Hubungkan wallet terlebih dahulu.', true);
     return;
   }
+  const scanAccount=currentAccount;
 
   const btn = document.getElementById('scanTokensBtn');
   const status = document.getElementById('tokenStatus');
@@ -367,7 +374,7 @@ async function scanTokens() {
 
   await Promise.all(rows.map(async item => {
     try {
-      const amount = await readTokenBalance(item.token, currentAccount);
+      const amount = await readTokenBalance(item.token, scanAccount);
       item.value.textContent = amount + ' ' + item.token.symbol;
       success++;
     } catch (error) {
@@ -376,6 +383,11 @@ async function scanTokens() {
     }
   }));
 
+  if(currentAccount!==scanAccount){
+    status.textContent='Akun wallet berubah saat pemeriksaan. Jalankan ulang untuk akun terbaru.';
+    btn.disabled=!currentAccount;
+    return;
+  }
   status.textContent = success + ' dari 12 kontrak berhasil dibaca.';
   btn.disabled = !currentAccount;
 }
