@@ -546,7 +546,7 @@ function readLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key
 function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
 let watchlist=readLocal(STORAGE_KEYS.watch,[]);if(!Array.isArray(watchlist))watchlist=[];watchlist=watchlist.filter(id=>ASSETS.some(a=>a.id===id));
 let priceAlerts=readLocal(STORAGE_KEYS.alerts,[]);if(!Array.isArray(priceAlerts))priceAlerts=[];priceAlerts=priceAlerts.filter(a=>a&&ASSETS.some(x=>x.id===a.asset)&&Number.isFinite(Number(a.target))&&Number(a.target)>0&&(a.condition==='above'||a.condition==='below'));
-let signalHistory=readLocal(STORAGE_KEYS.history,[]);if(!Array.isArray(signalHistory))signalHistory=[];signalHistory=signalHistory.filter(x=>x&&typeof x.name==='string'&&typeof x.time==='string'&&['BUY','SELL','HOLD'].includes(x.signal)).slice(0,50);
+let signalHistory=readLocal(STORAGE_KEYS.history,[]);if(!Array.isArray(signalHistory))signalHistory=[];let historyLabelsMigrated=false;signalHistory=signalHistory.map(x=>{if(!x||typeof x!=='object')return x;if(x.outcome==='BERHASIL'){x.outcome='SUCCESSFUL';historyLabelsMigrated=true;}else if(x.outcome==='TIDAK BERHASIL'){x.outcome='UNSUCCESSFUL';historyLabelsMigrated=true;}else if(x.outcome==='IMPAS'){x.outcome='BREAK-EVEN';historyLabelsMigrated=true;}return x;});signalHistory=signalHistory.filter(x=>x&&typeof x.name==='string'&&typeof x.time==='string'&&['BUY','SELL','HOLD'].includes(x.signal)).slice(0,50);if(historyLabelsMigrated)writeLocal(STORAGE_KEYS.history,signalHistory);
 let marketThreshold=Number(readLocal(STORAGE_KEYS.threshold,5))||5;
 let lastMarketSnapshot=Object.create(null);
 function initTradeExtras(){
