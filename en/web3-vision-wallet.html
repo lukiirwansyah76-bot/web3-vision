@@ -117,7 +117,7 @@ async function readWallet(){
   provider.request({method:'eth_getBalance',params:[account,'latest']})
  ]);
  if(currentAccount!==account)return;
- const network=networks[chainId]||['Network tidak dikenal ('+chainId+')','ETH'];
+ const network=networks[chainId]||['Unknown network ('+chainId+')','ETH'];
  document.getElementById('connection').textContent='Connected';
  document.getElementById('address').textContent=shortAddress(currentAccount);
  document.getElementById('address').title=currentAccount;
