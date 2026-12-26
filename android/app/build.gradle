@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.luki.web3vision'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.luki.web3vision'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+}
