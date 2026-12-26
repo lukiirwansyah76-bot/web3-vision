@@ -17,11 +17,13 @@ https://github.com/lukiirwansyah76-bot/web3-vision
 - [x] Migrated all 32 original website files.
 - [x] Verified all 32 original standalone site files in the repository tree.
 - [x] Preserved 99 additional WEB3/blockchain source files under `legacy-web3/` for content review and consolidation.
-- [x] Preserved the LUKI AIRDROP module under `airdrop-system/` (10 files including its README) and the separate legacy Worker/D1 source under `backend/legacy-web3-airdrop/` (3 files).
+- [x] Migrated a dedicated WEB3 Academy: landing page, advanced Solidity/EVM lessons, interactive lab, progress script, and Indonesian/English lesson routes.
+- [x] Preserved three Academy source-generation scripts under `scripts/legacy-academy/`.
+- [x] Preserved the LUKI AIRDROP module under `airdrop-system/` and the separate legacy Worker/D1 source under `backend/legacy-web3-airdrop/`.
 - [x] Enabled GitHub Pages; the Pages build/deployment workflow completed successfully.
 - [x] Added canonical URLs to all 23 indexable HTML pages.
-- [x] Added a sitemap containing 23 indexable pages.
-- [x] Added robots.txt and excluded draft backend, legacy WEB3 archive, and airdrop-system folders from crawling.
+- [x] Added a sitemap containing 28 indexable pages, including WEB3 Academy routes.
+- [x] Added robots.txt and excluded draft backend, legacy WEB3 archive, airdrop-system, and archived build scripts from crawling.
 - [x] Kept LDV Pusat production repository and its main branch untouched.
 - [ ] Verify the rendered site in a real browser and test mobile behavior.
 - [ ] Submit the sitemap to Google Search Console after confirming the public URL.
