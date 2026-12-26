@@ -158,6 +158,18 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 }
 
 
-/* Homepage launcher: lift the LDV Digital World orb closer to the market snapshot */
-#ldv-world-launcher.ldvw-inline-launcher{margin-top:-30px!important}
-@media(max-width:480px){#ldv-world-launcher.ldvw-inline-launcher{margin-top:-34px!important}}
+
+
+/* Homepage: visibly lift the injected LDV Digital World launcher */
+#ldv-world-launcher.ldvw-inline-launcher{
+  position:relative!important;
+  top:-54px!important;
+  margin-top:0!important;
+  margin-bottom:-54px!important;
+}
+@media(max-width:480px){
+  #ldv-world-launcher.ldvw-inline-launcher{
+    top:-62px!important;
+    margin-bottom:-62px!important;
+  }
+}
