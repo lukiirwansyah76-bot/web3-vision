@@ -20,20 +20,10 @@ public class MainActivity extends Activity {
     private void applyAndroidLayout(WebView view) {
         // APK-only responsive corrections. Keep the website files untouched.
         String css = "html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
-            "small,figcaption,.eyebrow,.market-live,.market-updated,.market-preview-note," +
-            ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:12px!important;line-height:1.45!important}" +
-            "label,th,td{font-size:13px!important;line-height:1.5!important}" +
+            // Let the website's own responsive stylesheet control articles, cards, tables and typography.
+            ".site-header nav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:7px 9px!important}" +
+            ".site-header nav a{font-size:inherit!important;line-height:1.35!important;white-space:normal!important;min-height:34px!important;padding:7px 9px!important;flex:0 1 auto!important}" +
             "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
-            ".site-header{gap:8px!important}.site-header nav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;gap:4px 5px!important;padding:2px 0 4px!important;scrollbar-width:none!important}.site-header nav a{font-size:10px!important;line-height:1.15!important;min-height:28px!important;padding:4px 6px!important;white-space:nowrap!important;flex:0 0 auto!important}"+"#explore .grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}#explore .grid>.feature{min-width:0!important;min-height:0!important;padding:10px 8px!important;border-radius:10px!important}#explore .grid>.feature h3{font-size:12px!important;line-height:1.25!important;overflow-wrap:anywhere!important}#explore .grid>.feature p{font-size:10px!important;line-height:1.4!important}#explore .grid>.feature .number{font-size:10px!important}#explore .grid>.feature .module-link{font-size:10px!important;line-height:1.3!important;overflow-wrap:anywhere!important}"+
-            "@media(max-width:600px){" +
-            "h1,.page-title,.hero-title{font-size:clamp(26px,7vw,34px)!important;line-height:1.15!important}" +
-            "h2,.section-title,.section-heading h2{font-size:clamp(22px,5.8vw,28px)!important;line-height:1.25!important}" +
-            "h3,.card h3,.feature h3,.tool-card h3{font-size:clamp(17px,4.4vw,21px)!important;line-height:1.3!important}" +
-            "small,figcaption,.eyebrow,.market-live,.market-updated,.market-preview-note," +
-            ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:11px!important}" +
-            "label,th,td{font-size:12px!important}" +
-            "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
-            "}" +
             "#ldv-world-launcher.ldvw-global-launcher{box-sizing:border-box!important;width:60px!important;height:60px!important;min-height:60px!important;padding:0!important;gap:0!important;border-radius:50%!important;overflow:hidden!important;justify-content:center!important;align-items:center!important}" +
             "#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{width:56px!important;height:56px!important;flex:0 0 56px!important}" +
             "#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap>.ldvw-orb{width:42px!important;height:42px!important}" +
