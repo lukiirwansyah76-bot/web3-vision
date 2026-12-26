@@ -54,7 +54,11 @@ jobs:
               'web3-vision-wallet.html',
               'web3-activity-center.html',
               'web3-directory.html',
-              'en/web3-tools.html'
+              'en/web3-tools.html',
+              'about.html',
+              'academy-advanced.html',
+              'academy-lab.html',
+              'airdrop-radar.html'
             ];
             const results = [];
             for (const path of pages) {
