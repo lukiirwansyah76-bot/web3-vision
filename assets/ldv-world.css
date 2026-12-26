@@ -33,3 +33,27 @@
 #ldv-world-launcher.ldvw-inline-launcher .ldvw-orb{width:116px;height:116px;box-shadow:inset -12px -8px 18px #020c24,inset 5px 5px 14px #a7f6ff99,0 0 30px #3dc5e977}
 #ldv-world-launcher.ldvw-inline-launcher .ldvw-launcher-label strong{font-size:18px}
 @media(max-width:480px){#ldv-world-launcher.ldvw-global-launcher{right:10px;top:max(10px,env(safe-area-inset-top))}#ldv-world-launcher.ldvw-inline-launcher{width:94vw;gap:16px;padding:12px 18px 12px 12px;min-height:116px}#ldv-world-launcher.ldvw-inline-launcher .ldvw-orb{width:96px;height:96px}#ldv-world-launcher.ldvw-inline-launcher .ldvw-launcher-label strong{font-size:16px}#ldv-world-launcher.ldvw-inline-launcher .ldvw-launcher-label small{font-size:11px}.ldvw-dialog{padding:18px}.ldvw-head{padding-bottom:16px}}
+
+/* Global WEB3 heading readability — loaded directly by every page */
+h1,.hero h1,.page-title,.hero-title{
+ color:#65e4f4!important;
+ font-size:clamp(2.15rem,5.8vw,3.65rem)!important;
+ line-height:1.12!important;font-weight:850!important;text-wrap:balance;
+}
+h2,.section-heading h2,.section-title{
+ color:#ffd477!important;
+ font-size:clamp(1.7rem,4.2vw,2.55rem)!important;
+ line-height:1.2!important;font-weight:800!important;text-wrap:balance;
+}
+h3,.feature h3,.card h3,.tool-card h3{
+ color:#7ee6b2!important;
+ font-size:clamp(1.25rem,2.8vw,1.65rem)!important;
+ line-height:1.3!important;font-weight:780!important;text-wrap:balance;
+}
+h4,.subheading{color:#c6a7ff!important;font-size:clamp(1.08rem,2.2vw,1.3rem)!important;line-height:1.35!important;font-weight:750!important}
+article h2,.module-card h2,.guide-card h2{color:#ffad9b!important}
+@media(max-width:600px){
+ h1,.hero h1,.page-title,.hero-title{font-size:clamp(2rem,8vw,2.75rem)!important}
+ h2,.section-heading h2,.section-title{font-size:clamp(1.55rem,6vw,2rem)!important}
+ h3,.feature h3,.card h3,.tool-card h3{font-size:clamp(1.2rem,4.8vw,1.45rem)!important}
+}
