@@ -3,13 +3,16 @@ package com.luki.web3vision;
 import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
+import android.view.ViewGroup;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 public class MainActivity extends Activity {
     private WebView webView;
+    private SwipeRefreshLayout refreshLayout;
     private static final String HOME_URL =
         "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
@@ -19,6 +22,8 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.rgb(24, 39, 43));
         getWindow().setNavigationBarColor(Color.rgb(24, 39, 43));
 
+        refreshLayout = new SwipeRefreshLayout(this);
+        refreshLayout.setColorSchemeColors(Color.rgb(0, 190, 170), Color.rgb(80, 190, 255));
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(24, 39, 43));
 
@@ -39,9 +44,27 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                refreshLayout.setRefreshing(false);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, android.webkit.WebResourceRequest request,
+                                        android.webkit.WebResourceError error) {
+                if (request.isForMainFrame()) refreshLayout.setRefreshing(false);
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient());
-        setContentView(webView);
+
+        refreshLayout.addView(webView, new ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+        refreshLayout.setOnRefreshListener(() -> webView.reload());
+        refreshLayout.setOnChildScrollUpCallback((parent, child) -> webView.getScrollY() > 0);
+        setContentView(refreshLayout);
 
         if (savedInstanceState == null) {
             webView.loadUrl(HOME_URL);
