@@ -54,12 +54,22 @@ small{color:#a9c4d8}
 <li><b>Array:</b> menyimpan kumpulan elemen.</li>
 </ul>
 <h3>Contoh Mapping</h3>
-<pre><code>mapping(address =&gt; uint256) public balances;
+<pre><code>address public immutable owner;
+mapping(address =&gt; uint256) public balances;
 
-function setBalance(uint256 amount) public {
+constructor() {
+    owner = msg.sender;
+}
+
+modifier onlyOwner() {
+    require(msg.sender == owner, "Not owner");
+    _;
+}
+
+function setBalance(uint256 amount) external onlyOwner {
     balances[msg.sender] = amount;
 }</code></pre>
-<p>Contoh ini hanya untuk pembelajaran, bukan sistem saldo token siap produksi.</p>
+<p>Contoh ini menunjukkan pemeriksaan akses dasar. Fungsi hanya dapat dipanggil oleh alamat yang tercatat sebagai owner saat deployment. Ini bukan sistem saldo token siap produksi; desain akses dan logika bisnis tetap perlu diuji.</p>
 <h3>Access Control</h3>
 <p>Gunakan pembatasan akses seperti pola onlyOwner untuk fungsi administratif. Hak akses harus dirancang dan diuji dengan benar.</p>
 <button onclick="done(0)">Tandai Modul 1 Selesai</button>
