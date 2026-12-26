@@ -8,7 +8,7 @@ https://github.com/lukiirwansyah76-bot/web3-vision
 - Independent homepage: `index.html`
 - `assets/` — isolated CSS and brand icon.
 - Root HTML pages — market, tools, wallet, activity, ecosystem, security, airdrop, directory, community and policy modules.
-- `learn/` — six learning guides.
+- `learn/` — nine focused learning guides covering Web3 fundamentals, blockchain, DeFi, smart contracts, wallet security, airdrops, NFT, identity and Web3 gaming.
 - `backend/` — draft Worker, D1 schema and deployment notes.
 - `sitemap.xml` and `robots.txt` — standalone crawl configuration.
 
@@ -21,11 +21,13 @@ https://github.com/lukiirwansyah76-bot/web3-vision
 - [x] Preserved three Academy source-generation scripts under `scripts/legacy-academy/`.
 - [x] Preserved the LUKI AIRDROP module under `airdrop-system/` and the separate legacy Worker/D1 source under `backend/legacy-web3-airdrop/`.
 - [x] Enabled GitHub Pages; the Pages build/deployment workflow completed successfully.
-- [x] Added canonical URLs to all 23 indexable HTML pages.
-- [x] Added a sitemap containing 28 indexable pages, including WEB3 Academy routes.
+- [x] Added canonical URLs to all 31 indexable HTML pages.
+- [x] Added a sitemap containing 31 indexable pages, including WEB3 Academy and focused NFT, identity and Web3 gaming guides.
 - [x] Added robots.txt and excluded draft backend, legacy WEB3 archive, airdrop-system, and archived build scripts from crawling.
 - [x] Kept LDV Pusat production repository and its main branch untouched.
 - [ ] Verify the rendered site in a real browser and test mobile behavior.
+- [x] Audited 30 public HTML pages: 356 local href/src references resolved to files in the repository.
+- [x] Cleaned legacy navigation labels and consolidated archive topics into dedicated learning guides.
 - [ ] Submit the sitemap to Google Search Console after confirming the public URL.
 - [ ] Test external data dependencies (CoinGecko, TradingView, public RPC and wallet provider) on the published host.
 - [ ] Configure a dedicated D1 database, final CORS origin, Worker secrets and rate limiting before enabling Airdrop submissions.
