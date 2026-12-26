@@ -175,15 +175,10 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 }
 
 
-/* Move the globe element itself; avoid transform overrides from launcher styles */
+/* Keep globe fully inside its launcher box */
 #ldv-world-launcher.ldvw-inline-launcher > .ldvw-orb{
   position:relative!important;
-  top:-28px!important;
+  top:0!important;
   transform:none!important;
   flex-shrink:0!important;
-}
-@media(max-width:480px){
-  #ldv-world-launcher.ldvw-inline-launcher > .ldvw-orb{
-    top:-30px!important;
-  }
 }
