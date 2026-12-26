@@ -22,6 +22,8 @@ small{color:#a9c4d8}
 <main>
 <section class="panel"><h2>1. Latihan Mapping dan Saldo</h2><p>Mapping menyimpan pasangan alamat dan saldo. Coba ubah saldo Alice sebagai pemilik kontrak.</p>
 <p>Owner account: <code>0xOWNER</code></p>
+<label>Akun pemanggil simulasi<br><select id="caller"><option value="OWNER">0xOWNER (owner)</option><option value="OTHER">0xOTHER (bukan owner)</option></select></label>
+<p><small>Lab memeragakan pemeriksaan akses sederhana berdasarkan pilihan akun. Ini simulasi JavaScript, bukan kontrol akses blockchain.</small></p>
 <label>Saldo baru Alice<br><input id="newBalance" type="number" min="0" value="100"></label>
 <button id="setBalance">Atur saldo (onlyOwner)</button><div class="output" id="balances">Alice: 100
 Bob: 50</div></section>
@@ -123,6 +125,10 @@ function render(){
 }
 
 el("setBalance").onclick=()=>{
+ if(el("caller").value!=="OWNER"){
+  log("Ditolak: hanya 0xOWNER yang boleh mengubah saldo pada simulasi ini.");
+  return;
+ }
  const n=Number(el("newBalance").value);
  if(!Number.isFinite(n)||n<0){
   log("Ditolak: masukkan saldo valid.");
@@ -170,6 +176,7 @@ el("check").onclick=()=>{
 
 el("reset").onclick=()=>{
  balances={...initial};
+ el("caller").value="OWNER";
  quizResult="";
  quizPassed=false;
  el("newBalance").value=100;
