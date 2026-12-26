@@ -18,12 +18,15 @@ public class MainActivity extends Activity {
         "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
     private void applyAndroidLayout(WebView view) {
-        // Preserve the website's own responsive design. Only retain the requested
-        // two-column layout for the four main homepage feature cards on phones.
-        String css = "@media(max-width:700px){#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#explore .feature{min-width:0!important;padding:16px!important}#explore .feature h3{font-size:15px!important;line-height:1.3!important}#explore .feature p{font-size:13px!important;line-height:1.5!important}}";
+        // Preserve the website's native typography and globe positioning.
+        // Only keep the requested two-column homepage feature grid on phones.
+        String css = "@media(max-width:700px){" +
+            "#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}" +
+            "#explore .feature{min-width:0!important;padding:14px!important;min-height:0!important}" +
+            "}";
         String js = "(function(){var s=document.getElementById('web3-android-layout');" +
             "if(!s){s=document.createElement('style');s.id='web3-android-layout';" +
-            "document.head.appendChild(s);}s.textContent=" + JSONObject.quote(css) + ";})();";
+            "document.head.appendChild(s);}s.textContent=" + org.json.JSONObject.quote(css) + ";})();";
         view.evaluateJavascript(js, null);
     }
 
