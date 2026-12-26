@@ -175,8 +175,8 @@ const answers=[1,0,2,0,1],explanations=[
 "A dApp must never request a seed phrase. It gives control of wallet assets to whoever possesses it."
 ];let score=0,details="";
 answers.forEach((a,i)=>{const v=document.querySelector('input[name="q'+i+'"]:checked'),ok=!!v&&Number(v.value)===a;if(ok)score++;details+="<p>"+(i+1)+". "+(ok?"Correct. ":"Review this answer. ")+explanations[i]+"</p>"});
-const d=data();if(score>=4)d.passed=true;save(d);
-document.getElementById("result").innerHTML="<b>Score: "+score+"/5 — "+(score>=4?"PASSED! Advanced progress saved.":"Not passed. Review the lessons and try again.")+"</b>"+details;render();
+const d=data();if(score>=4)d.passed=true;const saved=save(d);
+document.getElementById("result").innerHTML="<b>Score: "+score+"/5 — "+(score>=4?(saved?"PASSED! Advanced progress saved.":"PASSED, but progress could not be saved in this browser."):"Not passed. Review the lessons and try again.")+"</b>"+details;render();
 }render();
 </script>
 <style id="web3-language-style">
