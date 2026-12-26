@@ -8,6 +8,10 @@
   <title>WEB3 VISION — Blockchain & Web3, Made Practical</title>
   <link rel="icon" href="assets/web3-vision-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/web3.css">
+<style id="premium-market-preview">
+.market-preview{padding:8px 0 58px}.market-preview-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:18px}.market-preview-head h2{font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.15;margin:7px 0 8px;color:#f5fafb}.market-preview-head p:not(.eyebrow){margin:0;color:#d5e1e4;max-width:560px}.market-cta{white-space:nowrap;text-decoration:none;color:#17272b;background:linear-gradient(120deg,#e9c77b,#f4dfaa);padding:12px 17px;border-radius:10px;font-weight:800;border:1px solid #f7dfa5}.market-preview-card{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.7fr);gap:24px;padding:24px;border:1px solid #587078;border-radius:20px;background:linear-gradient(135deg,#2a4145,#223438 58%,#1c3034);box-shadow:0 16px 40px #07131655}.market-preview-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.market-live{font-size:12px;letter-spacing:.13em;color:#b9d8d2;font-weight:800}.market-live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#49d6a4;margin-right:7px;box-shadow:0 0 12px #49d6a4}.market-asset{display:flex;align-items:center;gap:12px;margin:20px 0 12px}.market-coin-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8b95e;color:#35280e;font-size:25px;font-weight:900}.market-asset strong{display:block;font-size:18px;color:#fff}.market-asset small{display:block;color:#c6d6da;font-size:13px}.market-price{font-size:clamp(1.65rem,3vw,2.15rem);line-height:1.2;color:#fff;overflow-wrap:anywhere}.market-change{margin-top:8px;font-size:15px;font-weight:800;color:#d5e1e4}.market-change.up{color:#6be0b3}.market-change.down{color:#ff9b9b}.market-updated{margin-top:14px;color:#c6d6da;font-size:12px}.market-preview-chart{min-width:0;display:flex;flex-direction:column;justify-content:center}.chart-label,.chart-foot{display:flex;justify-content:space-between;gap:10px;color:#c6d6da;font-size:11px;letter-spacing:.08em}.chart-foot{font-size:11px;letter-spacing:0;margin-top:7px}.market-preview-chart svg{width:100%;height:170px;display:block;overflow:visible}.market-preview-note{font-size:12px!important;color:#c6d6da!important;margin:10px 2px 0}.market-preview-note.error{color:#ffb4a9!important}@media(max-width:700px){.market-preview{padding:0 0 42px}.market-preview-head{align-items:flex-start;flex-direction:column;gap:14px}.market-cta{padding:11px 14px}.market-preview-card{grid-template-columns:1fr;gap:14px;padding:19px;border-radius:16px}.market-asset{margin:13px 0 9px}.market-preview-chart svg{height:140px}.chart-foot{font-size:10px}}
+</style>
+
 <style>.module-link{display:block;width:fit-content;margin-top:12px;color:#65d9f2;font-weight:700;text-decoration:none}.module-link:hover{text-decoration:underline}</style>
   <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision/index.html">
   <link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/web3-vision/index.html">
@@ -57,6 +61,28 @@
       <p class="parent-note">An independent platform by LUKI DIGITAL VISION.</p>
     </section>
 
+    <section class="market-preview" aria-labelledby="market-preview-title">
+      <div class="market-preview-head">
+        <div><p class="eyebrow">LIVE MARKET SNAPSHOT</p><h2 id="market-preview-title">Market at a glance</h2><p>Ringkasan pasar crypto dalam IDR. Buka dashboard Trade untuk grafik dan analisis lengkap.</p></div>
+        <a class="market-cta" href="web3-vision-trade.html">Explore full market <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="market-preview-card">
+        <div class="market-preview-info">
+          <span class="market-live"><i></i> MARKET DATA</span>
+          <div class="market-asset"><span class="market-coin-mark">₿</span><div><strong>Bitcoin</strong><small>BTC / IDR</small></div></div>
+          <strong class="market-price" id="homeBtcPrice">Memuat harga…</strong>
+          <span class="market-change" id="homeBtcChange">Mengambil kuotasi terbaru</span>
+          <small class="market-updated" id="homeMarketUpdated">Sumber: CoinGecko</small>
+        </div>
+        <div class="market-preview-chart">
+          <div class="chart-label"><span>BTC · 7 DAY TREND</span><span>IDR</span></div>
+          <svg id="homeBtcChart" viewBox="0 0 640 190" role="img" aria-label="Grafik tren harga Bitcoin tujuh hari" preserveAspectRatio="none"><text x="320" y="98" text-anchor="middle" fill="#b8c9ce" font-size="14">Menyiapkan grafik pasar…</text></svg>
+          <div class="chart-foot"><span>7 hari terakhir</span><span>Data indikatif · bukan harga eksekusi</span></div>
+        </div>
+      </div>
+      <p class="market-preview-note" id="homeMarketStatus" aria-live="polite">Menghubungkan ke sumber data pasar…</p>
+    </section>
+
     <section class="section" id="explore">
       <div class="section-heading"><p class="eyebrow">PLATFORM</p><h2>Explore WEB3 VISION</h2><p>Pilih salah satu modul yang sudah dipindahkan ke ruang WEB3 VISION mandiri.</p></div>
       <div class="grid">
@@ -78,5 +104,41 @@
 
   <footer><span>© <span id="year">2026</span> WEB3 VISION</span><span>Independent platform · LUKI DIGITAL VISION</span><nav aria-label="Informasi dan kebijakan"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="editorial-policy.html">Editorial Policy</a> · <a href="terms.html">Terms of Use</a></nav></footer>
 <script src="https://lukiirwansyah76-bot.github.io/web3-vision/assets/ldv-world.js?v=20261227-size2" defer></script>
+<script>
+(function(){
+ const priceEl=document.getElementById('homeBtcPrice'),changeEl=document.getElementById('homeBtcChange'),updatedEl=document.getElementById('homeMarketUpdated'),chart=document.getElementById('homeBtcChart'),status=document.getElementById('homeMarketStatus');
+ const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+ function draw(values,positive){
+  if(!Array.isArray(values)||values.length<2)throw new Error('Data grafik belum cukup');
+  const nums=values.map(Number).filter(Number.isFinite);if(nums.length<2)throw new Error('Data grafik tidak valid');
+  const min=Math.min(...nums),max=Math.max(...nums),range=max-min||1;
+  const points=nums.map((v,i)=>((i/(nums.length-1))*620+10).toFixed(1)+','+(170-((v-min)/range)*145-12).toFixed(1)).join(' ');
+  const color=positive?'#65dfb1':'#ff9d9d';
+  chart.innerHTML='<defs><linearGradient id="btcFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".28"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><polygon points="10,190 '+points+' 630,190" fill="url(#btcFill)"/><polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+ }
+ async function load(){
+  try{
+   const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=idr&ids=bitcoin&order=market_cap_desc&per_page=1&page=1&sparkline=true&price_change_percentage=24h';
+   const response=await fetch(url,{headers:{accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw new Error('Sumber data merespons '+response.status);
+   const data=await response.json(),coin=Array.isArray(data)&&data[0];
+   if(!coin||!Number.isFinite(Number(coin.current_price))||!coin.last_updated)throw new Error('Kuotasi valid belum tersedia');
+   const change=Number(coin.price_change_percentage_24h),positive=Number.isFinite(change)&&change>=0;
+   priceEl.textContent=fmt(Number(coin.current_price));
+   changeEl.textContent=Number.isFinite(change)?(positive?'+':'')+change.toFixed(2)+'% · 24 jam':'Perubahan 24 jam belum tersedia';
+   changeEl.className='market-change '+(Number.isFinite(change)?(positive?'up':'down'):'');
+   updatedEl.textContent='Update '+new Date(coin.last_updated).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+   draw(coin.sparkline_in_7d&&coin.sparkline_in_7d.price,positive);
+   status.textContent='Kuotasi dan tren 7 hari dari CoinGecko. Diperbarui saat halaman dibuka.';
+  }catch(error){
+   priceEl.textContent='Belum tersedia';changeEl.textContent='Harga sementara tidak dapat dimuat';changeEl.className='market-change';
+   chart.innerHTML='<text x="320" y="98" text-anchor="middle" fill="#d5e1e4" font-size="14">Grafik sementara tidak tersedia</text>';
+   status.textContent='Data market gagal dimuat. Silakan buka Trade untuk mencoba kembali.';status.className='market-preview-note error';
+  }
+ }
+ load();
+})();
+</script>
+
 </body>
 </html>
