@@ -31,10 +31,10 @@
   <meta name="twitter:title" content="WEB3 VISION — Blockchain & Web3, Made Practical">
   <meta name="twitter:description" content="WEB3 VISION — pusat belajar, eksplorasi, dan alat praktis blockchain dan Web3.">
 <style id="a11y-skip-link">.skip-link{position:fixed;top:0;left:0;z-index:99999;transform:translateY(-150%);padding:12px 16px;background:#fff;color:#111;border:2px solid #111;border-radius:8px;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none}.skip-link:focus,.skip-link:focus-visible{transform:translateY(8px);left:8px;outline:3px solid #f0b429;outline-offset:2px}</style>
-<link rel="stylesheet" href="https://lukiirwansyah76-bot.github.io/web3-vision/assets/ldv-world.css?v=20261227-heading-down8">
+<link rel="stylesheet" href="https://lukiirwansyah76-bot.github.io/web3-vision/assets/ldv-world.css?v=20261227-mobile-fix1">
 <style id="premium-home-layout">
 .site-header{max-width:1240px;padding:18px clamp(16px,3vw,32px);gap:24px}
-.site-header nav{align-items:center;gap:8px 10px}
+.site-header nav{align-items:center;justify-content:flex-end;flex-wrap:wrap;min-width:0;gap:8px 10px}
 .site-header nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border:1px solid transparent;border-radius:9px;color:#d5e1e4;font-size:13px;font-weight:650;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
 .site-header nav a:hover,.site-header nav a:focus-visible{background:#30474b;border-color:#668087;color:#fff;outline:none}
 .brand strong{font-size:1rem;letter-spacing:.14em}
@@ -59,8 +59,8 @@ main{max-width:1240px}
 .principles>p:last-child{color:#d5e1e4}
 @media(max-width:700px){
  .site-header{padding:14px 16px;gap:12px;overflow:hidden}
- .site-header nav{width:100%;max-width:100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:7px;padding:2px 0 8px;scrollbar-width:thin;scrollbar-color:#668087 transparent;-webkit-overflow-scrolling:touch}
- .site-header nav a{flex:0 0 auto;min-height:36px;padding:8px 11px;background:#26383c;border-color:#587078;font-size:13px}
+ .site-header nav{width:100%;max-width:100%;flex-wrap:wrap;justify-content:flex-start;overflow:visible;gap:7px;padding:2px 0 8px}
+ .site-header nav a{flex:0 1 auto;white-space:normal;text-align:center;min-height:36px;padding:8px 10px;background:#26383c;border-color:#587078;font-size:12px}
  .brand strong{font-size:15px}
  .brand small{font-size:10px}
  main{padding-left:17px;padding-right:17px}
@@ -101,17 +101,23 @@ main{max-width:1240px}
 
 
 <style id="ldv-hero-globe-position-fix">
-/* Final override: keep the LDV globe beside the homepage hero heading */
-#home>.hero{position:relative!important;padding-right:196px!important}
-#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{position:absolute!important;left:auto!important;right:0!important;top:var(--ldvw-heading-center,90px)!important;width:164px!important;height:164px!important;min-height:164px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important}
-#ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:164px!important;height:164px!important;flex:0 0 164px!important}
-#ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:96px!important;height:96px!important}
+/* Keep the globe close to the heading without stealing the reading width */
+#home>.hero{position:relative!important;padding-right:190px!important}
+#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{position:absolute!important;left:auto!important;right:0!important;top:var(--ldvw-heading-center,90px)!important;width:156px!important;height:156px!important;min-height:156px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important}
+#ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:156px!important;height:156px!important;flex:0 0 156px!important}
+#ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:92px!important;height:92px!important}
 @media(max-width:700px){
- #home>.hero{padding:58px 17px 48px!important;padding-right:132px!important}
- #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--ldvw-heading-center,90px)!important;right:10px!important;width:108px!important;height:108px!important;min-height:108px!important;transform:translateY(-50%)!important}
- #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:108px!important;height:108px!important;flex:0 0 108px!important}
- #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:64px!important;height:64px!important}
- #ldv-world-launcher.ldvw-hero-launcher .ldvw-orb-ring{font-size:6.8px!important;letter-spacing:.65px!important}
+ #home>.hero{padding:58px 17px 48px!important;padding-right:104px!important}
+ #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--ldvw-heading-center,90px)!important;right:0!important;width:88px!important;height:88px!important;min-height:88px!important;transform:translateY(-50%)!important}
+ #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:88px!important;height:88px!important;flex:0 0 88px!important}
+ #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:52px!important;height:52px!important}
+ #ldv-world-launcher.ldvw-hero-launcher .ldvw-orb-ring{font-size:5.7px!important;letter-spacing:.45px!important}
+}
+@media(max-width:360px){
+ #home>.hero{padding-right:94px!important}
+ #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{width:80px!important;height:80px!important;min-height:80px!important}
+ #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:80px!important;height:80px!important;flex-basis:80px!important}
+ #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:46px!important;height:46px!important}
 }
 </style>
 </head>
