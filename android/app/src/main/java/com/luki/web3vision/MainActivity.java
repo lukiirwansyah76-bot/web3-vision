@@ -18,15 +18,36 @@ public class MainActivity extends Activity {
         "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
     private void applyAndroidLayout(WebView view) {
-        // Preserve the website's native typography and globe positioning.
-        // Only keep the requested two-column homepage feature grid on phones.
+        // APK-only responsive corrections. Keep the website files untouched.
         String css = "@media(max-width:700px){" +
             "#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}" +
             "#explore .feature{min-width:0!important;padding:14px!important;min-height:0!important}" +
+            "#explore .feature h3{font-size:16px!important;line-height:1.3!important}" +
+            "#explore .feature p{font-size:13px!important;line-height:1.5!important}" +
+            "main small,article small,main figcaption,article figcaption{font-size:12px!important;line-height:1.45!important}" +
+            "main label,article label{font-size:13px!important;line-height:1.5!important}" +
+            "main th,main td,article th,article td{font-size:13px!important;line-height:1.45!important}" +
             "}";
-        String js = "(function(){var s=document.getElementById('web3-android-layout');" +
-            "if(!s){s=document.createElement('style');s.id='web3-android-layout';" +
-            "document.head.appendChild(s);}s.textContent=" + org.json.JSONObject.quote(css) + ";})();";
+        String js = "(function(){" +
+            "var id='web3-android-layout',s=document.getElementById(id);" +
+            "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
+            "s.textContent=" + JSONObject.quote(css) + ";" +
+            "function alignGlobe(){" +
+            "var hero=document.querySelector('#home>.hero'),h=hero&&hero.querySelector('h1'),g=document.getElementById('ldv-world-launcher');" +
+            "if(!hero||!h||!g||!g.classList.contains('ldvw-hero-launcher'))return;" +
+            "var hr=hero.getBoundingClientRect(),r=h.getBoundingClientRect();" +
+            "var center=(r.top-hr.top)+r.height/2;" +
+            "hero.style.setProperty('--ldvw-heading-center',center+'px');" +
+            "}" +
+            "alignGlobe();" +
+            "if(!window.__web3AndroidLayoutBound){" +
+            "window.__web3AndroidLayoutBound=true;" +
+            "window.addEventListener('resize',alignGlobe,{passive:true});" +
+            "if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignGlobe);" +
+            "if(window.ResizeObserver){var hero=document.querySelector('#home>.hero'),h=hero&&hero.querySelector('h1');" +
+            "if(hero&&h){var ro=new ResizeObserver(alignGlobe);ro.observe(hero);ro.observe(h);}}" +
+            "}" +
+            "})();";
         view.evaluateJavascript(js, null);
     }
 
