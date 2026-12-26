@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WEB3 VISION WALLET - Hubungkan wallet Web3 eksternal dan lihat saldo blockchain dengan aman.">
-<title>WEB3 VISION WALLET | Wallet Connect</title>
+<meta name="description" content="WEB3 VISION Wallet: pembaca saldo publik non-custodial melalui provider wallet eksternal. Tidak menyimpan kunci atau mengirim transaksi.">
+<title>WEB3 VISION WALLET | Public Balance Reader</title>
 <style>
 :root{--bg:#071326;--panel:#0d1d35;--line:#1b3555;--cyan:#39dcff;--text:#eaf5ff;--muted:#91a9c4;--green:#32d69a;--red:#ff7185}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
@@ -37,9 +37,9 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 </header>
 <main>
  <section class="hero">
-  <div class="eyebrow">NON-CUSTODIAL WALLET CONNECTION</div>
+  <div class="eyebrow">READ-ONLY WALLET CONNECTION</div>
   <h1>Hubungkan Wallet Web3 Kamu</h1>
-  <p>Hubungkan wallet eksternal yang sudah kamu miliki untuk membaca alamat publik, jaringan blockchain, dan saldo aset native. Persetujuan koneksi dilakukan melalui aplikasi wallet kamu.</p>
+  <p>Hubungkan wallet eksternal untuk membagikan alamat publik melalui persetujuan aplikasi wallet. Halaman ini hanya meminta akses akun dan membaca data blockchain publik; halaman tidak menyimpan aset atau mengelola kunci wallet.</p>
   <div class="actions"><button id="connectBtn" onclick="connectWallet()">Hubungkan Wallet</button><button id="refreshBtn" onclick="refreshWallet()" disabled>Perbarui Saldo</button></div>
   <div id="status" aria-live="polite">Belum ada wallet yang terhubung.</div>
  </section>
@@ -53,24 +53,24 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 
 <section class="panel">
   <h2>Multi-Chain Portfolio</h2>
-  <p>Baca saldo native dari enam jaringan blockchain menggunakan alamat publik wallet yang terhubung.</p>
+  <p>Baca saldo native dari enam jaringan EVM menggunakan alamat publik yang dibagikan oleh wallet. Setiap jaringan diperiksa melalui RPC publik terpisah.</p>
   <button id="scanChainsBtn" onclick="scanMultiChain()" disabled>Periksa 6 Jaringan</button>
   <div id="multiChainStatus" role="status">Hubungkan wallet terlebih dahulu.</div>
   <div id="multiChainResults"></div>
-  <div class="notice">Pembacaan menggunakan RPC publik pihak ketiga. Saldo yang ditampilkan adalah saldo native, bukan nilai dalam USD. Ketersediaan RPC dapat berubah.</div>
+  <div class="notice">Pembacaan menggunakan RPC publik pihak ketiga tanpa mengirim transaksi. Saldo yang ditampilkan adalah saldo native, bukan nilai fiat atau nilai total portofolio. RPC dapat gagal, tertunda, atau memberikan data pada ketinggian blok yang berbeda.</div>
 </section>
 
 
 <section class="panel">
   <h2>Token Portfolio</h2>
-  <p>Periksa saldo USDT, USDC, dan USDT0 pada enam jaringan yang didukung.</p>
+  <p>Periksa saldo 12 kontrak stablecoin yang telah ditentukan pada enam jaringan. Hasil hanya mencakup kontrak dalam daftar ini, bukan seluruh token di wallet.</p>
   <button id="scanTokensBtn" onclick="scanTokens()" disabled>Periksa Saldo Token</button>
   <div id="tokenStatus" role="status">Hubungkan wallet terlebih dahulu.</div>
   <div id="tokenResults"></div>
-  <div class="notice">Saldo dibaca langsung melalui kontrak token pada jaringan masing-masing. Token dengan simbol sama belum tentu memiliki penerbit atau status yang sama.</div>
+  <div class="notice">Saldo dibaca melalui fungsi balanceOf pada alamat kontrak yang ditentukan di kode halaman. Label simbol tidak menjamin aset memiliki penerbit, dukungan, likuiditas, atau nilai yang sama. Hasil bukan daftar lengkap token dan belum dinilai dalam mata uang fiat.</div>
 </section>
 
-<div class="notice"><strong>Keamanan:</strong> WEB3 VISION WALLET pada tahap ini hanya membaca informasi publik melalui koneksi wallet. Kami tidak meminta atau menyimpan seed phrase, private key, password, maupun OTP. Tidak ada transaksi yang ditandatangani atau dikirim oleh halaman ini. Jangan pernah memasukkan seed phrase ke situs web.</div>
+<div class="notice"><strong>Batas keamanan:</strong> Halaman ini hanya meminta izin berbagi akun (eth_requestAccounts), lalu menjalankan permintaan baca seperti eth_chainId, eth_getBalance, dan eth_call melalui RPC. Halaman ini tidak meminta signature, tidak meminta persetujuan token, tidak membuat atau mengirim transaksi, dan tidak meminta atau menyimpan seed phrase, private key, password, maupun OTP. Tetap verifikasi domain dan permintaan koneksi di aplikasi wallet sebelum menyetujui.</div>
  <div class="notice">Jika tombol koneksi tidak menemukan wallet, buka halaman ini melalui browser bawaan aplikasi wallet yang mendukung Ethereum Provider, misalnya MetaMask. Browser biasa mungkin belum menyediakan koneksi wallet.</div>
 </main>
 <footer>© 2026 WEB3 VISION · Wallet connection tahap awal</footer>
@@ -149,9 +149,14 @@ async function connectWallet(){
 }
 async function handleAccountsChanged(accounts){
  currentAccount=accounts&&accounts.length?accounts[0]:null;
+ document.getElementById('multiChainResults').replaceChildren();
+ document.getElementById('tokenResults').replaceChildren();
+ document.getElementById('multiChainStatus').textContent='Akun berubah. Jalankan pemeriksaan ulang.';
+ document.getElementById('tokenStatus').textContent='Akun berubah. Jalankan pemeriksaan ulang.';
  if(currentAccount){
   document.getElementById('scanChainsBtn').disabled=false;
   document.getElementById('scanTokensBtn').disabled=false;
+  document.getElementById('connection').textContent='Memperbarui akun…';
   await readWallet().catch(e=>showStatus(e.message,true));
  }else{
   document.getElementById('connection').textContent='Tidak terhubung';
@@ -276,10 +281,10 @@ const tokenContracts = [
   {chain:'BNB Chain', symbol:'USDT (Peg)', decimals:18, address:'0x55d398326f99059fF775485246999027B3197955', rpc:'https://bsc-rpc.publicnode.com'},
   {chain:'BNB Chain', symbol:'USDC (Peg)', decimals:18, address:'0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d', rpc:'https://bsc-rpc.publicnode.com'},
 
-  {chain:'Polygon', symbol:'USDT0', decimals:6, address:'0xc2132D05D31c914a87C6611C10748AEb04B58e8F', rpc:'https://polygon-bor-rpc.publicnode.com'},
+  {chain:'Polygon', symbol:'USDT', decimals:6, address:'0xc2132D05D31c914a87C6611C10748AEb04B58e8F', rpc:'https://polygon-bor-rpc.publicnode.com'},
   {chain:'Polygon', symbol:'USDC', decimals:6, address:'0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359', rpc:'https://polygon-bor-rpc.publicnode.com'},
 
-  {chain:'Arbitrum', symbol:'USDT0', decimals:6, address:'0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+  {chain:'Arbitrum', symbol:'USDT', decimals:6, address:'0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9', rpc:'https://arbitrum-one-rpc.publicnode.com'},
   {chain:'Arbitrum', symbol:'USDC', decimals:6, address:'0xaf88d065e77c8cC2239327C5EDb3A432268e5831', rpc:'https://arbitrum-one-rpc.publicnode.com'},
 
   {chain:'Optimism', symbol:'USDT', decimals:6, address:'0x94b008aA00579c1307B0EF2c499aD98a8ce58e58', rpc:'https://optimism-rpc.publicnode.com'},
