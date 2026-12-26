@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
   <section class="hero">
     <div class="eyebrow">DIGITAL ASSET MARKET</div>
     <h1>Pantau Pasar Crypto dalam Satu Dashboard</h1>
-    <p>Informasi harga aset digital, perubahan pasar, dan pengembangan akses trading melalui mitra resmi.</p>
+    <p>Informasi harga referensi dalam IDR, perubahan pasar, grafik pasangan USDT, indikator teknikal, dan simulasi risiko. Data diperbarui saat halaman dibuka atau tombol Perbarui Harga digunakan; ini bukan terminal trading real-time.</p>
     <div class="actions">
       <button onclick="loadMarket()">↻ Perbarui Harga</button>
       <button class="secondary" onclick="document.getElementById('trade').scrollIntoView({behavior:'smooth'})">Lihat Fitur Trading</button>
@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
   </section>  <section class="stats">
     <div class="stat"><small>Jumlah aset ditampilkan</small><strong id="assetCount">—</strong></div>
     <div class="stat"><small>Mata uang tampilan</small><strong>IDR</strong></div>
-    <div class="stat"><small>Sumber informasi</small><strong>CoinGecko</strong></div>
+    <div class="stat"><small>Sumber informasi harga</small><strong>CoinGecko API</strong></div>
   </section>
 <section id="watchlist-section">
 <div class="section-title"><h2>Watchlist Aset</h2><span class="tag">Tersimpan di perangkat</span></div>
@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 <section id="price-alerts">
 <div class="section-title"><h2>Price Alert & Notifikasi Market</h2><span class="tag">Lokal di perangkat</span></div>
 <div class="panel">
-<p>Buat batas harga untuk aset. Peringatan diperiksa saat data market berhasil diperbarui.</p>
+<p>Buat batas harga untuk aset. Alert hanya diperiksa ketika halaman terbuka dan data market berhasil diperbarui (saat halaman dimuat atau tombol Perbarui Harga digunakan). Tidak ada pemantauan latar belakang atau notifikasi jika halaman/browser ditutup.</p>
 <div class="inline-form">
 <label>Aset<select id="alertAsset"></select></label>
 <label>Kondisi<select id="alertCondition"><option value="above">Harga naik ke / di atas</option><option value="below">Harga turun ke / di bawah</option></select></label>
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 </div>
 <div id="alertItems" class="watch-list" style="margin-top:14px"><div class="empty-state">Belum ada price alert.</div></div>
 <div class="divider" style="height:1px;background:var(--line);margin:18px 0"></div>
-<p><strong>Notifikasi pergerakan market</strong><br><span class="muted">Kirim notifikasi ketika perubahan 24 jam aset watchlist mencapai ambang yang dipilih.</span></p>
+<p><strong>Notifikasi pergerakan market (saat refresh)</strong><br><span class="muted">Periksa perubahan persentase 24 jam aset watchlist pada setiap pembaruan data manual. Ini bukan pemantauan kontinu; pembanding dimulai setelah snapshot pertama tersedia.</span></p>
 <div class="inline-form">
 <label>Ambang perubahan 24 jam (%)<input id="marketMoveThreshold" type="number" min="1" max="50" step="1" value="5"></label>
 <button type="button" class="secondary" onclick="saveMarketThreshold()">Simpan ambang</button>
@@ -164,11 +164,11 @@ title="Grafik harga aset crypto TradingView"
 src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&theme=dark&style=1&timezone=Asia%2FJakarta&withdateranges=1&locale=id"
 loading="lazy" allowfullscreen></iframe>
 </div>
-<p class="notice">Grafik berasal dari TradingView menggunakan pasangan USDT. Harganya dapat berbeda dari referensi IDR pada tabel.</p>
+<p class="notice">Grafik berasal dari TradingView menggunakan pasangan BINANCE dalam USDT, sedangkan tabel harga menggunakan kuotasi CoinGecko dalam IDR. Pasangan, sumber, waktu pembaruan, dan harga dapat berbeda; jangan menganggap keduanya identik atau dapat dieksekusi di platform ini.</p>
 </section>
 
 <section id="technical-analysis">
-<div class="section-title"><h2>Analisis Teknikal</h2><span class="tag">RSI 14 · MACD 12/26/9 · EMA 20/50/200</span></div>
+<div class="section-title"><h2>Analisis Teknikal</h2><span class="tag">Data historis CoinGecko · bukan sinyal real-time</span></div>
 <div class="panel">
 <div class="chart-head"><strong id="analysisAsset">Bitcoin</strong><span id="analysisStatus">Menunggu data historis...</span></div>
 <div class="analysis-grid">
@@ -186,13 +186,13 @@ loading="lazy" allowfullscreen></iframe>
 <div class="analysis-card"><small>Peringatan level harga</small><strong id="levelAlertValue">—</strong><small id="levelAlertDescription">Menunggu jarak support/resistance</small></div>
 </div>
 <div class="actions"><button type="button" onclick="loadAnalysis(selectedAsset)">↻ Analisis Ulang</button></div>
-<p class="notice">RSI, MACD, dan EMA dihitung dari data historis harian CoinGecko (hingga 365 hari). Jika data historis tidak cukup atau API gagal, sinyal tidak ditampilkan. Sinyal otomatis hanya alat bantu analisis, bukan kepastian arah harga atau instruksi transaksi.</p>
+<p class="notice">RSI, MACD, EMA, support/resistance, dan volatilitas dihitung dari titik harga historis CoinGecko yang dinormalisasi menjadi satu titik terakhir per hari UTC (hingga 365 hari). Ini bukan candle exchange yang disinkronkan dengan grafik TradingView. Data historis harus memiliki titik terbaru dalam 72 jam; jika tidak cukup atau API gagal, sinyal ditahan. BUY/SELL/HOLD adalah heuristik indikator, bukan prediksi, probabilitas profit, atau instruksi transaksi.</p>
 </div>
 </section>
 <section id="risk-calculator">
 <div class="section-title"><h2>Kalkulator Risiko Trading</h2><span class="tag">Simulasi posisi</span></div>
 <div class="panel">
-<p>Hitung ukuran posisi berdasarkan modal dan batas kerugian yang direncanakan.</p>
+<p>Simulasikan ukuran posisi berdasarkan modal, jarak Stop Loss, dan estimasi biaya/slippage. Hasil adalah model sederhana tanpa leverage, bukan ukuran posisi yang menjamin batas kerugian saat gap, likuidasi, atau eksekusi buruk.</p>
 <div class="calc-grid">
 <label>Modal (IDR)<input id="riskCapital" type="number" min="1" value="1000000"></label>
 <label>Harga masuk <span id="riskAssetLabel">(Bitcoin · BTC)</span><input id="entryPrice" type="number" min="0.00000001" step="any" placeholder="Otomatis dari harga market"></label>
@@ -288,7 +288,6 @@ if(!asset) return;
 const assetChanged=id!==selectedAsset;
 
 selectedAsset=id;
-loadAnalysis(id);
 document.getElementById('chartAsset').textContent=
 asset.name+' · '+asset.symbol+'/USDT';
 const alertSelect=document.getElementById('alertAsset');if(alertSelect)alertSelect.value=id;
