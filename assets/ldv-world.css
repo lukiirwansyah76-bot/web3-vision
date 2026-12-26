@@ -175,11 +175,15 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 }
 
 
-/* Move only the globe artwork upward inside the launcher pill */
-#ldv-world-launcher.ldvw-inline-launcher>.ldvw-orb{
-  transform:translateY(-22px)!important;
+/* Move the globe element itself; avoid transform overrides from launcher styles */
+#ldv-world-launcher.ldvw-inline-launcher > .ldvw-orb{
+  position:relative!important;
+  top:-28px!important;
+  transform:none!important;
   flex-shrink:0!important;
 }
 @media(max-width:480px){
- #ldv-world-launcher.ldvw-inline-launcher>.ldvw-orb{transform:translateY(-24px)!important}
+  #ldv-world-launcher.ldvw-inline-launcher > .ldvw-orb{
+    top:-30px!important;
+  }
 }
