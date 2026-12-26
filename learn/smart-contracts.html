@@ -18,13 +18,27 @@
 <p>Interaksi yang mengubah keadaan blockchain biasanya memerlukan biaya jaringan. Eksekusi dapat gagal atau mengalami revert ketika syarat kontrak tidak terpenuhi; sebagian biaya komputasi tetap dapat terpakai. Simulasi transaksi dan estimasi gas membantu, tetapi bukan jaminan hasil akhir karena keadaan jaringan dapat berubah sebelum transaksi diproses.</p></article>
 <article><h2>4. Upgradeability dan administrator</h2>
 <p>Sebagian kontrak bersifat tidak dapat diubah setelah deployment, sementara desain lain menggunakan proxy atau mekanisme upgrade. Upgrade dapat memperbaiki bug, tetapi juga berarti pihak tertentu mungkin memiliki kewenangan mengubah logika. Periksa dokumentasi: siapa pemegang admin, apakah ada multisig, timelock, batas kewenangan, dan bagaimana perubahan diumumkan.</p></article>
-<article><h2>5. Apa arti audit?</h2>
+<article><h2>5. Kerentanan smart contract yang umum</h2>
+<p>Kerentanan dapat muncul dari logika program, pengaturan izin, interaksi antar-kontrak, maupun asumsi tentang data eksternal. Contoh berikut adalah kategori risiko untuk dipahami, bukan daftar lengkap atau bukti bahwa suatu kontrak tertentu rentan.</p>
+<ul>
+<li><strong>Reentrancy:</strong> kontrak memanggil pihak eksternal sebelum memperbarui keadaan internal secara aman. Callback yang terjadi selama pemanggilan dapat memicu fungsi kembali dalam kondisi yang tidak diharapkan. Pola checks-effects-interactions, pembatasan callback, dan pengujian membantu mengurangi risiko sesuai desain.</li>
+<li><strong>Access control yang lemah:</strong> fungsi administratif atau fungsi sensitif tidak membatasi pemanggil dengan benar. Akibatnya, pihak yang tidak berwenang mungkin dapat mengubah parameter, menarik aset, atau menjalankan fungsi khusus.</li>
+<li><strong>Kesalahan validasi dan logika:</strong> batas nilai, kondisi, urutan proses, atau asumsi input tidak diperiksa dengan benar. Kode dapat berjalan sesuai instruksi tetapi menghasilkan keadaan yang salah.</li>
+<li><strong>Kesalahan aritmetika dan presisi:</strong> pembulatan, skala desimal token, overflow/underflow pada lingkungan atau pola kode tertentu, serta konversi satuan dapat menghasilkan perhitungan yang keliru.</li>
+<li><strong>Manipulasi oracle:</strong> kontrak memakai harga atau data eksternal yang terlambat, tidak cukup terdesentralisasi, atau mudah dipengaruhi pasar dengan likuiditas rendah.</li>
+<li><strong>Risiko upgrade dan proxy:</strong> kesalahan pada mekanisme upgrade, penyimpanan data, atau kewenangan admin dapat mengubah perilaku kontrak atau membuat aset sulit diakses.</li>
+<li><strong>Front-running dan MEV:</strong> pihak lain dapat mengamati transaksi yang menunggu diproses dan memengaruhi urutan atau harga eksekusi. Dampaknya bergantung pada jenis transaksi dan desain aplikasi.</li>
+<li><strong>Denial of service:</strong> jalur eksekusi atau ketergantungan eksternal dapat membuat fungsi penting gagal atau terlalu mahal untuk dijalankan.</li>
+</ul>
+<p>Pengujian sebaiknya mencakup unit test, fuzzing atau property-based testing, analisis statis, pemeriksaan dependensi, dan peninjauan manual atas asumsi ekonomi serta hak akses. Tidak ada satu metode yang dapat menemukan seluruh jenis bug.</p>
+
+<h2>6. Apa arti audit?</h2>
 <p>Audit adalah pemeriksaan kode dan desain oleh pihak tertentu pada ruang lingkup dan versi tertentu. Audit bukan sertifikat bahwa proyek bebas risiko. Periksa nama auditor, tanggal, alamat kontrak, commit atau versi kode, temuan yang belum diperbaiki, dan apakah kontrak yang digunakan sama dengan yang diaudit. Bug baru, perubahan kontrak, oracle, bridge, atau antarmuka tetap dapat menimbulkan risiko.</p></article>
-<article><h2>6. EVM, ABI, dan verifikasi kontrak</h2>
+<article><h2>7. EVM, ABI, dan verifikasi kontrak</h2>
 <p>Pada ekosistem Ethereum, Ethereum Virtual Machine (EVM) adalah lingkungan eksekusi untuk bytecode smart contract. Bahasa seperti Solidity dapat dikompilasi menjadi bytecode yang dijalankan jaringan EVM. Jaringan lain dapat kompatibel dengan EVM, tetapi kompatibilitas tidak berarti semua aturan, biaya, atau asumsi keamanannya identik.</p>
 <p>ABI (Application Binary Interface) menjelaskan cara aplikasi menyusun pemanggilan fungsi dan membaca hasil kontrak. Block explorer yang menampilkan kode sumber terverifikasi membantu membandingkan kode yang dipublikasikan dengan bytecode di jaringan. Label “verified” hanya membantu pemeriksaan sumber; itu bukan audit dan bukan jaminan kontrak aman.</p>
 </article>
-<article><h2>7. Event, log, dan data off-chain</h2>
+<article><h2>8. Event, log, dan data off-chain</h2>
 <p>Kontrak dapat menghasilkan event atau log agar aplikasi dan layanan indeks dapat mendeteksi aktivitas tertentu. Antarmuka sering menggabungkan data on-chain dengan indeks, API, penyimpanan, atau server off-chain. Karena itu, tampilan aplikasi bisa terlambat atau salah meskipun data blockchain tersedia. Untuk tindakan penting, cocokkan alamat kontrak, transaksi, dan event melalui block explorer jaringan yang tepat.</p>
 </article>
 <article><h2>Checklist sebelum berinteraksi</h2>
