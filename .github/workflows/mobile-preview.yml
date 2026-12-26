@@ -58,7 +58,12 @@ jobs:
               'about.html',
               'academy-advanced.html',
               'academy-lab.html',
-              'airdrop-radar.html'
+              'airdrop-radar.html',
+              'learn/blockchain-fundamentals.html',
+              'learn/defi-fundamentals.html',
+              'learn/smart-contracts.html',
+              'learn/wallet-security.html',
+              'academy.html'
             ];
             const results = [];
             for (const path of pages) {
