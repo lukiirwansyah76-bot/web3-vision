@@ -9,12 +9,21 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView webView;
     private SwipeRefreshLayout refreshLayout;
     private static final String HOME_URL =
         "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
+
+    private void applyAndroidLayout(WebView view) {
+        String css = "\n/* Android-only compact layout corrections */\nhtml,body{max-width:100%;overflow-x:hidden!important}\n#home>.hero{padding:34px 0 28px!important;padding-right:0!important}\n#home>.hero h1,.hero h1,h1,.page-title,.hero-title{font-size:27px!important;line-height:1.22!important;letter-spacing:-.02em!important}\nh2,.section-heading h2,.section-title{font-size:22px!important;line-height:1.28!important}\nh3,.feature h3,.card h3,.tool-card h3{font-size:18px!important;line-height:1.35!important}\nmain p,main li,article p,article li,.article-content,.content-body,.guide-content,.lesson-content,.knowledge-content,.academy-content,.prose,.description,.subtitle,.lead,.intro{font-size:15.5px!important;line-height:1.68!important}\n.site-header{padding:12px!important;gap:10px!important}\n.site-header nav{max-width:100%;overflow-x:auto!important;flex-wrap:nowrap!important}\n#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{position:fixed!important;left:auto!important;right:12px!important;top:auto!important;bottom:14px!important;transform:none!important;width:58px!important;height:58px!important;min-height:58px!important;margin:0!important;padding:0!important;border-radius:50%!important;z-index:99980!important;box-shadow:0 3px 14px #0008!important}\n#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:58px!important;height:58px!important;flex:0 0 58px!important}\n#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:38px!important;height:38px!important}\n#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher .ldvw-orb-ring{font-size:3.8px!important;letter-spacing:.25px!important}\n#ldv-world-launcher.ldvw-inline-launcher>.ldvw-launcher-label{display:none!important}\n";
+        String js = "(function(){var s=document.getElementById('web3-android-layout');" +
+            "if(!s){s=document.createElement('style');s.id='web3-android-layout';" +
+            "document.head.appendChild(s);}s.textContent=" + JSONObject.quote(css) + ";})();";
+        view.evaluateJavascript(js, null);
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -47,6 +56,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
+                applyAndroidLayout(view);
                 refreshLayout.setRefreshing(false);
             }
 
