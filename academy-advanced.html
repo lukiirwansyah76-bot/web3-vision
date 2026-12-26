@@ -66,8 +66,8 @@ modifier onlyOwner() {
     _;
 }
 
-function setBalance(uint256 amount) external onlyOwner {
-    balances[msg.sender] = amount;
+function setBalance(address account, uint256 amount) external onlyOwner {
+    balances[account] = amount;
 }</code></pre>
 <p>Contoh ini menunjukkan pemeriksaan akses dasar. Fungsi hanya dapat dipanggil oleh alamat yang tercatat sebagai owner saat deployment. Ini bukan sistem saldo token siap produksi; desain akses dan logika bisnis tetap perlu diuji.</p>
 <h3>Access Control</h3>
