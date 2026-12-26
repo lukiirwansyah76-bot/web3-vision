@@ -1,0 +1,41 @@
+/* LDV / WEB3 VISION — readable, colorful heading system */
+:root{
+  --ldv-title-cyan:#65e4f4;
+  --ldv-title-gold:#ffd477;
+  --ldv-title-mint:#7ee6b2;
+  --ldv-title-violet:#c6a7ff;
+  --ldv-title-coral:#ffad9b;
+}
+h1,.page-title,.hero-title{
+  color:var(--ldv-title-cyan)!important;
+  font-size:clamp(2.15rem,5.8vw,3.65rem)!important;
+  line-height:1.12!important;
+  font-weight:850!important;
+  text-wrap:balance;
+}
+h2,.section-title,.section-heading h2{
+  color:var(--ldv-title-gold)!important;
+  font-size:clamp(1.7rem,4.2vw,2.55rem)!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  text-wrap:balance;
+}
+h3,.card h3,.feature h3,.tool-card h3{
+  color:var(--ldv-title-mint)!important;
+  font-size:clamp(1.25rem,2.8vw,1.65rem)!important;
+  line-height:1.3!important;
+  font-weight:780!important;
+  text-wrap:balance;
+}
+h4,.subheading{
+  color:var(--ldv-title-violet)!important;
+  font-size:clamp(1.08rem,2.2vw,1.3rem)!important;
+  line-height:1.35!important;
+  font-weight:750!important;
+}
+article h2,.module-card h2,.guide-card h2{color:var(--ldv-title-coral)!important}
+@media(max-width:600px){
+  h1,.page-title,.hero-title{font-size:clamp(2rem,8vw,2.75rem)!important}
+  h2,.section-title,.section-heading h2{font-size:clamp(1.55rem,6vw,2rem)!important}
+  h3,.card h3,.feature h3,.tool-card h3{font-size:clamp(1.2rem,4.8vw,1.45rem)!important}
+}
