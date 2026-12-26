@@ -19,14 +19,17 @@ public class MainActivity extends Activity {
 
     private void applyAndroidLayout(WebView view) {
         // APK-only responsive corrections. Keep the website files untouched.
-        String css = "@media(max-width:700px){" +
-            "#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}" +
-            "#explore .feature{min-width:0!important;padding:14px!important;min-height:0!important}" +
-            "#explore .feature h3{font-size:16px!important;line-height:1.3!important}" +
-            "#explore .feature p{font-size:13px!important;line-height:1.5!important}" +
-            "main small,article small,main figcaption,article figcaption{font-size:12px!important;line-height:1.45!important}" +
-            "main label,article label{font-size:13px!important;line-height:1.5!important}" +
-            "main th,main td,article th,article td{font-size:13px!important;line-height:1.45!important}" +
+        String css = "html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
+            "small,figcaption,.eyebrow,.market-live,.market-updated,.market-preview-note," +
+            ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:12px!important;line-height:1.45!important}" +
+            "label,th,td{font-size:13px!important;line-height:1.5!important}" +
+            "@media(max-width:600px){" +
+            "h1,.page-title,.hero-title{font-size:clamp(26px,7vw,34px)!important;line-height:1.15!important}" +
+            "h2,.section-title,.section-heading h2{font-size:clamp(22px,5.8vw,28px)!important;line-height:1.25!important}" +
+            "h3,.card h3,.feature h3,.tool-card h3{font-size:clamp(17px,4.4vw,21px)!important;line-height:1.3!important}" +
+            "small,figcaption,.eyebrow,.market-live,.market-updated,.market-preview-note," +
+            ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:11px!important}" +
+            "label,th,td{font-size:12px!important}" +
             "}";
         String js = "(function(){" +
             "var id='web3-android-layout',s=document.getElementById(id);" +
