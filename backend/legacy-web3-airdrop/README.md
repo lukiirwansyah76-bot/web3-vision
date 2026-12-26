@@ -7,7 +7,7 @@ Backend scaffold untuk menerima pengajuan kampanye dari Airdrop Live Hub dan men
 - Buat Worker baru, misalnya `web3-vision-airdrop-api`.
 - Binding D1 pada Worker: variable name `WEB3_DB`, pilih database khusus tersebut.
 - Tambahkan Worker secret bernama `ADMIN_TOKEN` (token acak panjang, minimal 32 karakter). Jangan commit token ke GitHub atau masukkan ke file HTML.
-- Worker membatasi CORS ke `https://lukiirwansyah76-bot.github.io`.
+- Worker membatasi CORS ke origin `https://lukiirwansyah76-bot.github.io`. GitHub Pages untuk repo `/web3-vision/` tetap memakai origin host tersebut; path repo tidak menjadi bagian dari header `Origin`. Karena beberapa proyek Pages pada host yang sama berbagi origin, CORS tidak dapat membatasi hanya path `/web3-vision/`.
 
 ## Buat database & tabel
 Dengan Wrangler:
@@ -53,4 +53,4 @@ File ini adalah fondasi backend. Worker belum dipasang ke akun Cloudflare dan fo
 
 
 ## Standalone migration status
-This source is preserved only. It is not deployed or integrated with the standalone site's public form. Its CORS allowlist still references the former LDV GitHub Pages origin. Do not deploy until the final standalone origin is confirmed, a dedicated D1 database is created, secrets are configured through Cloudflare, and rate limiting and API tests pass. Never commit the admin token or other secrets to GitHub.
+This source is preserved only. It is not deployed or integrated with the standalone site's public form. The Worker CORS allowlist uses the GitHub Pages host origin `https://lukiirwansyah76-bot.github.io`, which is also the browser origin for the standalone `/web3-vision/` project; CORS cannot distinguish the repository path. Keep this scaffold undeployed until a dedicated D1 database is created, secrets are configured through Cloudflare, platform-level rate limiting is enabled, and API/security tests pass. If the site later moves to a different host, update the allowlist to that host's exact origin. Never commit the admin token or other secrets to GitHub.
