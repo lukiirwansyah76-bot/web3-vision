@@ -72,6 +72,17 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
+<h2>7. Layer 1, Layer 2, dan skalabilitas</h2>
+<p><strong>Layer 1 (L1)</strong> adalah blockchain dasar yang menjalankan konsensus dan menjadi lapisan penyelesaian utama. <strong>Layer 2 (L2)</strong> adalah pendekatan penskalaan yang memproses sebagian aktivitas di luar L1, lalu menggunakan L1 untuk mempublikasikan data, bukti, atau menyelesaikan transaksi sesuai desainnya. Tidak semua sistem yang disebut L2 memiliki model keamanan yang sama.</p>
+<p>Pada rollup, transaksi diproses di lingkungan L2 dan data atau bukti tertentu dipublikasikan ke L1. Optimistic rollup menggunakan mekanisme pembuktian kesalahan dalam periode tertentu, sedangkan zero-knowledge rollup menggunakan bukti kriptografi untuk memverifikasi hasil komputasi. Istilah, implementasi, dan asumsi keamanan tiap jaringan dapat berbeda.</p>
+<p>Sebelum memakai L2, periksa siapa yang mengoperasikan sequencer, bagaimana data tersedia, bagaimana proses penarikan ke L1 bekerja, apakah ada jeda penarikan, siapa yang dapat melakukan upgrade, serta risiko bridge. Biaya lebih rendah atau transaksi lebih cepat bukan bukti bahwa keamanan setara dengan L1.</p>
+</article>
+<article>
+<h2>8. Interoperabilitas dan bridge</h2>
+<p>Blockchain yang berbeda tidak otomatis berbagi keadaan atau aset. Bridge dan protokol interoperabilitas mencoba memindahkan pesan atau representasi aset ant jaringan. Mekanismenya dapat melibatkan kontrak, validator, multisig, relayer, atau asumsi kepercayaan lain.</p>
+<p>Wrapped asset pada satu jaringan biasanya merupakan representasi dari aset atau klaim yang berada di jaringan lain; nilainya bergantung pada mekanisme penerbitan dan penukaran. Sebelum memakai bridge, verifikasi domain dan kontrak, jaringan asal dan tujuan, aset yang diterima, biaya, likuiditas, serta mekanisme keamanan dan pemulihan.</p>
+</article>
+<article>
 <h2>Checklist sebelum memakai jaringan</h2>
 <ul>
 <li>Pastikan nama jaringan dan chain ID sesuai dengan aplikasi yang digunakan.</li>
