@@ -38,7 +38,22 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>3. Jenis node dan lapisan arsitektur</h2>
+<h2>3. Mekanisme konsensus: PoW, PoS, dan variasinya</h2>
+<p>Mekanisme konsensus adalah aturan protokol untuk memilih atau mengoordinasikan pengusul blok, memeriksa blok, dan menentukan riwayat yang diterima jaringan. Mekanisme ini bukan sekadar pemungutan suara; ia juga mencakup aturan validasi, insentif, penalti, serta cara jaringan menangani gangguan dan peserta yang bertindak curang.</p>
+<h3>Proof of Work (PoW)</h3>
+<p>Dalam PoW, penambang menggunakan daya komputasi untuk bersaing menemukan solusi yang memenuhi target protokol. Node tetap memeriksa bahwa blok dan bukti kerja memenuhi aturan. Keamanan bergantung antara lain pada biaya memperoleh dan menjalankan kekuatan komputasi, distribusi mining, serta insentif ekonomi. Konsumsi energi dan potensi konsentrasi perangkat mining merupakan trade-off penting. Bitcoin adalah contoh jaringan PoW.</p>
+<h3>Proof of Stake (PoS)</h3>
+<p>Dalam PoS, validator mengunci stake atau menerima delegasi sesuai aturan jaringan. Protokol memilih atau menjadwalkan validator untuk mengusulkan dan/atau mengesahkan blok. Reward, penalti, periode unbonding, dan syarat partisipasi berbeda antarjaringan. PoS umumnya mengurangi kebutuhan kompetisi komputasi seperti PoW, tetapi menimbulkan risiko konsentrasi stake, kesalahan operator, dan penalti protokol. Ethereum menggunakan PoS.</p>
+<h3>Delegated Proof of Stake (DPoS) dan Proof of Authority (PoA)</h3>
+<p>DPoS menggunakan mekanisme delegasi atau voting untuk memilih kelompok produsen blok. Koordinasi dapat lebih sederhana, tetapi jumlah produsen yang terbatas dan partisipasi pemilih dapat memengaruhi distribusi kendali. PoA mengandalkan sekumpulan validator atau otoritas yang identitas/kelayakannya ditentukan oleh aturan jaringan; model ini dapat sesuai untuk jaringan berizin, tetapi kepercayaan pada pengelola dan proses pemilihan otoritas harus diperhitungkan.</p>
+<h3>Finality dan risiko konsensus</h3>
+<p>Finality adalah tingkat kepastian bahwa blok tidak akan dibatalkan menurut aturan protokol. Pada beberapa jaringan, finality bersifat probabilistik: semakin banyak blok lanjutan, semakin kecil kemungkinan reorganisasi, tetapi bukan berarti nol. Jaringan lain memiliki mekanisme finality eksplisit yang memerlukan ambang persetujuan validator. Gangguan jaringan, partisipasi validator rendah, serangan mayoritas, atau kesalahan implementasi dapat memengaruhi liveness dan keamanan.</p>
+<p>Jangan menyamakan miner dengan validator. Miner menjalankan peran khas PoW; validator menjalankan peran konsensus pada PoS atau desain lain yang menggunakan validator. Node adalah perangkat lunak/komputer yang berpartisipasi dalam jaringan, sedangkan validator adalah peran protokol tertentu. Sebuah mesin dapat menjalankan node sekaligus perangkat validator, tetapi tidak semua node adalah validator.</p>
+<p>Sebelum menilai sebuah jaringan, periksa mekanisme konsensus, siapa yang dapat mengusulkan dan mengesahkan blok, bagaimana peserta dipilih, bagaimana reward dan penalti bekerja, tingkat konsentrasi stake atau hash power, serta definisi finality yang digunakan.</p>
+</article>
+
+<article>
+<h2>4. Jenis node dan lapisan arsitektur</h2>
 <p><strong>Full node</strong> memeriksa aturan protokol dan memvalidasi data yang diterimanya, dengan kebutuhan penyimpanan dan komputasi yang relatif besar. <strong>Light node</strong> mengunduh data lebih sedikit dan mengandalkan bukti atau bantuan node lain untuk sebagian pemeriksaan. <strong>Archive node</strong> menyimpan riwayat keadaan yang lebih lengkap untuk kebutuhan analisis dan layanan data; tidak setiap pengguna atau aplikasi memerlukannya.</p>
 <p>Node tidak sama dengan validator. Node menjalankan perangkat lunak jaringan dan dapat memverifikasi aturan, sedangkan validator menjalankan tugas konsensus tertentu pada jaringan Proof of Stake. Satu perangkat dapat menjalankan fungsi node dan validator, tetapi keduanya bukan istilah yang saling menggantikan.</p><p><strong>Penemuan peer dan bootnode:</strong> node yang baru dijalankan perlu menemukan peserta jaringan lain. Sebagian protokol menggunakan bootnode atau mekanisme discovery sebagai titik awal untuk memperoleh informasi peer. Bootnode membantu koneksi awal; ia bukan pusat yang mengendalikan konsensus, bukan otomatis validator, dan tidak harus menyimpan seluruh blockchain. Ketersediaan beberapa jalur discovery atau peer alternatif membantu mengurangi ketergantungan pada satu titik awal.</p>
 <p><strong>Archive node dan historical state:</strong> konfigurasi archive mempertahankan data historis yang lebih lengkap, termasuk akses ke state lama jika didukung klien dan jaringan. Ini berguna untuk analitik, audit, dan aplikasi yang perlu membaca kondisi akun atau kontrak pada blok terdahulu. Kebutuhan penyimpanan dan operasionalnya jauh lebih besar; pengguna biasa umumnya tidak memerlukannya. Definisi serta fitur archive dapat berbeda antarjaringan.</p>
@@ -53,19 +68,19 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>4. Transaksi, konfirmasi, dan finalitas</h2>
+<h2>5. Transaksi, konfirmasi, dan finalitas</h2>
 <p>Transaksi adalah instruksi yang dikirim ke jaringan, misalnya memindahkan aset atau memanggil fungsi smart contract. Transaksi yang dikirim belum tentu berhasil: ia dapat menunggu, ditolak, gagal saat dieksekusi, atau masuk ke blok. Setelah masuk blok, tingkat kepastian transaksi bergantung pada aturan konsensus dan definisi finalitas jaringan.</p>
 <p>Karena transaksi blockchain sering kali tidak dapat dibatalkan oleh operator pusat, periksa jaringan, alamat tujuan, aset, jumlah, dan detail biaya sebelum menyetujui. Jangan menganggap tampilan “submitted” sama dengan “confirmed” atau “finalized”.</p>
 </article>
 
 <article>
-<h2>5. Gas fee dan kapasitas jaringan</h2>
+<h2>6. Gas fee dan kapasitas jaringan</h2>
 <p>Pada jaringan yang menagih komputasi, biaya transaksi mencerminkan sumber daya yang dipakai untuk memproses instruksi. Transaksi sederhana dan interaksi smart contract yang kompleks dapat memiliki kebutuhan komputasi berbeda. Biaya juga dapat berubah mengikuti permintaan ruang blok dan kondisi jaringan.</p>
 <p>Biaya murah bukan satu-satunya ukuran jaringan yang baik. Bandingkan keamanan, desentralisasi, likuiditas, dukungan aplikasi, kompatibilitas wallet, waktu konfirmasi, dan risiko bridge jika berpindah antarjaringan.</p>
 </article>
 
 <article>
-<h2>6. Dari dApp ke blockchain: alur transaksi lebih lengkap</h2>
+<h2>7. Dari dApp ke blockchain: alur transaksi lebih lengkap</h2>
 <p>Interaksi Web3 biasanya melibatkan beberapa lapisan. Antarmuka aplikasi (dApp) menyiapkan permintaan, wallet membantu pengguna memeriksa dan menandatangani tindakan, sedangkan node atau penyedia RPC menjadi jalur komunikasi ke jaringan. RPC adalah antarmuka komunikasi; penyedia RPC tidak otomatis menjadi validator atau pengendali blockchain.</p>
 <ol class="steps">
 <li><strong>dApp menyiapkan permintaan.</strong> Aplikasi dapat membaca data publik (read) atau menyiapkan transaksi yang mengubah keadaan jaringan (write), misalnya transfer atau pemanggilan smart contract.</li>
@@ -81,7 +96,7 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>7. Hal yang blockchain tidak jamin</h2>
+<h2>8. Hal yang blockchain tidak jamin</h2>
 <ul>
 <li>Blockchain tidak menjamin proyek, token, atau smart contract yang dibangun di atasnya aman.</li>
 <li>Data on-chain yang transparan tidak otomatis membuktikan klaim di dunia nyata benar.</li>
@@ -91,7 +106,7 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>8. Layer 1, Layer 2, dan skalabilitas</h2>
+<h2>9. Layer 1, Layer 2, dan skalabilitas</h2>
 <p><strong>Layer 1 (L1)</strong> adalah blockchain dasar yang menjalankan konsensus dan menjadi lapisan penyelesaian utama. <strong>Layer 2 (L2)</strong> adalah pendekatan penskalaan yang memproses sebagian aktivitas di luar L1, lalu menggunakan L1 untuk mempublikasikan data, bukti, atau menyelesaikan transaksi sesuai desainnya. Tidak semua sistem yang disebut L2 memiliki model keamanan yang sama.</p>
 <p>Pada rollup, transaksi diproses di lingkungan L2 dan data atau bukti tertentu dipublikasikan ke L1. Optimistic rollup menggunakan mekanisme pembuktian kesalahan dalam periode tertentu, sedangkan zero-knowledge rollup menggunakan bukti kriptografi untuk memverifikasi hasil komputasi. Istilah, implementasi, dan asumsi keamanan tiap jaringan dapat berbeda.</p>
 <p>Sebelum memakai L2, periksa siapa yang mengoperasikan sequencer, bagaimana data tersedia, bagaimana proses penarikan ke L1 bekerja, apakah ada jeda penarikan, siapa yang dapat melakukan upgrade, serta risiko bridge. Biaya lebih rendah atau transaksi lebih cepat bukan bukti bahwa keamanan setara dengan L1.</p>
