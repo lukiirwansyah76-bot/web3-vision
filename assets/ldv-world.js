@@ -13,11 +13,13 @@ const projects=[
 {name:"VIQUN",desc:"Platform independen dalam tahap perencanaan.",status:"PLANNED",kind:"planned"},
 {name:"LDV CREATOR NETWORK",desc:"Ekosistem kreator; peluncuran dan layanan publik belum tersedia.",status:"PLANNED",kind:"planned"}
 ];
-const launcher=document.createElement("button");launcher.id="ldv-world-launcher";launcher.type="button";launcher.setAttribute("aria-haspopup","dialog");launcher.setAttribute("aria-controls","ldv-world-panel");launcher.setAttribute("aria-label","Buka LDV Digital World");launcher.innerHTML='<span class="ldvw-orb" aria-hidden="true"></span><span>LDV WORLD</span>';
+const launcher=document.createElement("button");launcher.id="ldv-world-launcher";launcher.type="button";launcher.setAttribute("aria-haspopup","dialog");launcher.setAttribute("aria-controls","ldv-world-panel");launcher.setAttribute("aria-label","Buka LDV Digital World");launcher.innerHTML='<span class="ldvw-orb" aria-hidden="true"></span><span class="ldvw-launcher-label"><strong>LDV DIGITAL WORLD</strong><small>SEMUA PROYEK DALAM SATU EKOSISTEM</small></span>';
+const explore=document.querySelector("#explore");
+if(explore){launcher.classList.add("ldvw-inline-launcher");const heading=explore.querySelector(".section-heading");explore.insertBefore(launcher,heading||explore.firstChild)}else{launcher.classList.add("ldvw-global-launcher");document.body.append(launcher)}
 const panel=document.createElement("div");panel.id="ldv-world-panel";panel.setAttribute("aria-hidden","true");panel.innerHTML='<section class="ldvw-dialog" role="dialog" aria-modal="true" aria-labelledby="ldvw-title"><button class="ldvw-close" type="button" aria-label="Tutup menu">×</button><header class="ldvw-head"><span class="ldvw-orb" aria-hidden="true"></span><h2 id="ldvw-title">LDV DIGITAL WORLD</h2><p>ONE DIGITAL ECOSYSTEM · INDEPENDENT PROJECTS, CONNECTED TOGETHER</p></header><div class="ldvw-grid"></div><footer class="ldvw-foot">ONLINE = READY TO USE · COMING SOON = IN DEVELOPMENT · PLANNED = NOT STARTED</footer></section>';
 const grid=panel.querySelector(".ldvw-grid");
 projects.forEach(p=>{const card=document.createElement("article");card.className="ldvw-card";const title=document.createElement("h3");title.textContent=p.name;const status=document.createElement("span");status.className="ldvw-status "+p.kind;status.textContent=p.status;const desc=document.createElement("p");desc.textContent=p.desc;card.append(title,status,desc);if(p.url){const link=document.createElement("a");link.href=p.url;link.textContent="BUKA PLATFORM →";card.append(link)}grid.append(card)});
-document.body.append(launcher,panel);
+document.body.append(panel);
 const close=()=>{panel.setAttribute("aria-hidden","true");launcher.focus()};
 launcher.addEventListener("click",()=>{panel.setAttribute("aria-hidden","false");panel.querySelector(".ldvw-close").focus()});
 panel.querySelector(".ldvw-close").addEventListener("click",close);
