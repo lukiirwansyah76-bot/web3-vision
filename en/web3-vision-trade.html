@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 <section id="performance">
 <div class="section-title"><h2>Asset Performance</h2><span class="tag">24-hour change</span></div>
 <div class="table-wrap"><table class="performance-table"><thead><tr><th>Asset</th><th>Price (IDR)</th><th>24h Change</th><th>Market Cap</th></tr></thead><tbody id="performanceRows"><tr><td colspan="4">Waiting for market data...</td></tr></tbody></table></div>
-<p class="notice">Perbandingan menggunakan data CoinGecko yang sama dengan tabel market. 24-hour change dan kapitalisasi pasar bukan jaminan performa mendatang.</p>
+<p class="notice">Comparisons use the same CoinGecko data as the market table. The 24-hour change and market capitalization do not guarantee future performance.</p>
 </section>
 <section id="signal-history">
 <div class="section-title"><h2>Technical Signal History</h2><span class="tag">Up to 50 records</span></div>
@@ -393,7 +393,7 @@ async function loadAnalysis(id){
   const macd=macdValues.at(-1),signal=signalValues.at(-1);
   const prevMacd=macdValues.at(-2),prevSignal=signalValues.at(-2);
   if(requestId!==analysisRequestId)return;
-  if(![rsi,macd,signal,ema20,ema50,ema200,latestPrice].every(Number.isFinite))throw new Error('Perhitungan indikator tidak valid');
+  if(![rsi,macd,signal,ema20,ema50,ema200,latestPrice].every(Number.isFinite))throw new Error('Indicator calculation is invalid');
   document.getElementById('rsiValue').textContent=rsi.toFixed(2);
   document.getElementById('rsiDescription').textContent=rsi<30?'Oversold (di bawah 30)':rsi>70?'Overbought (di atas 70)':'Zona netral';
   document.getElementById('macdValue').textContent=macd.toFixed(2);
@@ -449,7 +449,7 @@ async function loadAnalysis(id){
   const riskDetail=dailyVolatility>=8?'Extreme volatility for this filter; BUY/SELL signals are withheld':dailyVolatility>=5?'Large price movement; kurangi ukuran posisi dan periksa Stop Loss':dailyVolatility>=3?'Moderate price movement risk; keep using risk limits':'Historical volatility is relatively low; risk remains';
   document.getElementById('marketRiskValue').textContent=riskLevel;
   document.getElementById('marketRiskDescription').textContent=riskDetail+' · batas filter 8%';
-  if(dailyVolatility>=8){decision='HOLD';reason='Sinyal arah ditahan karena volatilitas historis 30 hari mencapai '+dailyVolatility.toFixed(2)+'% per hari';}
+  if(dailyVolatility>=8){decision='HOLD';reason='Directional signals are withheld because 30-day historical volatility reached '+dailyVolatility.toFixed(2)+'% per day';}
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
@@ -683,7 +683,7 @@ function evaluateSignalHistory(marketData){
   item.currentPrice=current;
   item.returnPct=Number(favorableReturn.toFixed(4));
   item.evaluatedAt=new Date().toISOString();
-  item.outcome=favorableReturn>0.05?'SUCCESSFUL':favorableReturn< -0.05?'TIDAK SUCCESSFUL':'IMPAS';
+  item.outcome=favorableReturn>0.05?'SUCCESSFUL':favorableReturn< -0.05?'UNSUCCESSFUL':'BREAK-EVEN';
   changed=true;
  });
  if(changed){writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();}
@@ -694,14 +694,14 @@ function renderSignalHistory(){
  const wins=completed.filter(x=>x.outcome==='SUCCESSFUL').length;
  const rate=completed.length?(wins/completed.length*100).toFixed(1):'—';
  const summary=document.getElementById('signalPerformanceSummary');
- if(summary)summary.textContent=completed.length?'7-day evaluation: '+completed.length+' signals completed · '+wins+' successful · '+completed.filter(x=>x.outcome==='TIDAK SUCCESSFUL').length+' tidak successful · '+completed.filter(x=>x.outcome==='IMPAS').length+' break-even · success rate '+rate+'%. HOLD signals and signals less than 7 days old are excluded.':'No completed 7-day evaluations yet. Only BUY/SELL signals with valid reference prices are counted.';
+ if(summary)summary.textContent=completed.length?'7-day evaluation: '+completed.length+' signals completed · '+wins+' successful · '+completed.filter(x=>x.outcome==='UNSUCCESSFUL').length+' unsuccessful · '+completed.filter(x=>x.outcome==='BREAK-EVEN').length+' break-even · success rate '+rate+'%. HOLD signals and signals less than 7 days old are excluded.':'No completed 7-day evaluations yet. Only BUY/SELL signals with valid reference prices are counted.';
  if(!signalHistory.length){const e=document.createElement('div');e.className='empty-state';e.textContent='No signal history yet. History appears after a successful technical analysis.';host.appendChild(e);return;}
  signalHistory.forEach(item=>{
  const row=document.createElement('div');row.className='history-item';
  const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=item.name+' · '+item.signal;
  const small=document.createElement('small');
  const dateText=new Date(item.time).toLocaleString('id-ID');
- const evaluation=item.evaluatedAt?' · '+item.outcome+' ('+(Number(item.returnPct)>0?'+':'')+Number(item.returnPct).toFixed(2)+'% arah sinyal)':item.signal==='HOLD'?' · Not evaluated (HOLD)':Number.isFinite(Number(item.entryPrice))?' · Awaiting 7-day evaluation':' · Older record without a reference price';
+ const evaluation=item.evaluatedAt?' · '+item.outcome+' ('+(Number(item.returnPct)>0?'+':'')+Number(item.returnPct).toFixed(2)+'% signal direction)':item.signal==='HOLD'?' · Not evaluated (HOLD)':Number.isFinite(Number(item.entryPrice))?' · Awaiting 7-day evaluation':' · Older record without a reference price';
  small.textContent=dateText+' — '+item.reason+evaluation;
  info.append(strong,small);const badge=document.createElement('span');badge.className='pill';badge.textContent=item.outcome||item.signal;row.append(info,badge);host.appendChild(row);
  });
