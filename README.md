@@ -1,28 +1,33 @@
 # WEB3 VISION — standalone website
 
-WEB3 VISION has been migrated into its own public GitHub repository:
+WEB3 VISION is maintained in its own public repository:
 https://github.com/lukiirwansyah76-bot/web3-vision
 
-## Structure
-- `index.html` — independent WEB3 homepage.
+## Website
+- GitHub Pages: https://lukiirwansyah76-bot.github.io/web3-vision/
+- Independent homepage: `index.html`
 - `assets/` — isolated CSS and brand icon.
 - Root HTML pages — market, tools, wallet, activity, ecosystem, security, airdrop, directory, community and policy modules.
 - `learn/` — six learning guides.
 - `backend/` — draft Worker, D1 schema and deployment notes.
-- `TECHNICAL-AUDIT.md` — technical checks and remaining launch blockers.
+- `sitemap.xml` and `robots.txt` — standalone crawl configuration.
 
-## Separation status
+## Separation and publishing
 - [x] Created a separate public repository.
-- [x] Migrated all 32 website files to the repository root and supporting folders.
-- [x] Verified the repository tree contains all 32 files.
-- [x] Kept the LDV Pusat production repository and its main branch untouched.
-- [ ] Enable GitHub Pages or configure the final hosting/domain.
-- [ ] Set canonical URLs, sitemap and robots policy after the host is selected.
-- [ ] Test browser runtime, mobile layout and external data dependencies on the published host.
+- [x] Migrated all 32 original website files.
+- [x] Verified all 32 files in the repository tree.
+- [x] Enabled GitHub Pages; the Pages build/deployment workflow completed successfully.
+- [x] Added canonical URLs to all 23 indexable HTML pages.
+- [x] Added a sitemap containing 23 indexable pages.
+- [x] Added robots.txt and excluded the draft backend folder from crawling.
+- [x] Kept LDV Pusat production repository and its main branch untouched.
+- [ ] Verify the rendered site in a real browser and test mobile behavior.
+- [ ] Submit the sitemap to Google Search Console after confirming the public URL.
+- [ ] Test external data dependencies (CoinGecko, TradingView, public RPC and wallet provider) on the published host.
 - [ ] Configure a dedicated D1 database, final CORS origin, Worker secrets and rate limiting before enabling Airdrop submissions.
 
-## Security rules
-Never put admin tokens, wallet secrets, seed phrases, private keys, passwords or OTPs in browser code or Git. Do not deploy the backend while its CORS origin is a placeholder. Keep admin API routes protected server-side.
+## Security
+Never put admin tokens, wallet secrets, seed phrases, private keys, passwords or OTPs in browser code or Git. The backend is a draft only; do not deploy while its CORS origin is a placeholder. Keep admin API routes protected server-side.
 
 ## Preservation
-The original source pages remain in the LDV repository's staging branch until the standalone website has been verified. LDV Pusat production remains untouched.
+Original source pages remain in the LDV repository's staging branch until the standalone website is fully verified. LDV Pusat production remains untouched.
