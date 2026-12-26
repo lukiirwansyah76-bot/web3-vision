@@ -50,15 +50,19 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>5. Contoh alur sederhana</h2>
+<h2>5. Dari dApp ke blockchain: alur transaksi lebih lengkap</h2>
+<p>Interaksi Web3 biasanya melibatkan beberapa lapisan. Antarmuka aplikasi (dApp) menyiapkan permintaan, wallet membantu pengguna memeriksa dan menandatangani tindakan, sedangkan node atau penyedia RPC menjadi jalur komunikasi ke jaringan. RPC adalah antarmuka komunikasi; penyedia RPC tidak otomatis menjadi validator atau pengendali blockchain.</p>
 <ol class="steps">
-<li>Pengguna membuat instruksi transfer di wallet dan memeriksa detailnya.</li>
-<li>Wallet menyiapkan transaksi untuk jaringan yang dipilih.</li>
-<li>Pengguna menandatangani transaksi secara lokal dengan kunci wallet; kunci rahasia tidak perlu dikirim ke situs penerima.</li>
-<li>Transaksi disiarkan ke node dan menunggu diproses sesuai aturan jaringan.</li>
-<li>Node memverifikasi transaksi, lalu jaringan memperbarui keadaan jika transaksi valid dan berhasil dieksekusi.</li>
-<li>Block explorer menampilkan status dan detail publik transaksi.</li>
+<li><strong>dApp menyiapkan permintaan.</strong> Aplikasi dapat membaca data publik (read) atau menyiapkan transaksi yang mengubah keadaan jaringan (write), misalnya transfer atau pemanggilan smart contract.</li>
+<li><strong>Wallet memeriksa konteks.</strong> Untuk tindakan write, wallet menampilkan jaringan, akun, tujuan, nilai, data panggilan, dan perkiraan biaya. Periksa detail ini sebelum menyetujui.</li>
+<li><strong>Penandatanganan dilakukan oleh wallet.</strong> Wallet menandatangani transaksi menggunakan kunci yang dikelola pengguna. Situs dApp tidak perlu menerima seed phrase atau private key.</li>
+<li><strong>Transaksi dikirim melalui RPC.</strong> Wallet atau aplikasi meneruskan transaksi bertanda tangan ke node melalui endpoint RPC. Endpoint dapat disediakan sendiri atau oleh penyedia infrastruktur.</li>
+<li><strong>Node memeriksa dan menyebarkan transaksi.</strong> Pemeriksaan awal dapat mencakup format, tanda tangan, nonce, saldo, dan aturan protokol. Transaksi yang diterima dapat menunggu di mempool atau antrean sejenis; istilah dan kebijakan antrean berbeda antarjaringan.</li>
+<li><strong>Blok diusulkan dan disepakati.</strong> Penambang atau validator menjalankan peran sesuai mekanisme konsensus. Transaksi yang dipilih dieksekusi dan hasilnya memperbarui keadaan jaringan jika memenuhi aturan.</li>
+<li><strong>Status dan hasil diperiksa.</strong> Receipt atau data transaksi dapat menunjukkan status berhasil/gagal, biaya aktual, blok, dan event yang dihasilkan. Konfirmasi dan finalitas tetap mengikuti aturan jaringan.</li>
 </ol>
+<p><strong>Read vs write:</strong> permintaan read umumnya hanya mengambil data dan tidak memerlukan tanda tangan transaksi atau gas yang dibayar pengguna. Permintaan write mengubah keadaan jaringan, biasanya memerlukan tanda tangan, biaya, dan konfirmasi. Simulasi atau estimasi dari aplikasi bukan jaminan transaksi akan berhasil saat dieksekusi.</p>
+<p><strong>Catatan privasi:</strong> penyedia RPC dapat melihat metadata koneksi dan permintaan yang dikirim melalui layanannya. Untuk aplikasi penting, periksa kebijakan privasi, keandalan, dan sumber endpoint; jangan menganggap semua endpoint sama.</p>
 </article>
 
 <article>
