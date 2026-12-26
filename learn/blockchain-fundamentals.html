@@ -38,7 +38,21 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>3. Transaksi, konfirmasi, dan finalitas</h2>
+<h2>3. Jenis node dan lapisan arsitektur</h2>
+<p><strong>Full node</strong> memeriksa aturan protokol dan memvalidasi data yang diterimanya, dengan kebutuhan penyimpanan dan komputasi yang relatif besar. <strong>Light node</strong> mengunduh data lebih sedikit dan mengandalkan bukti atau bantuan node lain untuk sebagian pemeriksaan. <strong>Archive node</strong> menyimpan riwayat keadaan yang lebih lengkap untuk kebutuhan analisis dan layanan data; tidak setiap pengguna atau aplikasi memerlukannya.</p>
+<p>Node tidak sama dengan validator. Node menjalankan perangkat lunak jaringan dan dapat memverifikasi aturan, sedangkan validator menjalankan tugas konsensus tertentu pada jaringan Proof of Stake. Satu perangkat dapat menjalankan fungsi node dan validator, tetapi keduanya bukan istilah yang saling menggantikan.</p>
+<p>Beberapa blockchain memisahkan fungsi menjadi lapisan:</p>
+<ul>
+<li><strong>Execution layer:</strong> memproses transaksi, menjalankan smart contract, dan menghitung perubahan state.</li>
+<li><strong>Consensus layer:</strong> mengatur kesepakatan peserta mengenai urutan blok dan finalitas.</li>
+<li><strong>Data availability (DA):</strong> memastikan data transaksi yang diperlukan tersedia agar pihak lain dapat memeriksa atau merekonstruksi keadaan jaringan.</li>
+</ul>
+<p>Data availability berbeda dari penyimpanan arsip jangka panjang. Pada rollup, data yang tersedia memungkinkan pengguna atau operator independen memeriksa hasil pemrosesan dan, sesuai desain sistem, membangun kembali keadaan. Sampling ketersediaan data dan jaringan DA khusus merupakan pendekatan teknis yang memiliki asumsi serta trade-off masing-masing.</p>
+<p>Arsitektur modular dapat memisahkan fungsi-fungsi tersebut ke komponen atau jaringan berbeda. Ini memberi fleksibilitas, tetapi menambah ketergantungan antarlapisan, kompleksitas integrasi, dan asumsi keamanan yang perlu diperiksa.</p>
+</article>
+
+<article>
+<h2>4. Transaksi, konfirmasi, dan finalitas</h2>
 <p>Transaksi adalah instruksi yang dikirim ke jaringan, misalnya memindahkan aset atau memanggil fungsi smart contract. Transaksi yang dikirim belum tentu berhasil: ia dapat menunggu, ditolak, gagal saat dieksekusi, atau masuk ke blok. Setelah masuk blok, tingkat kepastian transaksi bergantung pada aturan konsensus dan definisi finalitas jaringan.</p>
 <p>Karena transaksi blockchain sering kali tidak dapat dibatalkan oleh operator pusat, periksa jaringan, alamat tujuan, aset, jumlah, dan detail biaya sebelum menyetujui. Jangan menganggap tampilan “submitted” sama dengan “confirmed” atau “finalized”.</p>
 </article>
