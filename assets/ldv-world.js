@@ -26,3 +26,12 @@ panel.querySelector(".ldvw-close").addEventListener("click",close);
 panel.addEventListener("click",e=>{if(e.target===panel)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.getAttribute("aria-hidden")==="false")close()});
 })();
+/* LDV responsive heading layer */
+(function(){
+  if(document.querySelector('link[data-ldv-heading-layer]')) return;
+  var link=document.createElement('link');
+  link.rel='stylesheet';
+  link.href='https://lukiirwansyah76-bot.github.io/web3-vision/assets/ldv-readable-headings.css?v=20261227-1';
+  link.setAttribute('data-ldv-heading-layer','');
+  document.head.appendChild(link);
+})();
