@@ -57,3 +57,32 @@ article h2,.module-card h2,.guide-card h2{color:#ffad9b!important}
  h2,.section-heading h2,.section-title{font-size:clamp(1.55rem,6vw,2rem)!important}
  h3,.feature h3,.card h3,.tool-card h3{font-size:clamp(1.2rem,4.8vw,1.45rem)!important}
 }
+
+
+/* Shared reading scale for WEB3 articles and main content */
+main p,main li,article p,article li,
+.article-content,.content-body,.guide-content,.lesson-content,
+.knowledge-content,.academy-content,.prose,.description,.subtitle,.lead,.intro{
+  font-size:clamp(15.5px,1.08vw,17px)!important;
+  line-height:1.78!important;
+}
+main h1,article h1{line-height:1.2!important}
+main h2,article h2{line-height:1.3!important}
+main h3,article h3{line-height:1.35!important}
+main label,article label{font-size:15px!important;line-height:1.6!important}
+main small,article small,main figcaption,article figcaption{
+  font-size:14px!important;line-height:1.6!important;
+}
+main th,main td,article th,article td{
+  font-size:14px!important;line-height:1.55!important;
+}
+@media(max-width:600px){
+  main p,main li,article p,article li,
+  .article-content,.content-body,.guide-content,.lesson-content,
+  .knowledge-content,.academy-content,.prose,.description,.subtitle,.lead,.intro{
+    font-size:16px!important;line-height:1.8!important;
+  }
+  main label,article label{font-size:15px!important}
+  main small,article small,main figcaption,article figcaption{font-size:14px!important}
+  main th,main td,article th,article td{font-size:14px!important}
+}
