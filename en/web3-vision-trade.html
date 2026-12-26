@@ -268,7 +268,7 @@ try{
 const response=await fetch(url,{...options,signal:controller.signal});
 if(!response.ok){
 if(response.status===429)throw new Error('CoinGecko rate limit reached. Wait a moment before trying again.');
-throw new Error('HTTP '+response.status+' dari CoinGecko');
+throw new Error('HTTP '+response.status+' from CoinGecko');
 }
 return await response.json();
 }catch(error){
@@ -362,7 +362,7 @@ async function loadAnalysis(id){
  const asset=ASSETS.find(a=>a.id===id);
  if(!asset)return;
  const status=document.getElementById('analysisStatus');
- status.textContent='Mengambil data historis...';
+ status.textContent='Loading historical data...';
  document.getElementById('analysisAsset').textContent=asset.name;
  try{
   const url='https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(id)+'/market_chart?vs_currency=idr&days=365';
@@ -446,9 +446,9 @@ async function loadAnalysis(id){
   if(alignment>=55&&rsi<70){decision='BUY';reason='Bullish alignment is relatively strong; RSI is not yet in the overbought zone';}
   else if(alignment<=-55&&rsi>30){decision='SELL';reason='Bearish alignment is relatively strong; RSI is not yet in the oversold zone';}
   const riskLevel=dailyVolatility>=8?'TINGGI':dailyVolatility>=5?'MENINGKAT':dailyVolatility>=3?'SEDANG':'RELATIF RENDAH';
-  const riskDetail=dailyVolatility>=8?'Extreme volatility for this filter; BUY/SELL signals are withheld':dailyVolatility>=5?'Large price movement; kurangi ukuran posisi dan periksa Stop Loss':dailyVolatility>=3?'Moderate price movement risk; keep using risk limits':'Historical volatility is relatively low; risk remains';
+  const riskDetail=dailyVolatility>=8?'Extreme volatility for this filter; BUY/SELL signals are withheld':dailyVolatility>=5?'Large price movement; reduce position size and review the Stop Loss':dailyVolatility>=3?'Moderate price movement risk; keep using risk limits':'Historical volatility is relatively low; risk remains';
   document.getElementById('marketRiskValue').textContent=riskLevel;
-  document.getElementById('marketRiskDescription').textContent=riskDetail+' · batas filter 8%';
+  document.getElementById('marketRiskDescription').textContent=riskDetail+' · 8% filter threshold';
   if(dailyVolatility>=8){decision='HOLD';reason='Directional signals are withheld because 30-day historical volatility reached '+dailyVolatility.toFixed(2)+'% per day';}
   const el=document.getElementById('signalValue');
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
