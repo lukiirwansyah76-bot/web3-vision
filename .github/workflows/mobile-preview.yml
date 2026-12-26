@@ -56,8 +56,8 @@ jobs:
               const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true });
               const errors = [];
               page.on('pageerror', error => errors.push(error.message));
-              const response = await page.goto('http://127.0.0.1:4173/' + path, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => null);
-              await page.waitForTimeout(1800);
+              const response = await page.goto('http://127.0.0.1:4173/' + path, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => null);
+              await page.waitForTimeout(250);
               const metrics = await page.evaluate(() => ({
                 viewportWidth: document.documentElement.clientWidth,
                 documentWidth: document.documentElement.scrollWidth,
