@@ -1,7 +1,12 @@
 :root{--ldvw-bg:#071321;--ldvw-panel:#0d2034;--ldvw-line:#284963;--ldvw-cyan:#65d8ed;--ldvw-gold:#e9bd72;--ldvw-text:#f3f8fc;--ldvw-muted:#b5c5d4}
-#ldv-world-launcher{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:99980;display:flex;align-items:center;gap:9px;padding:8px 13px 8px 8px;border:1px solid #4d8297;border-radius:999px;background:rgba(7,19,33,.94);color:var(--ldvw-text);font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;box-shadow:0 8px 30px #0008;cursor:pointer;backdrop-filter:blur(12px)}
+#ldv-world-launcher{z-index:99980;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 10px;border:1px solid #4d8297;border-radius:999px;background:linear-gradient(120deg,rgba(9,34,53,.98),rgba(7,19,33,.96));color:var(--ldvw-text);font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;box-shadow:0 8px 30px #0008;cursor:pointer;backdrop-filter:blur(12px);transition:transform .2s,border-color .2s}
+#ldv-world-launcher.ldvw-inline-launcher{position:relative;margin:0 auto 28px;width:max-content;max-width:100%;min-height:104px}
+#ldv-world-launcher.ldvw-global-launcher{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+.ldvw-launcher-label{display:flex;flex-direction:column;gap:5px;text-align:left}
+.ldvw-launcher-label strong{font-size:13px;letter-spacing:.13em}
+.ldvw-launcher-label small{font-size:9px;letter-spacing:.08em;color:var(--ldvw-muted)}
 #ldv-world-launcher:hover{border-color:var(--ldvw-cyan);transform:translateY(-2px)}
-.ldvw-orb{position:relative;display:block;width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 28%,#a4f2ff 0,#278db4 22%,#0c4770 56%,#061b37 78%);box-shadow:inset -7px -5px 12px #020c24,inset 3px 3px 9px #a7f6ff99,0 0 16px #3dc5e955}
+.ldvw-orb{position:relative;display:block;width:54px;height:54px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 28%,#a4f2ff 0,#278db4 22%,#0c4770 56%,#061b37 78%);box-shadow:inset -7px -5px 12px #020c24,inset 3px 3px 9px #a7f6ff99,0 0 16px #3dc5e955}
 .ldvw-orb:before{content:"";position:absolute;inset:-15%;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 10px,#9beeff88 11px 12px,transparent 13px 21px),repeating-linear-gradient(0deg,transparent 0 10px,#9beeff55 11px 12px,transparent 13px 21px);animation:ldvw-spin 9s linear infinite;mask-image:radial-gradient(ellipse,#000 48%,transparent 70%)}
 .ldvw-orb:after{content:"";position:absolute;inset:8% 16%;border-radius:45% 55% 50% 42%;background:linear-gradient(130deg,#8ee3a8 0 18%,transparent 19% 29%,#6bcf91 30% 48%,transparent 49% 59%,#80dca0 60% 72%,transparent 73%);opacity:.9;filter:drop-shadow(0 0 3px #7de7ae);animation:ldvw-spin 14s linear infinite}
 @keyframes ldvw-spin{to{transform:rotate(360deg)}}
@@ -25,4 +30,6 @@
 .ldvw-card a:hover{text-decoration:underline}
 .ldvw-foot{margin-top:18px;text-align:center;color:#8da5b8;font:10px/1.5 system-ui,sans-serif;letter-spacing:.08em}
 @media(prefers-reduced-motion:reduce){.ldvw-orb:before,.ldvw-orb:after{animation:none}#ldv-world-launcher:hover{transform:none}}
-@media(max-width:480px){#ldv-world-launcher{right:12px;bottom:14px}.ldvw-dialog{padding:18px}.ldvw-head{padding-bottom:16px}}
+#ldv-world-launcher.ldvw-inline-launcher .ldvw-orb{width:88px;height:88px;box-shadow:inset -12px -8px 18px #020c24,inset 5px 5px 14px #a7f6ff99,0 0 30px #3dc5e977}
+#ldv-world-launcher.ldvw-inline-launcher .ldvw-launcher-label strong{font-size:15px}
+@media(max-width:480px){#ldv-world-launcher.ldvw-global-launcher{right:10px;top:max(10px,env(safe-area-inset-top))}#ldv-world-launcher.ldvw-inline-launcher{gap:10px;padding:8px 16px 8px 8px;min-height:84px}#ldv-world-launcher.ldvw-inline-launcher .ldvw-orb{width:72px;height:72px}#ldv-world-launcher.ldvw-inline-launcher .ldvw-launcher-label strong{font-size:12px}#ldv-world-launcher.ldvw-inline-launcher .ldvw-launcher-label small{font-size:8px}.ldvw-dialog{padding:18px}.ldvw-head{padding-bottom:16px}}
