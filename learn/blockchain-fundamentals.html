@@ -96,9 +96,45 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 <p>Sebelum memakai L2, periksa siapa yang mengoperasikan sequencer, bagaimana data tersedia, bagaimana proses penarikan ke L1 bekerja, apakah ada jeda penarikan, siapa yang dapat melakukan upgrade, serta risiko bridge. Biaya lebih rendah atau transaksi lebih cepat bukan bukti bahwa keamanan setara dengan L1.</p>
 </article>
 <article>
-<h2>9. Interoperabilitas dan bridge</h2>
-<p>Blockchain yang berbeda tidak otomatis berbagi keadaan atau aset. Bridge dan protokol interoperabilitas mencoba memindahkan pesan atau representasi aset ant jaringan. Mekanismenya dapat melibatkan kontrak, validator, multisig, relayer, atau asumsi kepercayaan lain.</p>
-<p>Wrapped asset pada satu jaringan biasanya merupakan representasi dari aset atau klaim yang berada di jaringan lain; nilainya bergantung pada mekanisme penerbitan dan penukaran. Sebelum memakai bridge, verifikasi domain dan kontrak, jaringan asal dan tujuan, aset yang diterima, biaya, likuiditas, serta mekanisme keamanan dan pemulihan.</p>
+<h2>9. Interoperabilitas, cross-chain, dan bridge</h2>
+<p>Blockchain yang berbeda tidak otomatis berbagi keadaan, saldo, atau riwayat transaksi. Interoperabilitas adalah kemampuan sistem-sistem tersebut bertukar informasi atau menjalankan tindakan lintas jaringan. Bridge merupakan salah satu bentuk penghubung, tetapi tidak semua interoperabilitas berarti memindahkan token.</p>
+<h3>Pesan lintas jaringan berbeda dari perpindahan aset</h3>
+<p><strong>Cross-chain messaging</strong> menyampaikan pesan atau instruksi dari satu jaringan agar dapat diverifikasi dan diproses oleh aplikasi di jaringan lain. <strong>Asset bridge</strong> memindahkan aset atau membuat representasinya tersedia pada jaringan tujuan. Sebuah protokol dapat mendukung salah satu atau keduanya; jangan menganggap keberhasilan pengiriman pesan otomatis berarti aset telah berpindah.</p>
+<h3>Pola umum bridge</h3>
+<ul>
+<li><strong>Lock-and-mint:</strong> aset asli dikunci pada jaringan asal, lalu representasi token dicetak pada jaringan tujuan. Penukaran kembali memerlukan mekanisme pembakaran representasi dan pelepasan aset yang dikunci.</li>
+<li><strong>Burn-and-release:</strong> representasi aset dibakar pada satu jaringan, lalu aset atau representasi yang sesuai dilepas pada jaringan lain.</li>
+<li><strong>Liquidity-based:</strong> penyedia likuiditas mengirim aset yang tersedia di jaringan tujuan, sementara saldo atau klaim diselesaikan melalui mekanisme protokol.</li>
+</ul>
+<p>Setiap pola memiliki risiko berbeda. Wrapped asset bukan aset asli pada jaringan tujuan; nilainya bergantung pada cadangan, kontrak, proses penebusan, dan pihak atau mekanisme yang menjaga hubungan antara representasi dengan aset dasarnya.</p>
+<h3>Komponen dan asumsi kepercayaan</h3>
+<ul>
+<li><strong>Smart contract:</strong> mengunci, mencetak, membakar, atau memproses pesan. Bug maupun hak upgrade yang terlalu terpusat dapat menjadi risiko.</li>
+<li><strong>Relayer:</strong> menyampaikan pesan atau bukti antarjaringan. Relayer dapat memengaruhi ketersediaan dan waktu pengiriman; apakah ia juga dipercaya untuk validitas pesan bergantung pada desain protokol.</li>
+<li><strong>Validator atau signer set:</strong> sekelompok pihak yang dapat mengesahkan pesan. Periksa jumlah, independensi, ambang tanda tangan, dan risiko kolusi atau kompromi.</li>
+<li><strong>Light client atau proof verification:</strong> pendekatan yang memverifikasi bukti atau informasi konsensus jaringan asal. Keamanannya bergantung pada implementasi, data yang tersedia, dan aturan verifikasinya.</li>
+<li><strong>Oracle dan komponen eksternal:</strong> dapat memasok data atau sinyal yang dibutuhkan sistem. Sumber data dan jalur operasional tambahan memperluas permukaan serangan.</li>
+</ul>
+<p>Label seperti “trustless”, “audited”, atau “decentralized” tidak cukup untuk menilai keamanan. Cari tahu siapa yang dapat menghentikan sistem, mengubah kontrak, mengesahkan pesan, memulihkan layanan, atau mengendalikan aset saat terjadi insiden. Audit juga bukan jaminan bebas bug.</p>
+<h3>Risiko khusus lintas jaringan</h3>
+<ul>
+<li>Eksploitasi kontrak, pencurian kunci signer, atau kolusi validator dapat menghasilkan pesan palsu atau pelepasan aset tanpa dasar yang sah.</li>
+<li>Finalitas jaringan asal yang belum tercapai dapat menyebabkan pesan diproses terlalu dini. Protokol perlu menetapkan konfirmasi dan penanganan reorganisasi chain.</li>
+<li>Pesan yang diputar ulang, salah urut, atau diproses lebih dari sekali dapat memicu tindakan yang tidak diinginkan jika nonce dan perlindungan replay tidak dirancang benar.</li>
+<li>Gangguan relayer, kemacetan, jeda penarikan, atau likuiditas tipis dapat membuat transfer tertunda atau mahal.</li>
+<li>Perbedaan chain ID, format alamat, standar token, dan aset dengan nama serupa dapat menyebabkan pengguna mengirim ke jaringan atau kontrak yang salah.</li>
+<li>Biaya transaksi jaringan tujuan mungkin tetap diperlukan untuk menyelesaikan tindakan setelah transfer tiba.</li>
+</ul>
+<h3>Checklist sebelum menggunakan bridge</h3>
+<ol>
+<li>Mulai dari dokumentasi resmi jaringan atau protokol; ketik domain sendiri dan waspadai iklan, pesan pribadi, serta tautan tiruan.</li>
+<li>Pastikan jaringan asal dan tujuan, chain ID, alamat kontrak token, serta jenis aset yang akan diterima.</li>
+<li>Baca bagaimana aset dijamin atau disediakan, siapa yang memverifikasi pesan, dan apakah ada jeda finalitas atau penarikan.</li>
+<li>Periksa status layanan, biaya total, likuiditas, batas transfer, dan kebutuhan gas pada jaringan tujuan.</li>
+<li>Uji dengan jumlah kecil hanya jika risikonya dapat diterima; transaksi kecil tetap bukan bukti bahwa protokol aman.</li>
+<li>Jangan pernah memasukkan seed phrase atau private key ke situs bridge. Periksa detail transaksi dan approval di wallet sebelum menandatangani.</li>
+</ol>
+<p>Jangan menilai bridge hanya dari kecepatan, biaya, volume, atau tampilan antarmuka. Tidak ada checklist singkat yang dapat menjamin bridge bebas risiko; pahami asumsi keamanan dan konsekuensi jika satu komponennya gagal.</p>
 </article>
 <article>
 <h2>Checklist sebelum memakai jaringan</h2>
