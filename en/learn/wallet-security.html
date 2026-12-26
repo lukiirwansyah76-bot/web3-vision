@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical Web3 wallet security guide covering seed phrases, private keys, signatures, token approvals, phishing, device safety, and incident response.">
+<title>Wallet Security: Protect Your Web3 Access and Assets | WEB3 VISION</title>
+<link rel="stylesheet" href="../../web3-gold-theme.css">
+<style>body{max-width:900px;margin:auto;padding:22px;font:16px/1.75 Arial,sans-serif;background:#111214;color:#f4efe4}a{color:#e5c574}h1,h2,h3{color:#e5c574}article,.note{padding:18px;border:1px solid #51452b;border-radius:14px;margin:18px 0}li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}</style>
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/wallet-security.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/web3-vision/learn/wallet-security.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/wallet-security.html">
+<link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/web3-vision/learn/wallet-security.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wallet Security: Protect Your Web3 Access and Assets | WEB3 VISION">
+<meta property="og:description" content="Learn how to protect wallet secrets, review signatures and approvals, avoid phishing, and respond to suspected compromise.">
+<meta property="og:url" content="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/wallet-security.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wallet Security | WEB3 VISION">
+<meta name="twitter:description" content="Protect wallet secrets, review signatures and approvals, avoid phishing, and respond to suspected compromise.">
+</head>
+<body>
+<p><a href="../index.html">◈ WEB3 VISION</a> / <a href="../web3-directory.html">Knowledge Directory</a></p>
+<main>
+<p class="meta">SECURITY · SELF-CUSTODY · Updated 26 December 2026</p>
+<h1>Wallet Security Essentials</h1>
+<p>A Web3 wallet does not literally store coins. It manages cryptographic keys that establish control over an address and allow users to sign instructions. Anyone who controls those keys or obtains a harmful authorization may be able to move assets. Wallet security therefore includes protecting secrets, devices, websites you visit, and every signing request you approve.</p>
+<article>
+<h2>1. Seed phrases and private keys</h2>
+<p>A <strong>seed phrase</strong> is a sequence of recovery words that can be used to derive wallet keys. A <strong>private key</strong> is a cryptographic secret that authorizes signatures. Both can provide control over assets and must never be shared.</p>
+<ul>
+<li>Never enter a seed phrase or private key into a website form, chat, email, or cloud document.</li>
+<li>Do not photograph them or store them as plain text in your gallery, notes, or clipboard.</li>
+<li>Beware of fake support accounts asking for a recovery phrase for “verification.”</li>
+<li>If a secret is exposed, treat the wallet as compromised and move any remaining safe assets to a new wallet created on a trusted device.</li>
+</ul>
+</article>
+<article>
+<h2>2. Understand Connect, Sign, and Send</h2>
+<ul>
+<li><strong>Connect:</strong> allows an application to view the selected public address. It does not automatically authorize the app to move assets.</li>
+<li><strong>Sign message:</strong> signs a message. Some messages can grant permissions or create consequential commitments; do not assume every signature is harmless just because it has no gas fee.</li>
+<li><strong>Approve / Permit:</strong> grants a contract or application permission to spend specified tokens. Check the token, allowance, spender, and expiration where available.</li>
+<li><strong>Send / Contract interaction:</strong> transfers assets or executes a contract function. Review the transaction details and understand that the result may be permanent.</li>
+</ul>
+<p>If your wallet displays data you cannot understand, stop. Do not sign simply because a page claims a signature is required to log in, claim a reward, or verify an account.</p>
+</article>
+<article>
+<h2>3. Risks of overly broad token approvals</h2>
+<p>Some applications request very large or unlimited token allowances to make later transactions more convenient. An active allowance can become a risk if the application, contract, or interface is later compromised. Where supported, grant the smallest reasonable allowance, use only applications you actually need, and review or revoke permissions that are no longer required using a trusted approval checker.</p>
+<p>Revoking an allowance may require a network transaction fee. Revocation does not reverse transfers that have already happened.</p>
+</article>
+<article>
+<h2>4. Phishing and wallet drainers</h2>
+<p>Fake websites can imitate official pages and then request a connection, signature, approval, or delegation that looks like an ordinary claim process. Check domain names character by character. Avoid entering through ads, private messages, comments, or shortened links that cannot be verified. Open projects through known official channels and cross-check contract addresses against official announcements.</p>
+<ul>
+<li>Free rewards that pressure users to act immediately are a warning sign.</li>
+<li>Do not install wallet extensions or applications from files sent in private messages.</li>
+<li>Do not trust screenshots as proof that a claim or token is genuine.</li>
+<li>Do not share your screen while viewing wallet secrets.</li>
+</ul>
+</article>
+<article>
+<h2>5. Separate wallets by purpose</h2>
+<p>Consider using separate wallets for long-term holdings, trying new applications, and everyday activity. An experimental wallet should contain only an amount you can afford to put at risk. Separation can limit the impact of a mistake or malicious application, but it does not eliminate risk.</p>
+</article>
+<article>
+<h2>6. Recovery, devices, and protection limits</h2>
+<p>Wallet recovery depends on the wallet type. With self-custody, users are generally responsible for safeguarding their recovery secrets. Custodial services may use a different account recovery process. Do not assume customer support can recover a lost seed phrase or reverse a blockchain transaction.</p>
+<p>Update your operating system and applications through official stores or websites, use a device screen lock, avoid APKs or browser extensions sent through private messages, and be cautious with remote-access applications. A hardware wallet can help keep keys separate from an internet-connected device, but it does not protect users from a wrong recipient address, malicious approvals, or screen manipulation.</p>
+</article>
+<article>
+<h2>7. What to do if a wallet may be compromised</h2>
+<ol>
+<li><strong>Stop interacting.</strong> Disconnect from the suspected website or application. Do not follow “recovery help” links sent through private messages.</li>
+<li><strong>Identify what was exposed.</strong> Simply connecting a public address is different from signing a message, granting a token approval, or revealing a seed phrase/private key. Review activity and permissions through your wallet or a trusted block explorer.</li>
+<li><strong>If an approval looks suspicious:</strong> review and revoke it through an official interface or a trusted tool for that network. Revoking permission does not reverse completed transactions or recover assets already transferred.</li>
+<li><strong>If a seed phrase or private key was exposed:</strong> treat every account derived from that secret as compromised. From a clean, trusted device, create a new wallet with new secrets and carefully move any assets that can still be recovered. Never reuse the exposed seed phrase.</li>
+<li><strong>Secure related devices and accounts.</strong> Remove suspicious applications or extensions, update the system, review remote access, and change related account passwords if there is evidence they were also exposed. Changing an application password does not replace a leaked private key.</li>
+<li><strong>Preserve evidence.</strong> Record addresses, transaction hashes, URLs, timestamps, and relevant messages for reporting through official channels. Do not pay anyone promising asset recovery or asking for wallet secrets.</li>
+</ol>
+<p>The speed and order of these actions depend on the incident. If a device may still be controlled by someone else, do not enter new secrets on that device.</p>
+</article>
+<article>
+<h2>Checklist before approving a wallet request</h2>
+<ol>
+<li>Is the domain and application genuinely official?</li>
+<li>Do the network and contract address match?</li>
+<li>Is the request a connection, message signature, approval, or transaction?</li>
+<li>Are the amount, spender, token, and permissions clear?</li>
+<li>Can the permission be limited or revoked later?</li>
+<li>Do I understand the outcome? If not, cancel.</li>
+</ol>
+</article>
+<article>
+<h2>Official resources</h2>
+<ul>
+<li><a href="https://ethereum.org/security/ethereum/" target="_blank" rel="noopener noreferrer">Ethereum.org — How to keep your crypto safe</a></li>
+<li><a href="https://ethereum.org/security/scams/" target="_blank" rel="noopener noreferrer">Ethereum.org — How to spot crypto scams</a></li>
+<li><a href="https://ethereum.org/reports/trillion-dollar-security/" target="_blank" rel="noopener noreferrer">Ethereum.org — Trillion Dollar Security: security challenges overview</a></li>
+</ul>
+</article>
+<div class="note"><strong>Core principle:</strong> WEB3 VISION will never ask for your seed phrase, private key, password, or OTP. Never send these secrets to anyone, including people claiming to be administrators.</div>
+<p><strong>Note:</strong> This educational guide does not guarantee the security of any wallet or application. Interfaces and risks can change as protocols are updated.</p>
+<article class="related-reading"><h2>Related Reading</h2><p>Continue with guides covering related technology and risks:</p>
+<ul>
+<li><a href="smart-contracts.html" lang="id" hreflang="id">Smart Contracts &amp; dApps (Indonesian)</a></li>
+<li><a href="airdrop-risk-checklist.html">Airdrop Scam &amp; Wallet Safety Checklist</a></li>
+<li><a href="../../security-first.html" lang="id" hreflang="id">Security First (Indonesian)</a></li>
+<li><a href="blockchain-fundamentals.html" lang="id" hreflang="id">Blockchain Fundamentals (Indonesian)</a></li>
+</ul></article>
+<p><a href="../web3-directory.html">← Back to Knowledge Directory</a> · <a href="../index.html">WEB3 VISION Home</a> · <a href="../../learn/wallet-security.html" lang="id" hreflang="id">Bahasa Indonesia</a></p>
+</main>
+</body></html>
