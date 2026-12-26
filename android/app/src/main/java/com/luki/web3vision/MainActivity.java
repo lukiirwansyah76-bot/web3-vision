@@ -23,6 +23,7 @@ public class MainActivity extends Activity {
             "small,figcaption,.eyebrow,.market-live,.market-updated,.market-preview-note," +
             ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:12px!important;line-height:1.45!important}" +
             "label,th,td{font-size:13px!important;line-height:1.5!important}" +
+            "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
             "@media(max-width:600px){" +
             "h1,.page-title,.hero-title{font-size:clamp(26px,7vw,34px)!important;line-height:1.15!important}" +
             "h2,.section-title,.section-heading h2{font-size:clamp(22px,5.8vw,28px)!important;line-height:1.25!important}" +
@@ -30,6 +31,7 @@ public class MainActivity extends Activity {
             "small,figcaption,.eyebrow,.market-live,.market-updated,.market-preview-note," +
             ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:11px!important}" +
             "label,th,td{font-size:12px!important}" +
+            "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
             "}";
         String js = "(function(){" +
             "var id='web3-android-layout',s=document.getElementById(id);" +
@@ -40,9 +42,10 @@ public class MainActivity extends Activity {
             "if(!hero||!h||!g||!g.classList.contains('ldvw-hero-launcher'))return;" +
             "var hr=hero.getBoundingClientRect(),r=h.getBoundingClientRect();" +
             "var center=(r.top-hr.top)+r.height/2;" +
-            "hero.style.setProperty('--ldvw-heading-center',center+'px');" +
+            "g.style.setProperty('--web3-android-heading-center',center+'px');" +
             "}" +
             "alignGlobe();" +
+            "var mo=new MutationObserver(alignGlobe);mo.observe(document.documentElement,{childList:true,subtree:true});" +
             "if(!window.__web3AndroidLayoutBound){" +
             "window.__web3AndroidLayoutBound=true;" +
             "window.addEventListener('resize',alignGlobe,{passive:true});" +
@@ -72,9 +75,9 @@ public class MainActivity extends Activity {
         settings.setLoadsImagesAutomatically(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
-        settings.setUseWideViewPort(false);
+        settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(false);
-        settings.setTextZoom(90);
+        settings.setTextZoom(100);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
