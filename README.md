@@ -15,11 +15,13 @@ https://github.com/lukiirwansyah76-bot/web3-vision
 ## Separation and publishing
 - [x] Created a separate public repository.
 - [x] Migrated all 32 original website files.
-- [x] Verified all 32 files in the repository tree.
+- [x] Verified all 32 original standalone site files in the repository tree.
+- [x] Preserved 99 additional WEB3/blockchain source files under `legacy-web3/` for content review and consolidation.
+- [x] Preserved the LUKI AIRDROP module under `airdrop-system/` (10 files including its README) and the separate legacy Worker/D1 source under `backend/legacy-web3-airdrop/` (3 files).
 - [x] Enabled GitHub Pages; the Pages build/deployment workflow completed successfully.
 - [x] Added canonical URLs to all 23 indexable HTML pages.
 - [x] Added a sitemap containing 23 indexable pages.
-- [x] Added robots.txt and excluded the draft backend folder from crawling.
+- [x] Added robots.txt and excluded draft backend, legacy WEB3 archive, and airdrop-system folders from crawling.
 - [x] Kept LDV Pusat production repository and its main branch untouched.
 - [ ] Verify the rendered site in a real browser and test mobile behavior.
 - [ ] Submit the sitemap to Google Search Console after confirming the public URL.
