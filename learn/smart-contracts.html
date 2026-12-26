@@ -20,6 +20,13 @@
 <p>Sebagian kontrak bersifat tidak dapat diubah setelah deployment, sementara desain lain menggunakan proxy atau mekanisme upgrade. Upgrade dapat memperbaiki bug, tetapi juga berarti pihak tertentu mungkin memiliki kewenangan mengubah logika. Periksa dokumentasi: siapa pemegang admin, apakah ada multisig, timelock, batas kewenangan, dan bagaimana perubahan diumumkan.</p></article>
 <article><h2>5. Apa arti audit?</h2>
 <p>Audit adalah pemeriksaan kode dan desain oleh pihak tertentu pada ruang lingkup dan versi tertentu. Audit bukan sertifikat bahwa proyek bebas risiko. Periksa nama auditor, tanggal, alamat kontrak, commit atau versi kode, temuan yang belum diperbaiki, dan apakah kontrak yang digunakan sama dengan yang diaudit. Bug baru, perubahan kontrak, oracle, bridge, atau antarmuka tetap dapat menimbulkan risiko.</p></article>
+<article><h2>6. EVM, ABI, dan verifikasi kontrak</h2>
+<p>Pada ekosistem Ethereum, Ethereum Virtual Machine (EVM) adalah lingkungan eksekusi untuk bytecode smart contract. Bahasa seperti Solidity dapat dikompilasi menjadi bytecode yang dijalankan jaringan EVM. Jaringan lain dapat kompatibel dengan EVM, tetapi kompatibilitas tidak berarti semua aturan, biaya, atau asumsi keamanannya identik.</p>
+<p>ABI (Application Binary Interface) menjelaskan cara aplikasi menyusun pemanggilan fungsi dan membaca hasil kontrak. Block explorer yang menampilkan kode sumber terverifikasi membantu membandingkan kode yang dipublikasikan dengan bytecode di jaringan. Label “verified” hanya membantu pemeriksaan sumber; itu bukan audit dan bukan jaminan kontrak aman.</p>
+</article>
+<article><h2>7. Event, log, dan data off-chain</h2>
+<p>Kontrak dapat menghasilkan event atau log agar aplikasi dan layanan indeks dapat mendeteksi aktivitas tertentu. Antarmuka sering menggabungkan data on-chain dengan indeks, API, penyimpanan, atau server off-chain. Karena itu, tampilan aplikasi bisa terlambat atau salah meskipun data blockchain tersedia. Untuk tindakan penting, cocokkan alamat kontrak, transaksi, dan event melalui block explorer jaringan yang tepat.</p>
+</article>
 <article><h2>Checklist sebelum berinteraksi</h2>
 <ul><li>Pastikan domain aplikasi dan alamat kontrak berasal dari dokumentasi resmi.</li><li>Cocokkan chain/network dan token yang akan digunakan.</li><li>Baca fungsi yang akan dipanggil dan izin yang diminta wallet.</li><li>Periksa apakah kontrak dapat di-upgrade dan siapa yang mengendalikannya.</li><li>Cari audit yang cocok dengan versi dan alamat kontrak, bukan sekadar logo audit.</li><li>Mulai dengan nominal kecil hanya jika tetap memahami risikonya; nominal kecil bukan jaminan aman.</li></ul></article>
 <article><h2>Sumber teknis</h2><ul>
