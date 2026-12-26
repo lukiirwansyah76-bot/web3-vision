@@ -29,6 +29,8 @@ small{color:#a9c4d8}
 <main>
 <section class="panel"><h2>1. Mapping and Balance Exercise</h2><p>A mapping stores address-to-balance pairs. Try changing Alice's balance as the contract owner.</p>
 <p>Owner account: <code>0xOWNER</code></p>
+<label>Simulation caller account<br><select id="caller"><option value="OWNER">0xOWNER (owner)</option><option value="OTHER">0xOTHER (not the owner)</option></select></label>
+<p><small>The Lab demonstrates a basic access check based on the selected account. This is a JavaScript simulation, not on-chain access control.</small></p>
 <label>New Alice balance<br><input id="newBalance" type="number" min="0" value="100"></label>
 <button id="setBalance">Set balance (onlyOwner)</button><div class="output" id="balances">Alice: 100
 Bob: 50</div></section>
@@ -91,6 +93,10 @@ function render(){
 }
 
 el("setBalance").onclick=()=>{
+ if(el("caller").value!=="OWNER"){
+  log("Rejected: only 0xOWNER may change the balance in this simulation.");
+  return;
+ }
  const n=Number(el("newBalance").value);
  if(!Number.isFinite(n)||n<0){
   log("Rejected: enter a valid balance.");
@@ -138,6 +144,7 @@ el("check").onclick=()=>{
 
 el("reset").onclick=()=>{
  balances={...initial};
+ el("caller").value="OWNER";
  quizResult="";
  quizPassed=false;
  el("newBalance").value=100;
