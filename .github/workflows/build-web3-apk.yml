@@ -25,11 +25,20 @@ jobs:
       - name: Build standalone APK
         working-directory: android
         run: gradle --no-daemon assembleDebug
-      - name: Verify APK output
+      - name: Verify APK structure and package identity
         run: |
-          test -s android/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Upload APK artifact
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          SIZE=$(stat -c%s "$APK")
+          echo "APK size: $SIZE bytes"
+          test "$SIZE" -gt 100000
+          unzip -t "$APK"
+          unzip -l "$APK" | grep -E 'classes.dex|AndroidManifest.xml|resources.arsc'
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
+          test -n "$AAPT"
+          "$AAPT" dump badging "$APK" | tee /tmp/apk-badging.txt
+          grep -q "package: name='com.luki.web3vision'" /tmp/apk-badging.txt
+      - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: WEB3-VISION-Android-APK
