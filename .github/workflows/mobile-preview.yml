@@ -1,6 +1,8 @@
 name: Mobile layout preview
 
 on:
+  push:
+    branches: [responsive-mobile-fix]
   pull_request:
     branches: [main]
   workflow_dispatch:
