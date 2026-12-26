@@ -43,12 +43,22 @@ small{color:#a9c4d8}
 <li><b>Array:</b> stores a collection of elements.</li>
 </ul>
 <h3>Mapping Example</h3>
-<pre><code>mapping(address =&gt; uint256) public balances;
+<pre><code>address public immutable owner;
+mapping(address =&gt; uint256) public balances;
 
-function setBalance(uint256 amount) public {
-    balances[msg.sender] = amount;
+constructor() {
+    owner = msg.sender;
+}
+
+modifier onlyOwner() {
+    require(msg.sender == owner, "Not owner");
+    _;
+}
+
+function setBalance(address account, uint256 amount) external onlyOwner {
+    balances[account] = amount;
 }</code></pre>
-<p>This is an educational example, not a production-ready token balance system.</p>
+<p>This example demonstrates a basic access check. Only the address recorded as the owner during deployment can call the function. It is not a production-ready token balance system; access design and business logic still require testing.</p>
 <h3>Access Control</h3>
 <p>Use access restrictions such as an onlyOwner pattern for administrative functions. Permissions must be carefully designed and tested.</p>
 <button onclick="done(0)">Mark Module 1 Complete</button>
@@ -134,10 +144,28 @@ function setBalance(uint256 amount) public {
 </main><footer><small>© 2026 WEB3 VISION | Educational content, not investment advice or a guarantee of security.</small></footer>
 <script>
 const key="web3vision_advanced_course_en_v1";
-function data(){try{return JSON.parse(localStorage.getItem(key)||'{"modules":[],"passed":false}')}catch(e){return {modules:[],passed:false}}}
-function save(d){localStorage.setItem(key,JSON.stringify(d))}
-function render(){const d=data(),n=d.modules.length;document.getElementById("bar").style.width=(n/4*100)+"%";document.getElementById("progressText").textContent=n+" of 4 modules completed"+(d.passed?" — Quiz passed ✓":"");d.modules.forEach(i=>{const b=document.querySelectorAll(".lesson button")[i];if(b)b.textContent="Module "+(i+1)+" Complete ✓"})}
-function done(i){const d=data();if(!d.modules.includes(i))d.modules.push(i);save(d);render()}
+function data(){
+ try{
+  const d=JSON.parse(localStorage.getItem(key)||'{"modules":[],"passed":false}');
+  const modules=Array.isArray(d.modules)?[...new Set(d.modules.filter(i=>Number.isInteger(i)&&i>=0&&i<4))]:[];
+  return {modules,passed:d.passed===true};
+ }catch(e){return {modules:[],passed:false}}
+}
+function save(d){
+ try{localStorage.setItem(key,JSON.stringify(d));return true}
+ catch(e){return false}
+}
+function render(){
+ const d=data(),n=d.modules.length;
+ document.getElementById("bar").style.width=(n/4*100)+"%";
+ document.getElementById("progressText").textContent=n+" of 4 modules completed"+(d.passed?" — Quiz passed ✓":"");
+ d.modules.forEach(i=>{const b=document.querySelectorAll(".lesson button")[i];if(b)b.textContent="Module "+(i+1)+" Complete ✓"});
+}
+function done(i){
+ const d=data();if(!d.modules.includes(i))d.modules.push(i);
+ if(!save(d)){document.getElementById("progressText").textContent="Progress changed but could not be saved in this browser.";return}
+ render();
+}
 function grade(){
 const answers=[1,0,2,0,1],explanations=[
 "Solidity is used to write smart contracts for EVM-compatible blockchain networks.",
