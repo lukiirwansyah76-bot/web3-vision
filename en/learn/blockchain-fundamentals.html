@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn how blockchains work: blocks, hashes, nodes, consensus, transactions, finality, gas fees, decentralization, scaling, interoperability, and bridge risks.">
+<title>Blockchain Fundamentals: How Distributed Networks Work | WEB3 VISION</title>
+<link rel="stylesheet" href="../../web3-gold-theme.css">
+<style>body{max-width:900px;margin:auto;padding:22px;font:16px/1.75 Arial,sans-serif;background:#111214;color:#f4efe4}a{color:#e5c574}h1,h2,h3{color:#e5c574}article,.note{padding:18px;border:1px solid #51452b;border-radius:14px;margin:18px 0}li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}</style>
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/blockchain-fundamentals.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/web3-vision/learn/blockchain-fundamentals.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/blockchain-fundamentals.html">
+<link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/web3-vision/learn/blockchain-fundamentals.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Blockchain Fundamentals: How Distributed Networks Work | WEB3 VISION"><meta property="og:description" content="Understand blocks, hashes, nodes, consensus, transactions, finality, scaling, interoperability, and bridge risks."><meta property="og:url" content="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/blockchain-fundamentals.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Blockchain Fundamentals | WEB3 VISION"><meta name="twitter:description" content="Understand blocks, hashes, nodes, consensus, transactions, finality, scaling, interoperability, and bridge risks.">
+</head><body><p><a href="../index.html">◈ WEB3 VISION</a> / <a href="../web3-directory.html">Knowledge Directory</a></p><main>
+<p class="meta">LEARN · FOUNDATIONS · Updated 26 December 2026</p><h1>Blockchain Fundamentals</h1>
+<p>A blockchain is a digital database replicated and updated by many computers in a network. Transaction records are grouped into blocks, and each block is cryptographically linked to the previous one. Network rules, verification, and consensus allow participants to agree on a shared history without relying on one central operator.</p>
+<article><h2>1. What does a blockchain actually store?</h2>
+<p>Imagine a shared ledger whose copies are held by many participants. When a valid transaction occurs, the network updates its records according to protocol rules. On public blockchains, transaction data is generally visible to anyone. Wallet addresses are usually pseudonymous, however, not a guarantee of anonymity: transaction patterns may connect activity to real-world identities.</p>
+<p>A block commonly contains a group of transactions, time or ordering information, and a cryptographic reference to the previous block. If historical data is changed, subsequent hash references no longer match. This makes tampering detectable, but it does not mean every blockchain is impossible to attack or that every recorded claim is automatically true.</p></article>
+<article><h2>2. The roles of nodes, validators, and consensus</h2><ul>
+<li><strong>Node:</strong> a computer running network software to receive, check, and distribute data according to protocol rules.</li>
+<li><strong>Consensus:</strong> the rules and incentives that help network participants agree on blockchain ordering and state.</li>
+<li><strong>Validator:</strong> a specific role in Proof of Stake networks, helping propose or attest to blocks while committing stake under protocol rules.</li>
+<li><strong>Miner:</strong> a role in Proof of Work networks, using computation to compete to produce blocks.</li></ul>
+<p>These terms are not interchangeable. Ethereum currently uses Proof of Stake; Bitcoin uses Proof of Work. Each network has different designs, security assumptions, and trade-offs.</p></article>
+<article><h2>3. Consensus mechanisms: PoW, PoS, and variations</h2>
+<p>Consensus is the protocol's method for selecting or coordinating block proposers, checking blocks, and determining which history the network accepts. It is more than a vote: it includes validation rules, incentives, penalties, and how the network handles disruption and dishonest participants.</p>
+<h3>Proof of Work (PoW)</h3><p>In PoW, miners use computing power to compete to find a solution that meets the protocol target. Nodes still verify that the block and proof of work follow the rules. Security depends in part on the cost of acquiring and operating computing power, mining distribution, and economic incentives. Energy use and potential concentration of mining hardware are important trade-offs. Bitcoin is a PoW example.</p>
+<h3>Proof of Stake (PoS)</h3><p>In PoS, validators lock stake or receive delegation under network rules. The protocol selects or schedules validators to propose and/or attest to blocks. Rewards, penalties, unbonding periods, and participation requirements differ across networks. PoS generally reduces the need for PoW-style computational competition, but introduces risks such as stake concentration, operator errors, and protocol penalties. Ethereum uses PoS.</p>
+<h3>Delegated Proof of Stake (DPoS) and Proof of Authority (PoA)</h3><p>DPoS uses delegation or voting to select a group of block producers. Coordination may be simpler, but a limited producer set and voter participation can affect how control is distributed. PoA relies on a set of validators or authorities whose identities or eligibility are defined by network rules. It may suit permissioned networks, but trust in the operator and authority-selection process must be considered.</p>
+<h3>Finality and consensus risks</h3><p>Finality is the degree of certainty that a block will not be reverted under protocol rules. Some networks have probabilistic finality: more subsequent blocks reduce the chance of a reorganization, but do not make it zero. Other networks use explicit finality mechanisms requiring a validator approval threshold. Network disruption, low validator participation, majority attacks, or implementation errors can affect liveness and security.</p>
+<p>Do not confuse miners with validators. Miners perform the characteristic PoW role; validators perform consensus roles in PoS or other validator-based designs. A node is a computer/software participant in the network, while a validator is a specific protocol role. One machine may run a node and validator software, but not every node is a validator.</p>
+<p>When assessing a network, examine its consensus mechanism, who can propose and attest to blocks, how participants are selected, how rewards and penalties work, the concentration of stake or hash power, and its definition of finality.</p></article>
+<article><h2>4. Node types and architecture layers</h2>
+<p>A <strong>full node</strong> checks protocol rules and validates received data, generally requiring more storage and computing resources. A <strong>light node</strong> downloads less data and relies on proofs or assistance from other nodes for some checks. An <strong>archive node</strong> retains more complete historical state for analytics and data services; ordinary users and applications do not always need one.</p>
+<p>Nodes are not the same as validators. A node runs network software and can verify protocol rules, while a validator performs specific consensus duties in a Proof of Stake network. One device can perform both functions, but the terms are not interchangeable.</p>
+<p><strong>Peer discovery and bootnodes:</strong> a newly started node needs to discover other network participants. Some protocols use bootnodes or discovery mechanisms as starting points for obtaining peer information. A bootnode helps establish an initial connection; it is not a central consensus controller, not automatically a validator, and does not need to store the entire blockchain. Multiple discovery paths or alternative peers reduce dependence on a single starting point.</p>
+<p><strong>Archive nodes and historical state:</strong> an archive configuration retains more complete historical data, including access to older state when supported by the client and network. This is useful for analytics, audits, and applications that need to read account or contract conditions at earlier blocks. Storage and operational requirements are much higher; ordinary users rarely need this. Archive features and definitions vary by network.</p>
+<p>Some blockchains separate functions into layers:</p><ul>
+<li><strong>Execution layer:</strong> processes transactions, runs smart contracts, and calculates state changes.</li>
+<li><strong>Consensus layer:</strong> coordinates agreement on block ordering and finality.</li>
+<li><strong>Data availability (DA):</strong> ensures transaction data needed by others to verify or reconstruct network state is available.</li></ul>
+<p>Data availability is different from long-term archival storage. In a rollup, available data allows users or independent operators to check processing results and, according to the system design, reconstruct state. Data-availability sampling and dedicated DA networks are technical approaches with their own assumptions and trade-offs.</p>
+<p>Modular architecture can separate these functions into different components or networks. This adds flexibility, but also introduces cross-layer dependencies, integration complexity, and security assumptions that must be examined.</p></article>
+<article><h2>5. Transactions, confirmations, and finality</h2>
+<p>A transaction is an instruction sent to a network, such as transferring an asset or calling a smart contract function. A submitted transaction is not necessarily successful: it may wait, be rejected, fail during execution, or be included in a block. After inclusion, certainty depends on the network's consensus rules and definition of finality.</p>
+<p>Because blockchain transactions often cannot be reversed by a central operator, check the network, recipient address, asset, amount, and fee details before approval. Do not treat “submitted” as equivalent to “confirmed” or “finalized.”</p></article>
+<article><h2>6. Gas fees and network capacity</h2>
+<p>On networks that charge for computation, transaction fees reflect the resources required to process instructions. A simple transaction and a complex smart contract interaction can require different amounts of computation. Fees can also change with demand for block space and network conditions.</p>
+<p>Low fees alone do not make a network better. Compare security, decentralization, liquidity, application support, wallet compatibility, confirmation times, and bridge risks when moving between networks.</p></article>
+<article><h2>7. From a dApp to the blockchain: a fuller transaction flow</h2>
+<p>Web3 interactions usually involve several layers. The dApp interface prepares a request, the wallet helps the user inspect and sign an action, and a node or RPC provider provides a communication path to the network. RPC is a communication interface; an RPC provider is not automatically a validator or blockchain controller.</p>
+<ol class="steps"><li><strong>The dApp prepares a request.</strong> It may read public data or prepare a state-changing transaction, such as a transfer or smart contract call.</li>
+<li><strong>The wallet checks the context.</strong> For a write action, the wallet displays the network, account, destination, value, call data, and estimated fee. Review these details before approval.</li>
+<li><strong>The wallet signs.</strong> The wallet signs the transaction using keys managed by the user. The dApp website does not need to receive the seed phrase or private key.</li>
+<li><strong>The transaction is sent through RPC.</strong> The wallet or application forwards the signed transaction to a node through an RPC endpoint, operated by the user or an infrastructure provider.</li>
+<li><strong>Nodes check and propagate it.</strong> Initial checks may include format, signature, nonce, balance, and protocol rules. An accepted transaction may wait in a mempool or similar queue; terminology and queue policies vary by network.</li>
+<li><strong>A block is proposed and agreed.</strong> Miners or validators perform their roles under the consensus mechanism. Selected transactions are executed and update network state if they satisfy the rules.</li>
+<li><strong>Status and results are checked.</strong> A receipt or transaction data may show success/failure, actual fees, block, and emitted events. Confirmation and finality still follow network rules.</li></ol>
+<p><strong>Read vs. write:</strong> read requests generally retrieve data and do not require a transaction signature or user-paid gas. Write requests change network state and usually require a signature, a fee, and confirmation. An application simulation or estimate does not guarantee that execution will succeed.</p>
+<p><strong>Privacy note:</strong> an RPC provider may see connection metadata and requests sent through its service. For important applications, review the endpoint's privacy policy, reliability, and source; do not assume all endpoints are equivalent.</p></article>
+<article><h2>8. What a blockchain does not guarantee</h2><ul>
+<li>A blockchain does not guarantee that projects, tokens, or smart contracts built on it are safe.</li>
+<li>Transparent on-chain data does not automatically prove that real-world claims are true.</li>
+<li>Decentralization comes in degrees; some services still depend on companies, RPC providers, bridges, or web interfaces.</li>
+<li>A transaction sent to the wrong address or a harmful approval can cause losses that are difficult or impossible to recover.</li></ul></article>
+<article><h2>9. Security threats to blockchain networks</h2>
+<p>Network security depends on more than cryptography. How nodes discover one another, exchange messages, and reach consensus creates additional risk categories. Impact depends on protocol design, participant distribution, and supporting services.</p><ul>
+<li><strong>Sybil attack:</strong> one party creates many identities or peers to influence a system that relies on network participation. Proof of Work, stake, participation costs, and reputation mechanisms can raise attack costs, but effectiveness depends on protocol design.</li>
+<li><strong>Majority attack:</strong> dominant control of consensus resources—such as hash power in PoW or stake in PoS—can threaten transaction ordering and finality. Attack thresholds and effects are not identical across consensus mechanisms.</li>
+<li><strong>Double-spending and chain reorganization:</strong> a reorganization replaces part of a block history that is not sufficiently final. In certain conditions, an attacker may attempt to spend assets and then create an alternative history that omits the original transaction. Confirmations and finality reduce risk, but users should understand network rules.</li>
+<li><strong>Eclipse attack:</strong> malicious peers dominate a node's connections, potentially isolating or manipulating its view of the network. Peer diversity, healthy connections, and robust discovery implementations help reduce risk.</li>
+<li><strong>DoS/DDoS:</strong> excessive requests or traffic can make a node, RPC, or supporting service slow or unavailable. An RPC outage does not necessarily mean blockchain consensus has stopped.</li></ul>
+<p>There is no universal one-button mitigation. Operators should update software, restrict administrative access, monitor anomalies, maintain diverse connections and infrastructure, and follow incident-response procedures. Application users should not assume one RPC endpoint perfectly represents the entire network.</p>
+<p><strong>Important limit:</strong> a majority attack does not automatically let an attacker steal assets from other wallets, forge digital signatures, or change validation rules followed by honest nodes. Specific risks depend on protocol design and implementation.</p></article>
+<article><h2>10. Measuring decentralization—not just counting nodes</h2>
+<p>Decentralization describes how control, operations, and decision-making are distributed among independent participants. Node count alone is insufficient: thousands of nodes may still depend on a small number of operators, cloud providers, or RPC services.</p><ul>
+<li><strong>Consensus:</strong> examine hash-power or stake distribution, validator concentration, delegation, and who can propose or attest to blocks.</li>
+<li><strong>Operators and locations:</strong> check whether nodes/validators are run by independent organizations, geographically distributed, and not all reliant on one cloud provider or data center.</li>
+<li><strong>Participation access:</strong> review costs, technical requirements, permissions, and barriers to running a node or becoming a validator.</li>
+<li><strong>Client software:</strong> implementation diversity can reduce the chance that one bug in one client has a network-wide impact.</li>
+<li><strong>Governance and upgrades:</strong> identify who can change parameters, approve upgrades, control multisigs, or stop important components.</li>
+<li><strong>Service dependencies:</strong> examine concentration in RPC, sequencers, bridges, oracles, web interfaces, and other infrastructure users rely on.</li></ul>
+<p>Decentralization has several dimensions and cannot be summarized by one universal score. Public networks, permissioned networks, and systems with limited operators have different trust models. A permissioned model is not automatically bad, but its governance assumptions should be explicit.</p>
+<p>For a more honest assessment, look for current data and its measurement date, distinguish addresses from independent operators, and ask what happens if the largest provider, sequencer, or main validator group becomes unavailable.</p></article>
+<article><h2>11. Layer 1, Layer 2, and scalability</h2>
+<p><strong>Layer 1 (L1)</strong> is the base blockchain that runs consensus and serves as the primary settlement layer. <strong>Layer 2 (L2)</strong> is a scaling approach that processes some activity away from L1, then uses L1 to publish data, proofs, or settle transactions according to its design. Not every system described as an L2 has the same security model.</p>
+<p>In a rollup, transactions are processed in an L2 environment and certain data or proofs are published to L1. Optimistic rollups use fraud-proof mechanisms within a defined period, while zero-knowledge rollups use cryptographic proofs to verify computation results. Terminology, implementation, and security assumptions vary by network.</p>
+<p>Before using an L2, check who operates its sequencer, how users can exit if the sequencer is unavailable, where data is published, how upgrades are controlled, and whether bridges or proof systems introduce additional trust assumptions.</p>
+<h3>Different scaling approaches</h3><ul>
+<li><strong>Rollups:</strong> execute transactions outside L1 and rely on L1 for data, proofs, or settlement according to their design.</li>
+<li><strong>Sidechains:</strong> operate as separate networks with their own consensus and security assumptions; connection to an L1 does not automatically inherit the L1's security.</li>
+<li><strong>State channels:</strong> allow participants to transact off-chain and settle or resolve disputes on-chain under predefined rules.</li>
+<li><strong>Validiums and other data-availability designs:</strong> may use validity proofs while storing data availability outside the settlement chain, introducing additional availability assumptions.</li></ul>
+<p>Scalability involves trade-offs among throughput, latency, cost, data availability, decentralization, and security. Compare the actual design rather than relying on an L1/L2 label alone.</p></article>
+<article><h2>12. Interoperability, cross-chain messaging, and bridges</h2>
+<p>Interoperability allows separate blockchain networks to exchange information or coordinate actions. A bridge is one approach, but it adds components and trust assumptions that users should understand before transferring assets.</p>
+<h3>Cross-chain messaging is not the same as moving assets</h3>
+<p><strong>Cross-chain messaging</strong> sends a message or instruction from one network so an application on another network can verify and process it. An <strong>asset bridge</strong> moves assets or makes a representation of them available on a destination network. A protocol may support one or both; successful message delivery does not automatically mean an asset has moved.</p>
+<h3>Common bridge patterns</h3><ul>
+<li><strong>Lock-and-mint:</strong> the original asset is locked on the source network and a token representation is minted on the destination. Returning usually requires burning the representation and releasing the locked asset.</li>
+<li><strong>Burn-and-release:</strong> an asset representation is burned on one network, then the corresponding asset or representation is released on another.</li>
+<li><strong>Liquidity-based:</strong> liquidity providers send assets available on the destination network, while balances or claims are settled through the protocol mechanism.</li></ul>
+<p>Each pattern has different risks. A wrapped asset is not the native asset on the destination network; its value depends on reserves, contracts, redemption processes, and the parties or mechanisms maintaining the link to the underlying asset.</p>
+<h3>Components and trust assumptions</h3><ul>
+<li><strong>Smart contracts:</strong> lock, mint, burn, or process messages. Bugs and overly centralized upgrade rights are risks.</li>
+<li><strong>Relayers:</strong> deliver messages or proofs between networks. They can affect availability and delivery time; whether they are also trusted for message validity depends on protocol design.</li>
+<li><strong>Validator or signer sets:</strong> groups that attest to messages. Check their number, independence, signature threshold, and collusion or compromise risks.</li>
+<li><strong>Light clients or proof verification:</strong> approaches that verify proofs or consensus information from the source network. Security depends on implementation, data availability, and verification rules.</li>
+<li><strong>Oracles and external components:</strong> may supply data or signals needed by the system. Additional data sources and operational paths expand the attack surface.</li></ul>
+<p>Labels such as “trustless,” “audited,” or “decentralized” are not enough to assess safety. Find out who can pause the system, change contracts, attest to messages, restore services, or control assets during an incident. An audit is not a guarantee against bugs.</p>
+<h3>Cross-chain-specific risks</h3><ul>
+<li>Contract exploits, stolen signer keys, or validator collusion may produce false messages or release assets without a valid basis.</li>
+<li>Source-network finality may not have been reached before a message is processed. Protocols need confirmation and reorganization handling rules.</li>
+<li>Replayed, misordered, or duplicated messages may trigger unintended actions if nonce and replay protections are poorly designed.</li>
+<li>Relayer outages, congestion, withdrawal delays, or thin liquidity can make transfers delayed or expensive.</li>
+<li>Different chain IDs, address formats, token standards, and similarly named assets can lead users to send funds to the wrong network or contract.</li>
+<li>Destination-network transaction fees may still be required to complete an action after a transfer arrives.</li></ul>
+<h3>Checklist before using a bridge</h3><ol>
+<li>Start from official network or protocol documentation; type the domain yourself and watch for ads, private messages, and imitation links.</li>
+<li>Confirm source and destination networks, chain IDs, token contract addresses, and the type of asset to be received.</li>
+<li>Understand how assets are backed or supplied, who verifies messages, and whether finality or withdrawal delays apply.</li>
+<li>Check service status, total fees, liquidity, transfer limits, and destination-network gas requirements.</li>
+<li>Test with a small amount only if the risk is acceptable; a small transfer does not prove the protocol is safe.</li>
+<li>Never enter a seed phrase or private key on a bridge website. Review transaction and approval details in your wallet before signing.</li></ol>
+<p>Do not judge a bridge only by speed, cost, volume, or interface design. No short checklist can guarantee a bridge is risk-free; understand its security assumptions and the consequences if one component fails.</p></article>
+<article><h2>Checklist before using a network</h2><ul>
+<li>Confirm the network name and chain ID match the application you are using.</li>
+<li>Check contract or token addresses against official sources and more than one trusted reference.</li>
+<li>Review estimated fees, network status, and the possibility of failed transactions.</li>
+<li>Use the official block explorer or one recommended by the network documentation.</li>
+<li>Never share your seed phrase, private key, password, or OTP.</li></ul></article>
+<div class="note"><strong>Quick glossary:</strong> hash = a data fingerprint; node = a participant running network software; consensus = the network's agreement rules; finality = the degree of certainty that a block will not be replaced under protocol rules; gas = a measure of the computing resources required by a transaction.</div>
+<article><h2>Further learning resources</h2><ul>
+<li><a href="https://ethereum.org/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener noreferrer">Ethereum.org — Technical intro to Ethereum</a></li>
+<li><a href="https://ethereum.org/developers/docs/nodes-and-clients/" target="_blank" rel="noopener noreferrer">Ethereum.org — Nodes and clients</a></li>
+<li><a href="https://ethereum.org/developers/docs/consensus-mechanisms/" target="_blank" rel="noopener noreferrer">Ethereum.org — Consensus mechanisms</a></li>
+<li><a href="https://ethereum.org/developers/docs/transactions/" target="_blank" rel="noopener noreferrer">Ethereum.org — Transactions</a></li></ul>
+<p class="meta">Ethereum technical sources are used as concrete examples. Mechanisms and terminology may differ on other blockchains.</p></article>
+<article><h2>Technical sources</h2><ul>
+<li><a href="https://ethereum.org/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener noreferrer">Ethereum.org — Technical introduction to Ethereum</a></li>
+<li><a href="https://ethereum.org/developers/docs/nodes-and-clients/" target="_blank" rel="noopener noreferrer">Ethereum.org — Nodes and clients</a></li>
+<li><a href="https://ethereum.org/developers/docs/consensus-mechanisms/" target="_blank" rel="noopener noreferrer">Ethereum.org — Consensus mechanisms</a></li>
+<li><a href="https://ethereum.org/developers/docs/transactions/" target="_blank" rel="noopener noreferrer">Ethereum.org — Transactions</a></li>
+<li><a href="https://ethereum.org/developers/docs/bridges/" target="_blank" rel="noopener noreferrer">Ethereum.org — Blockchain bridges</a></li></ul>
+<p class="meta">Ethereum documentation is used as an implementation example; concepts and mechanisms may differ on other networks.</p></article>
+<p><strong>Note:</strong> This material is educational, not investment advice, a security audit, or a guarantee that a network or application is safe.</p>
+<article class="related-reading"><h2>Related Reading</h2><p>Continue with guides covering related technology layers and risks:</p><ul>
+<li><a href="../../learn/what-is-web3.html" lang="id" hreflang="id">What Is Web3? (Indonesian)</a></li>
+<li><a href="../../gas-fee-dalam-crypto.html" lang="id" hreflang="id">Gas Fee Guide (Indonesian)</a></li>
+<li><a href="smart-contracts.html">Smart Contracts &amp; dApps</a></li>
+<li><a href="../../learn/defi-fundamentals.html" lang="id" hreflang="id">DeFi Fundamentals (Indonesian)</a></li></ul></article>
+<p><a href="../web3-directory.html">← Back to Knowledge Directory</a> · <a href="../index.html">WEB3 VISION Home</a> · <a href="../../learn/blockchain-fundamentals.html" lang="id" hreflang="id">Bahasa Indonesia</a></p>
+</main></body></html>
