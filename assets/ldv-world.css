@@ -173,3 +173,13 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
     margin-bottom:-62px!important;
   }
 }
+
+
+/* Move only the globe artwork upward inside the launcher pill */
+#ldv-world-launcher.ldvw-inline-launcher>.ldvw-orb{
+  transform:translateY(-22px)!important;
+  flex-shrink:0!important;
+}
+@media(max-width:480px){
+ #ldv-world-launcher.ldvw-inline-launcher>.ldvw-orb{transform:translateY(-24px)!important}
+}
