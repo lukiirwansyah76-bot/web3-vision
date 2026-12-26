@@ -26,15 +26,15 @@ public class MainActivity extends Activity {
             "html body h4,html body .subheading{font-size:15px!important;line-height:1.4!important}\n" +
             "html body p,html body li,html body .hero .intro,html body .feature p,html body .subtitle,html body .lead{font-size:14.5px!important;line-height:1.65!important}\n" +
             "html body small,html body figcaption{font-size:12px!important;line-height:1.5!important}\n" +
-            "html body button,html body .button,html body nav a{font-size:12.5px!important;line-height:1.4!important}\\n" +
-            "/* Fit narrow Android screens and prevent page-wide horizontal scrolling */\\n" +
-            "html,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}\\n" +
-            "*,*::before,*::after{box-sizing:border-box!important;min-width:0}body *{max-width:100%}\\n" +
-            "main,header,footer,section,article,aside,.container,.content,.wrapper,.page,.site-header,.site-nav,.hero,.panel,.card,.feature,.tool-card,.module-card,.guide-card,.article-card,.knowledge-card,.academy-card{max-width:100%!important}\\n" +
-            "img,video,iframe,canvas,svg{max-width:100%!important}pre,code{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}\\n" +
-            "p,h1,h2,h3,h4,li,a,button,label,td,th{overflow-wrap:anywhere;word-break:normal}\\n" +
-            ".grid,.cards,.card-grid,.tools-grid,.feature-grid,.stats-grid,.ldvw-grid{grid-template-columns:minmax(0,1fr)!important}table{max-width:100%!important}\\n" +
-            "@media(max-width:600px){body{font-size:14px!important}main,article,section{padding-left:12px!important;padding-right:12px!important}.site-header{width:100%!important;max-width:100%!important}.site-header nav{max-width:100%!important;overflow-x:auto!important}#home>.hero{padding-left:12px!important;padding-right:126px!important;max-width:100%!important}#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{right:4px!important;width:108px!important;height:108px!important;min-height:108px!important}.ldvw-dialog{width:100%!important;max-width:100%!important}.ldvw-grid{grid-template-columns:minmax(0,1fr)!important}}\\n";
+            "html body button,html body .button,html body nav a{font-size:12.5px!important;line-height:1.4!important}\n" +
+            "/* Fit narrow Android screens and prevent page-wide horizontal scrolling */\n" +
+            "html,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}\n" +
+            "*,*::before,*::after{box-sizing:border-box!important;min-width:0}body *{max-width:100%}\n" +
+            "main,header,footer,section,article,aside,.container,.content,.wrapper,.page,.site-header,.site-nav,.hero,.panel,.card,.feature,.tool-card,.module-card,.guide-card,.article-card,.knowledge-card,.academy-card{max-width:100%!important}\n" +
+            "img,video,iframe,canvas,svg{max-width:100%!important}pre,code{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}\n" +
+            "p,h1,h2,h3,h4,li,a,button,label,td,th{overflow-wrap:anywhere;word-break:normal}\n" +
+            ".grid,.cards,.card-grid,.tools-grid,.feature-grid,.stats-grid,.ldvw-grid{grid-template-columns:minmax(0,1fr)!important}table{max-width:100%!important}\n" +
+            "@media(max-width:600px){body{font-size:14px!important}main,article,section{padding-left:12px!important;padding-right:12px!important}.site-header{width:100%!important;max-width:100%!important}.site-header nav{max-width:100%!important;overflow-x:auto!important}#home>.hero{padding-left:12px!important;padding-right:126px!important;max-width:100%!important}#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{right:4px!important;width:108px!important;height:108px!important;min-height:108px!important}.ldvw-dialog{width:100%!important;max-width:100%!important}.ldvw-grid{grid-template-columns:minmax(0,1fr)!important}}\n";
         String js = "(function(){var s=document.getElementById('web3-android-layout');" +
             "if(!s){s=document.createElement('style');s.id='web3-android-layout';" +
             "document.head.appendChild(s);}s.textContent=" + JSONObject.quote(css) + ";})();";
