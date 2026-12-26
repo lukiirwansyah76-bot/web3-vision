@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn how smart contracts and dApps work, including gas, upgrades, common vulnerabilities, audits, EVM, ABI, and safe contract interaction.">
+<title>Smart Contracts &amp; dApps: How They Work and Their Risks | WEB3 VISION</title>
+<link rel="stylesheet" href="../../web3-gold-theme.css">
+<style>body{max-width:900px;margin:auto;padding:22px;font:16px/1.75 Arial,sans-serif;background:#111214;color:#f4efe4}a{color:#e5c574}h1,h2{color:#e5c574}article,.note{padding:18px;border:1px solid #51452b;border-radius:14px;margin:18px 0}li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}</style>
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/smart-contracts.html">
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/web3-vision/learn/smart-contracts.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/smart-contracts.html">
+<link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/web3-vision/learn/smart-contracts.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Smart Contracts &amp; dApps: How They Work and Their Risks | WEB3 VISION">
+<meta property="og:description" content="Understand smart contract execution, dApp interfaces, gas, upgrades, vulnerabilities, audits, and interaction risks.">
+<meta property="og:url" content="https://lukiirwansyah76-bot.github.io/web3-vision/en/learn/smart-contracts.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Smart Contracts &amp; dApps | WEB3 VISION">
+<meta name="twitter:description" content="Understand smart contract execution, dApp interfaces, gas, upgrades, vulnerabilities, audits, and interaction risks.">
+</head><body>
+<p><a href="../index.html">◈ WEB3 VISION</a> / <a href="../web3-directory.html">Knowledge Directory</a></p>
+<main><p class="meta">LEARN · ON-CHAIN APPLICATIONS · Updated 26 December 2026</p>
+<h1>Smart Contracts &amp; dApps</h1>
+<p>A smart contract is a program deployed on a blockchain and executed when it receives a qualifying transaction or call. It can store state, check conditions, and change on-chain data. A decentralized application, or dApp, typically combines smart contracts with a web interface, data services, a wallet, and sometimes off-chain infrastructure.</p>
+<article><h2>1. How are contracts executed?</h2>
+<p>Developers write code, test it, and then deploy the contract to a network. After deployment, the contract has an address. Users or other contracts can call public functions by submitting transactions. Nodes process instructions according to the network's virtual machine rules, and blockchain state changes if execution succeeds.</p>
+<p>A contract does not “think” or judge intent. It executes the logic written by its developers. If that logic contains errors, fragile economic design, or incorrect assumptions, the contract may behave exactly as coded and still harm users.</p></article>
+<article><h2>2. The role of a dApp interface</h2>
+<p>A dApp website is an interaction layer; it is not necessarily the contract itself. The interface may display balances, request a wallet connection, build transactions, and send instructions to nodes through an RPC provider. A website can be compromised even if its underlying contract has not changed. Conversely, a professional-looking interface does not prove that its contracts are safe.</p></article>
+<article><h2>3. Gas, reverts, and transaction behavior</h2>
+<p>Interactions that change blockchain state generally require network fees. Execution can fail or revert when contract conditions are not met; some computational cost may still be consumed. Transaction simulations and gas estimates are useful, but they do not guarantee the final outcome because network conditions may change before a transaction is processed.</p></article>
+<article><h2>4. Upgradeability and administrators</h2>
+<p>Some contracts cannot be changed after deployment, while others use proxies or upgrade mechanisms. Upgrades can fix bugs, but they also mean certain parties may have authority to change the logic. Check the documentation: who holds admin privileges, whether a multisig or timelock is used, what limits apply, and how changes are announced.</p></article>
+<article><h2>5. Common smart contract vulnerabilities</h2>
+<p>Vulnerabilities can arise from program logic, permission settings, interactions between contracts, or assumptions about external data. The examples below are risk categories to understand, not a complete list or proof that any particular contract is vulnerable.</p>
+<ul>
+<li><strong>Reentrancy:</strong> a contract calls an external party before safely updating its internal state. A callback during that call may re-enter a function under unexpected conditions. Checks-effects-interactions, callback restrictions, and testing can help reduce risk depending on the design.</li>
+<li><strong>Weak access control:</strong> administrative or sensitive functions do not properly restrict callers. Unauthorized parties may then be able to change parameters, withdraw assets, or execute privileged functions.</li>
+<li><strong>Validation and logic errors:</strong> value limits, conditions, process order, or input assumptions are not checked correctly. Code may execute as instructed while producing an incorrect state.</li>
+<li><strong>Arithmetic and precision errors:</strong> rounding, token decimal scales, overflow/underflow in certain environments or coding patterns, and unit conversions can lead to incorrect calculations.</li>
+<li><strong>Oracle manipulation:</strong> a contract relies on external prices or data that are delayed, insufficiently decentralized, or easy to influence in a low-liquidity market.</li>
+<li><strong>Upgrade and proxy risks:</strong> errors in upgrade mechanisms, storage layouts, or admin permissions can change contract behavior or make assets difficult to access.</li>
+<li><strong>Front-running and MEV:</strong> other parties may observe pending transactions and influence execution order or price. The impact depends on the transaction type and application design.</li>
+<li><strong>Denial of service:</strong> an execution path or external dependency may cause an important function to fail or become too expensive to run.</li>
+</ul>
+<p>Testing should include unit tests, fuzzing or property-based testing, static analysis, dependency checks, and manual review of economic assumptions and access rights. No single method can find every type of bug.</p>
+<h2>6. What does an audit mean?</h2>
+<p>An audit is a review of code and design by a particular party within a defined scope and for a specific version. It is not a certificate that a project is risk-free. Check the auditor's name, date, contract address, code commit or version, unresolved findings, and whether the deployed contract matches the audited one. New bugs, contract changes, oracles, bridges, and interfaces can still introduce risk.</p></article>
+<article><h2>7. EVM, ABI, and contract verification</h2>
+<p>In the Ethereum ecosystem, the Ethereum Virtual Machine (EVM) is the execution environment for smart contract bytecode. Languages such as Solidity can be compiled into bytecode that EVM networks execute. Other networks may be EVM-compatible, but compatibility does not mean their rules, fees, or security assumptions are identical.</p>
+<p>An ABI (Application Binary Interface) describes how an application encodes function calls and reads contract results. A block explorer that displays verified source code helps compare published code with on-chain bytecode. A “verified” label only assists source inspection; it is not an audit or a guarantee that the contract is safe.</p></article>
+<article><h2>8. Events, logs, and off-chain data</h2>
+<p>Contracts can emit events or logs so applications and indexing services can detect specific activity. Interfaces often combine on-chain data with indexes, APIs, storage, or off-chain servers. As a result, an application's display may be delayed or incorrect even when blockchain data is available. For important actions, cross-check contract addresses, transactions, and events using the correct network's block explorer.</p></article>
+<article><h2>Practical example: reading data is different from changing the blockchain</h2>
+<p>When an application only displays a balance or reads public data, the request can often use a read call such as <code>eth_call</code> on an EVM network. This call does not change blockchain state and usually does not require a wallet signature. By contrast, a token swap, transfer, or permission change requires a signed transaction processed by the network; that transaction may require gas.</p>
+<p>A function name alone is not enough to determine risk. Check the data to be signed, destination address, network, asset amount, and whether the transaction calls the correct contract. Off-chain message signatures can also have consequences, such as typed permit approvals, so do not assume every “Sign” request is harmless.</p></article>
+<article><h2>Checking a contract on a block explorer</h2>
+<p>Use the official or trusted block explorer for the correct network. Match the contract address against project documentation, check whether the source code is verified, review relevant transactions and events, and inspect proxy labels and implementation addresses when a contract is upgradeable. Verified source code helps compare published code with deployed bytecode, but it does not prove the design is safe, guarantee that the interface cannot be manipulated, or replace an independent audit.</p></article>
+<article><h2>Checklist before interacting</h2>
+<ul>
+<li>Confirm that the application domain and contract address come from official documentation.</li>
+<li>Match the chain/network and the token you intend to use.</li>
+<li>Read the function being called and the permissions requested by the wallet.</li>
+<li>Check whether the contract is upgradeable and who controls it.</li>
+<li>Look for an audit that matches the deployed version and contract address, not merely an audit logo.</li>
+<li>Start with a small amount only if you still understand the risks; a small amount is not a safety guarantee.</li>
+</ul></article>
+<article><h2>Technical resources</h2><ul>
+<li><a href="https://ethereum.org/developers/docs/smart-contracts/" target="_blank" rel="noopener noreferrer">Ethereum.org — Introduction to smart contracts</a></li>
+<li><a href="https://ethereum.org/developers/docs/transactions/" target="_blank" rel="noopener noreferrer">Ethereum.org — Transactions</a></li>
+<li><a href="https://ethereum.org/developers/docs/smart-contracts/security/" target="_blank" rel="noopener noreferrer">Ethereum.org — Smart contract security</a></li>
+<li><a href="https://owasp.org/projects/smart-contract-top-10" target="_blank" rel="noopener noreferrer">OWASP — Smart Contract Top 10 (2025)</a></li>
+<li><a href="https://ethereum.org/security/scams/" target="_blank" rel="noopener noreferrer">Ethereum.org — How to spot crypto scams</a></li>
+</ul></article>
+<div class="note"><strong>Remember:</strong> Never sign a transaction you do not understand. WEB3 VISION does not ask for private keys, seed phrases, passwords, or OTPs.</div>
+<p><strong>Note:</strong> This material is educational. It is not a contract audit, investment recommendation, or guarantee of application security.</p>
+<article class="related-reading"><h2>Related Reading</h2><p>Continue with guides covering related technology and risks:</p><ul>
+<li><a href="../../learn/blockchain-fundamentals.html" lang="id" hreflang="id">Blockchain Fundamentals (Indonesian)</a></li>
+<li><a href="../../learn/defi-fundamentals.html" lang="id" hreflang="id">DeFi Fundamentals (Indonesian)</a></li>
+<li><a href="wallet-security.html">Wallet Security</a></li>
+<li><a href="../../gas-fee-dalam-crypto.html" lang="id" hreflang="id">Gas Fee Guide (Indonesian)</a></li>
+</ul></article>
+<p><a href="../web3-directory.html">← Back to Knowledge Directory</a> · <a href="../index.html">WEB3 VISION Home</a> · <a href="../../learn/smart-contracts.html" lang="id" hreflang="id">Bahasa Indonesia</a></p>
+</main></body></html>
