@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
             ".chart-label,.chart-foot,.number,.ldvw-status,.ldvw-foot{font-size:12px!important;line-height:1.45!important}" +
             "label,th,td{font-size:13px!important;line-height:1.5!important}" +
             "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
+            "@media(max-width:700px){.site-header{gap:8px!important}.site-header nav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;gap:4px 5px!important;padding:2px 0 4px!important;scrollbar-width:none!important}.site-header nav a{font-size:11px!important;line-height:1.2!important;min-height:30px!important;padding:5px 7px!important;white-space:nowrap!important;flex:0 0 auto!important}}"+
             "@media(max-width:600px){" +
             "h1,.page-title,.hero-title{font-size:clamp(26px,7vw,34px)!important;line-height:1.15!important}" +
             "h2,.section-title,.section-heading h2{font-size:clamp(22px,5.8vw,28px)!important;line-height:1.25!important}" +
