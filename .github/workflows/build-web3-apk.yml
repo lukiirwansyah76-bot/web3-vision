@@ -48,9 +48,9 @@ jobs:
       - name: Publish standalone APK download
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: web3-vision-android-v1.0.5
-          name: WEB3 VISION Android 1.0.5
-          body: "Standalone WEB3 VISION Android app version 1.0.5. Package: com.luki.web3vision."
+          tag_name: web3-vision-android-v1.0.6
+          name: WEB3 VISION Android 1.0.6
+          body: "Standalone WEB3 VISION Android app version 1.0.6. Package: com.luki.web3vision."
           files: android/app/build/outputs/apk/debug/app-debug.apk
           overwrite_files: true
           make_latest: true
