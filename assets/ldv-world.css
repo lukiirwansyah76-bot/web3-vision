@@ -160,26 +160,6 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 
 
 
-/* Homepage: visibly lift the injected LDV Digital World launcher */
-#ldv-world-launcher.ldvw-inline-launcher{
-  position:relative!important;
-  top:-54px!important;
-  margin-top:0!important;
-  margin-bottom:-54px!important;
-  box-sizing:border-box!important;
-  min-height:150px!important;
-  height:auto!important;
-  align-items:center!important;
-}
-@media(max-width:480px){
-  #ldv-world-launcher.ldvw-inline-launcher{
-    top:-62px!important;
-    margin-bottom:-62px!important;
-    min-height:130px!important;
-  }
-}
-
-
 /* Keep globe fully inside its launcher box */
 #ldv-world-launcher.ldvw-inline-launcher > .ldvw-orb{
   position:relative!important;
@@ -230,7 +210,7 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 /* Place the circular LDV globe beside the homepage hero heading */
 #home>.hero{position:relative!important;padding-right:210px!important}
 #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{
- position:absolute!important;right:0!important;top:calc(50% - 5px)!important;left:auto!important;
+ position:absolute!important;right:0!important;top:90px!important;left:auto!important;
  width:164px!important;height:164px!important;min-height:164px!important;
  margin:0!important;padding:0!important;border-radius:50%!important;
  transform:translateY(-50%)!important;z-index:5!important;
@@ -242,9 +222,9 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
  #home>.hero{padding-right:126px!important}
  #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{
   width:116px!important;height:116px!important;min-height:116px!important;
-  right:0!important;top:104px!important;transform:none!important;
+  right:0!important;top:90px!important;transform:translateY(-50%)!important;
  }
- #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher:hover{transform:translateY(-2px)!important}
+ #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher:hover{transform:translateY(calc(-50% - 2px))!important}
  #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:116px;height:116px;flex-basis:116px}
  #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:68px!important;height:68px!important}
  #ldv-world-launcher.ldvw-hero-launcher .ldvw-orb-ring{font-size:7.1px;letter-spacing:.8px}
