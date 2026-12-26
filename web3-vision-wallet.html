@@ -106,8 +106,9 @@ async function readWallet(){
  const account=currentAccount;
  const [chainId,balanceHex]=await Promise.all([
   provider.request({method:'eth_chainId'}),
-  provider.request({method:'eth_getBalance',params:[currentAccount,'latest']})
+  provider.request({method:'eth_getBalance',params:[account,'latest']})
  ]);
+ if(currentAccount!==account)return;
  const network=networks[chainId]||['Jaringan tidak dikenal ('+chainId+')','ETH'];
  document.getElementById('connection').textContent='Terhubung';
  document.getElementById('address').textContent=shortAddress(currentAccount);
@@ -133,26 +134,40 @@ async function connectWallet(){
   await readWallet();
     document.getElementById('scanChainsBtn').disabled=false;
     document.getElementById('scanTokensBtn').disabled=false;
-  if(provider.on){
-   provider.on('accountsChanged',async accounts=>{
-    currentAccount=accounts&&accounts.length?accounts[0]:null;
-    if(currentAccount){await readWallet().catch(e=>showStatus(e.message,true));}
-    else{
-     document.getElementById('connection').textContent='Tidak terhubung';
-     document.getElementById('address').textContent='—';
-     document.getElementById('network').textContent='—';
-     document.getElementById('balance').textContent='—';
-     document.getElementById('refreshBtn').disabled=true;
-     document.getElementById('scanChainsBtn').disabled=true;
-     document.getElementById('scanTokensBtn').disabled=true;
-     showStatus('Akun tidak lagi dibagikan oleh wallet.');
-    }
-   });
-   provider.on('chainChanged',()=>readWallet().catch(e=>showStatus(e.message,true)));
+  if(provider.on&&eventProvider!==provider){
+   if(eventProvider&&eventProvider.removeListener){
+    eventProvider.removeListener('accountsChanged',handleAccountsChanged);
+    eventProvider.removeListener('chainChanged',handleChainChanged);
+   }
+   eventProvider=provider;
+   provider.on('accountsChanged',handleAccountsChanged);
+   provider.on('chainChanged',handleChainChanged);
   }
  }catch(error){
   showStatus(error.code===4001?'Koneksi ditolak oleh pengguna.':('Koneksi gagal: '+error.message),true);
  }finally{button.disabled=false;}
+}
+async function handleAccountsChanged(accounts){
+ currentAccount=accounts&&accounts.length?accounts[0]:null;
+ if(currentAccount){
+  document.getElementById('scanChainsBtn').disabled=false;
+  document.getElementById('scanTokensBtn').disabled=false;
+  await readWallet().catch(e=>showStatus(e.message,true));
+ }else{
+  document.getElementById('connection').textContent='Tidak terhubung';
+  document.getElementById('address').textContent='—';
+  document.getElementById('network').textContent='—';
+  document.getElementById('balance').textContent='—';
+  document.getElementById('refreshBtn').disabled=true;
+  document.getElementById('scanChainsBtn').disabled=true;
+  document.getElementById('scanTokensBtn').disabled=true;
+  document.getElementById('multiChainResults').replaceChildren();
+  document.getElementById('tokenResults').replaceChildren();
+  showStatus('Akun tidak lagi dibagikan oleh wallet.');
+ }
+}
+function handleChainChanged(){
+ readWallet().catch(e=>showStatus(e.message,true));
 }
 async function refreshWallet(){
  try{await readWallet();}
@@ -169,7 +184,11 @@ const multiChains = [
 ];
 
 async function rpcBalance(chain, address) {
-  const response = await fetch(chain.rpc, {
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  let response;
+  try{
+   response=await fetch(chain.rpc, {
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({
@@ -177,8 +196,13 @@ async function rpcBalance(chain, address) {
       id:1,
       method:'eth_getBalance',
       params:[address,'latest']
-    })
-  });
+    }),
+    signal:controller.signal
+   });
+  }catch(error){
+   if(error.name==='AbortError')throw new Error('RPC '+chain.name+' melewati batas waktu 12 detik.');
+   throw error;
+  }finally{clearTimeout(timer);}
 
   if (!response.ok) throw new Error('HTTP ' + response.status);
 
@@ -275,7 +299,11 @@ function formatTokenAmount(hex, decimals) {
 async function readTokenBalance(token, account) {
   const paddedAddress = account.toLowerCase().replace('0x', '').padStart(64, '0');
 
-  const response = await fetch(token.rpc, {
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  let response;
+  try{
+   response=await fetch(token.rpc, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
@@ -286,8 +314,13 @@ async function readTokenBalance(token, account) {
         to: token.address,
         data: '0x70a08231' + paddedAddress
       }, 'latest']
-    })
-  });
+    }),
+    signal:controller.signal
+   });
+  }catch(error){
+   if(error.name==='AbortError')throw new Error('RPC token '+token.chain+' melewati batas waktu 12 detik.');
+   throw error;
+  }finally{clearTimeout(timer);}
 
   if (!response.ok) throw new Error('HTTP ' + response.status);
 
