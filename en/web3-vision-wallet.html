@@ -1,0 +1,410 @@
+
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WEB3 VISION Wallet is a non-custodial public balance reader using an external wallet provider. It does not store keys or send transactions.">
+<title>WEB3 VISION WALLET | Public Balance Reader</title>
+<style>
+:root{--bg:#071326;--panel:#0d1d35;--line:#1b3555;--cyan:#39dcff;--text:#eaf5ff;--muted:#91a9c4;--green:#32d69a;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px max(18px,calc((100% - 900px)/2));border-bottom:1px solid var(--line);background:#091a30}
+.brand{font-size:20px;font-weight:800;letter-spacing:1px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}a{color:var(--cyan);text-decoration:none;font-size:13px}
+main{max-width:900px;margin:auto;padding:25px 16px 50px}
+.hero,.panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.hero{background:linear-gradient(130deg,#102849,#0b1930)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:29px;margin:12px 0}h2{font-size:19px;margin-top:0}
+p{color:var(--muted);line-height:1.65}
+button{background:var(--cyan);color:#061426;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.panel{margin-top:16px}.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}.label{color:var(--muted);font-size:13px}.value{font-weight:bold;overflow-wrap:anywhere;text-align:right}
+#status{font-size:13px;margin-top:14px;color:var(--muted)}
+.notice{margin-top:16px;padding:15px;border-left:3px solid var(--cyan);background:#0c2039;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){h1{font-size:25px}.hero,.panel{padding:18px}}
+</style>
+<link rel="stylesheet" href="../web3-gold-theme.css">
+  <link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/web3-vision-wallet.html"><link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/web3-vision/web3-vision-wallet.html"><link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/web3-vision-wallet.html"><link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/web3-vision/web3-vision-wallet.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WEB3 VISION WALLET | Public Balance Reader">
+  <meta property="og:description" content="WEB3 VISION Wallet is a non-custodial public balance reader using an external wallet provider. It does not store keys or send transactions.">
+  <meta property="og:url" content="https://lukiirwansyah76-bot.github.io/web3-vision/en/web3-vision-wallet.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WEB3 VISION WALLET | Public Balance Reader">
+  <meta name="twitter:description" content="WEB3 VISION Wallet is a non-custodial public balance reader using an external wallet provider. It does not store keys or send transactions.">
+</head>
+<body>
+<header>
+ <div class="brand">◈ WEB3 <span>VISION</span> WALLET</div>
+ <nav><a href="index.html">Home</a><a href="../ecosystem.html">Ecosystem</a><a href="web3-vision-trade.html">TRADE</a><a href="../security-first.html">Security</a><a href="../web3-vision-wallet.html" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">READ-ONLY WALLET CONNECTION</div>
+  <h1>Connect Your Web3 Wallet</h1>
+  <p>Connect an external wallet to share your public address with your wallet app’s approval. This page only requests account access and reads public blockchain data; it does not hold assets or manage wallet keys.</p>
+  <div class="actions"><button id="connectBtn" onclick="connectWallet()">Connect Wallet</button><button id="refreshBtn" onclick="refreshWallet()" disabled>Refresh Balance</button></div>
+  <div id="status" aria-live="polite">No wallet is connected.</div>
+ </section>
+ <section class="panel">
+  <h2>Wallet Information</h2>
+  <div class="row"><span class="label">Connection status</span><span class="value" id="connection">Not connected</span></div>
+  <div class="row"><span class="label">Public address</span><span class="value" id="address">—</span></div>
+  <div class="row"><span class="label">Network</span><span class="value" id="network">—</span></div>
+  <div class="row"><span class="label">Native balance</span><span class="value" id="balance">—</span></div>
+ </section>
+
+<section class="panel">
+  <h2>Multi-Chain Portfolio</h2>
+  <p>Read native balances across six EVM networks using the public address shared by your wallet. Each network is checked through a separate public RPC endpoint.</p>
+  <button id="scanChainsBtn" onclick="scanMultiChain()" disabled>Periksa 6 Network</button>
+  <div id="multiChainStatus" role="status">Connect your wallet first.</div>
+  <div id="multiChainResults"></div>
+  <div class="notice">Reads use third-party public RPC endpoints and do not send transactions. Displayed balances are native asset balances, not fiat values or total portfolio value. RPC endpoints may fail, be delayed, or return data from different block heights.</div>
+</section>
+
+
+<section class="panel">
+  <h2>Token Portfolio</h2>
+  <p>Check balances for 12 predefined stablecoin contracts across six networks. Results cover only the contracts in this list, not every token in your wallet.</p>
+  <button id="scanTokensBtn" onclick="scanTokens()" disabled>Check Token Balances</button>
+  <div id="tokenStatus" role="status">Connect your wallet first.</div>
+  <div id="tokenResults"></div>
+  <div class="notice">Balances are read using the balanceOf function on contract addresses defined in this page’s code. A symbol label does not guarantee the same issuer, backing, liquidity, or value. Results are not a complete token list and are not valued in fiat currency.</div>
+</section>
+
+<div class="notice"><strong>Security boundary:</strong> This page only requests permission to share an account (eth_requestAccounts), then makes read requests such as eth_chainId, eth_getBalance, and eth_call through RPC. It does not request signatures or token approvals, create or send transactions, or request or store seed phrases, private keys, passwords, or OTPs. Always verify the domain and connection request in your wallet app before approving.</div>
+ <div class="notice">If the Connect button cannot detect a wallet, open this page in the built-in browser of a wallet app that supports the Ethereum Provider interface, such as MetaMask. A regular browser may not provide a wallet connection.</div>
+</main>
+<footer>© 2026 WEB3 VISION · Early-stage wallet connection</footer>
+<script>
+let provider=null;
+let currentAccount=null;
+let eventProvider=null;
+const networks={
+ '0x1':['Ethereum Mainnet','ETH'],
+ '0x38':['BNB Smart Chain','BNB'],
+ '0x89':['Polygon','POL'],
+ '0xa4b1':['Arbitrum One','ETH'],
+ '0xa':['Optimism','ETH'],
+ '0x2105':['Base','ETH']
+};
+function showStatus(message,isError=false){
+ const el=document.getElementById('status');
+ el.textContent=message;
+ el.style.color=isError?'var(--red)':'var(--muted)';
+}
+function shortAddress(address){
+ return address ? address.slice(0,8)+'...'+address.slice(-6) : '—';
+}
+function formatWei(hex){
+ const wei=BigInt(hex);
+ const unit=10n**18n;
+ const whole=wei/unit;
+ const fraction=(wei%unit).toString().padStart(18,'0').slice(0,6).replace(/0+$/,'');
+ return whole.toString()+(fraction?'.'+fraction:'');
+}
+async function readWallet(){
+ if(!provider||!currentAccount)return;
+ const account=currentAccount;
+ const [chainId,balanceHex]=await Promise.all([
+  provider.request({method:'eth_chainId'}),
+  provider.request({method:'eth_getBalance',params:[account,'latest']})
+ ]);
+ if(currentAccount!==account)return;
+ const network=networks[chainId]||['Network tidak dikenal ('+chainId+')','ETH'];
+ document.getElementById('connection').textContent='Connected';
+ document.getElementById('address').textContent=shortAddress(currentAccount);
+ document.getElementById('address').title=currentAccount;
+ document.getElementById('network').textContent=network[0];
+ document.getElementById('balance').textContent=formatWei(balanceHex)+' '+network[1];
+ document.getElementById('refreshBtn').disabled=false;
+ showStatus('Wallet address and balance read successfully.');
+}
+async function connectWallet(){
+ if(!window.ethereum){
+  showStatus('No wallet provider found. Open this page in a wallet app browser that supports Web3 connections.',true);
+  return;
+ }
+ provider=window.ethereum;
+ const button=document.getElementById('connectBtn');
+ button.disabled=true;
+ showStatus('Waiting for connection approval from your wallet app...');
+ try{
+  const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!accounts||!accounts.length)throw new Error('No account was selected.');
+  currentAccount=accounts[0];
+  await readWallet();
+    document.getElementById('scanChainsBtn').disabled=false;
+    document.getElementById('scanTokensBtn').disabled=false;
+  if(provider.on&&eventProvider!==provider){
+   if(eventProvider&&eventProvider.removeListener){
+    eventProvider.removeListener('accountsChanged',handleAccountsChanged);
+    eventProvider.removeListener('chainChanged',handleChainChanged);
+   }
+   eventProvider=provider;
+   provider.on('accountsChanged',handleAccountsChanged);
+   provider.on('chainChanged',handleChainChanged);
+  }
+ }catch(error){
+  showStatus(error.code===4001?'Connection was rejected by the user.':('Connection failed: '+error.message),true);
+ }finally{button.disabled=false;}
+}
+async function handleAccountsChanged(accounts){
+ currentAccount=accounts&&accounts.length?accounts[0]:null;
+ document.getElementById('multiChainResults').replaceChildren();
+ document.getElementById('tokenResults').replaceChildren();
+ document.getElementById('multiChainStatus').textContent='Account changed. Run the check again.';
+ document.getElementById('tokenStatus').textContent='Account changed. Run the check again.';
+ if(currentAccount){
+  document.getElementById('scanChainsBtn').disabled=false;
+  document.getElementById('scanTokensBtn').disabled=false;
+  document.getElementById('connection').textContent='Updating account…';
+  await readWallet().catch(e=>showStatus(e.message,true));
+ }else{
+  document.getElementById('connection').textContent='Disconnected';
+  document.getElementById('address').textContent='—';
+  document.getElementById('network').textContent='—';
+  document.getElementById('balance').textContent='—';
+  document.getElementById('refreshBtn').disabled=true;
+  document.getElementById('scanChainsBtn').disabled=true;
+  document.getElementById('scanTokensBtn').disabled=true;
+  document.getElementById('multiChainResults').replaceChildren();
+  document.getElementById('tokenResults').replaceChildren();
+  showStatus('The wallet is no longer sharing an account.');
+ }
+}
+function handleChainChanged(){
+ readWallet().catch(e=>showStatus(e.message,true));
+}
+async function refreshWallet(){
+ try{await readWallet();}
+ catch(error){showStatus('Failed to read balance: '+error.message,true);}
+}
+
+const multiChains = [
+  {name:'Ethereum', symbol:'ETH', rpc:'https://ethereum-rpc.publicnode.com'},
+  {name:'BNB Smart Chain', symbol:'BNB', rpc:'https://bsc-rpc.publicnode.com'},
+  {name:'Polygon', symbol:'POL', rpc:'https://polygon-bor-rpc.publicnode.com'},
+  {name:'Arbitrum One', symbol:'ETH', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+  {name:'Optimism', symbol:'ETH', rpc:'https://optimism-rpc.publicnode.com'},
+  {name:'Base', symbol:'ETH', rpc:'https://base-rpc.publicnode.com'}
+];
+
+async function rpcBalance(chain, address) {
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  let response;
+  try{
+   response=await fetch(chain.rpc, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      jsonrpc:'2.0',
+      id:1,
+      method:'eth_getBalance',
+      params:[address,'latest']
+    }),
+    signal:controller.signal
+   });
+  }catch(error){
+   if(error.name==='AbortError')throw new Error('RPC '+chain.name+' timed out after 12 seconds.');
+   throw error;
+  }finally{clearTimeout(timer);}
+
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message || 'RPC error');
+  if (!data.result) throw new Error('Balance data is unavailable');
+
+  return formatWei(data.result);
+}
+
+async function scanMultiChain() {
+  if (!currentAccount) {
+    showStatus('Connect your wallet first.', true);
+    return;
+  }
+  const scanAccount=currentAccount;
+
+  const btn = document.getElementById('scanChainsBtn');
+  const status = document.getElementById('multiChainStatus');
+  const results = document.getElementById('multiChainResults');
+
+  btn.disabled = true;
+  status.textContent = 'Checking balances across 6 networks...';
+  results.replaceChildren();
+
+  const rows = multiChains.map(chain => {
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const name = document.createElement('span');
+    name.className = 'label';
+    name.textContent = chain.name;
+
+    const value = document.createElement('span');
+    value.className = 'value';
+    value.textContent = 'Loading...';
+
+    row.append(name, value);
+    results.appendChild(row);
+
+    return {chain, value};
+  });
+
+  let success = 0;
+
+  await Promise.all(rows.map(async item => {
+    try {
+      const balance = await rpcBalance(item.chain, scanAccount);
+      item.value.textContent = balance + ' ' + item.chain.symbol;
+      success++;
+    } catch (error) {
+      item.value.textContent = 'Unavailable';
+      item.value.title = error.message;
+    }
+  }));
+
+  if(currentAccount!==scanAccount){
+    status.textContent='The wallet account changed during the check. Run it again for the current account.';
+    btn.disabled=!currentAccount;
+    return;
+  }
+  status.textContent = success + ' of 6 networks checked successfully.';
+  btn.disabled = !currentAccount;
+}
+
+
+const tokenContracts = [
+  {chain:'Ethereum', symbol:'USDT', decimals:6, address:'0xdAC17F958D2ee523a2206206994597C13D831ec7', rpc:'https://ethereum-rpc.publicnode.com'},
+  {chain:'Ethereum', symbol:'USDC', decimals:6, address:'0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', rpc:'https://ethereum-rpc.publicnode.com'},
+
+  {chain:'BNB Chain', symbol:'USDT (Peg)', decimals:18, address:'0x55d398326f99059fF775485246999027B3197955', rpc:'https://bsc-rpc.publicnode.com'},
+  {chain:'BNB Chain', symbol:'USDC (Peg)', decimals:18, address:'0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d', rpc:'https://bsc-rpc.publicnode.com'},
+
+  {chain:'Polygon', symbol:'USDT', decimals:6, address:'0xc2132D05D31c914a87C6611C10748AEb04B58e8F', rpc:'https://polygon-bor-rpc.publicnode.com'},
+  {chain:'Polygon', symbol:'USDC', decimals:6, address:'0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359', rpc:'https://polygon-bor-rpc.publicnode.com'},
+
+  {chain:'Arbitrum', symbol:'USDT', decimals:6, address:'0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+  {chain:'Arbitrum', symbol:'USDC', decimals:6, address:'0xaf88d065e77c8cC2239327C5EDb3A432268e5831', rpc:'https://arbitrum-one-rpc.publicnode.com'},
+
+  {chain:'Optimism', symbol:'USDT', decimals:6, address:'0x94b008aA00579c1307B0EF2c499aD98a8ce58e58', rpc:'https://optimism-rpc.publicnode.com'},
+  {chain:'Optimism', symbol:'USDC', decimals:6, address:'0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85', rpc:'https://optimism-rpc.publicnode.com'},
+
+  {chain:'Base', symbol:'USDT', decimals:6, address:'0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2', rpc:'https://base-rpc.publicnode.com'},
+  {chain:'Base', symbol:'USDC', decimals:6, address:'0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', rpc:'https://base-rpc.publicnode.com'}
+];
+
+function formatTokenAmount(hex, decimals) {
+  const amount = BigInt(hex);
+  const unit = 10n ** BigInt(decimals);
+  const whole = amount / unit;
+  const fraction = (amount % unit)
+    .toString()
+    .padStart(decimals, '0')
+    .slice(0, 6)
+    .replace(/0+$/, '');
+
+  return whole.toString() + (fraction ? '.' + fraction : '');
+}
+
+async function readTokenBalance(token, account) {
+  const paddedAddress = account.toLowerCase().replace('0x', '').padStart(64, '0');
+
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  let response;
+  try{
+   response=await fetch(token.rpc, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'eth_call',
+      params: [{
+        to: token.address,
+        data: '0x70a08231' + paddedAddress
+      }, 'latest']
+    }),
+    signal:controller.signal
+   });
+  }catch(error){
+   if(error.name==='AbortError')throw new Error('Token RPC '+token.chain+' timed out after 12 seconds.');
+   throw error;
+  }finally{clearTimeout(timer);}
+
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message || 'RPC error');
+  if (!data.result || data.result === '0x') throw new Error('Token data is unavailable');
+
+  return formatTokenAmount(data.result, token.decimals);
+}
+
+async function scanTokens() {
+  if (!currentAccount) {
+    showStatus('Connect your wallet first.', true);
+    return;
+  }
+  const scanAccount=currentAccount;
+
+  const btn = document.getElementById('scanTokensBtn');
+  const status = document.getElementById('tokenStatus');
+  const results = document.getElementById('tokenResults');
+
+  btn.disabled = true;
+  status.textContent = 'Checking 12 token contracts...';
+  results.replaceChildren();
+
+  const rows = tokenContracts.map(token => {
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const name = document.createElement('span');
+    name.className = 'label';
+    name.textContent = token.chain + ' · ' + token.symbol;
+
+    const value = document.createElement('span');
+    value.className = 'value';
+    value.textContent = 'Loading...';
+
+    row.append(name, value);
+    results.appendChild(row);
+
+    return {token, value};
+  });
+
+  let success = 0;
+
+  await Promise.all(rows.map(async item => {
+    try {
+      const amount = await readTokenBalance(item.token, scanAccount);
+      item.value.textContent = amount + ' ' + item.token.symbol;
+      success++;
+    } catch (error) {
+      item.value.textContent = 'Unavailable';
+      item.value.title = error.message;
+    }
+  }));
+
+  if(currentAccount!==scanAccount){
+    status.textContent='The wallet account changed during the check. Run it again for the current account.';
+    btn.disabled=!currentAccount;
+    return;
+  }
+  status.textContent = success + ' of 12 contracts read successfully.';
+  btn.disabled = !currentAccount;
+}
+
+</script>
+</body>
+</html>
