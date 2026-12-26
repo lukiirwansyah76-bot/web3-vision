@@ -230,7 +230,7 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 /* Place the circular LDV globe beside the homepage hero heading */
 #home>.hero{position:relative!important;padding-right:210px!important}
 #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{
- position:absolute!important;right:0!important;top:50%!important;left:auto!important;
+ position:absolute!important;right:0!important;top:calc(50% - 5px)!important;left:auto!important;
  width:164px!important;height:164px!important;min-height:164px!important;
  margin:0!important;padding:0!important;border-radius:50%!important;
  transform:translateY(-50%)!important;z-index:5!important;
@@ -242,7 +242,7 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
  #home>.hero{padding-right:126px!important}
  #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{
   width:116px!important;height:116px!important;min-height:116px!important;
-  right:0!important;top:112px!important;transform:none!important;
+  right:0!important;top:104px!important;transform:none!important;
  }
  #ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher:hover{transform:translateY(-2px)!important}
  #ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{width:116px;height:116px;flex-basis:116px}
