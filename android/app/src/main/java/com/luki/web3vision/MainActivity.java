@@ -9,6 +9,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -17,62 +18,12 @@ public class MainActivity extends Activity {
         "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
     private void applyAndroidLayout(WebView view) {
-        // Android-only layout correction. Keep the page viewport tied to the device width.
-        String css =
-            "html,body{width:100%!important;min-width:0!important;max-width:100%!important;" +
-            "-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;overflow-x:hidden!important}" +
-            "*,*::before,*::after{box-sizing:border-box}" +
-            "body{font-size:16px!important;line-height:1.65!important}" +
-            "main,header,footer,section,article,aside{min-width:0!important;max-width:100%}" +
-            "main{width:100%!important;margin-left:auto!important;margin-right:auto!important}" +
-            "p,li,dd,dt,label,legend,figcaption,summary,blockquote,td,th,caption{font-size:15.5px!important;line-height:1.65!important;overflow-wrap:break-word}" +
-            "a,button,.button,.btn,input,select,textarea{max-width:100%;font-size:15px!important}" +
-            "small{font-size:13px!important;line-height:1.5!important}" +
-            "h1{font-size:clamp(23px,6.8vw,32px)!important;line-height:1.18!important;text-wrap:balance;overflow-wrap:normal!important}" +
-            "h2{font-size:clamp(20px,5.8vw,27px)!important;line-height:1.22!important;text-wrap:balance}" +
-            "h3{font-size:clamp(18px,5vw,23px)!important;line-height:1.3!important;text-wrap:balance}" +
-            "img,svg,video,canvas,iframe{max-width:100%}" +
-            "table{max-width:100%}" +
-            ".table-wrap,.table-container,.table-responsive{max-width:100%!important;overflow-x:auto!important}" +
-            ".grid,.stats,.analysis-grid,.calc-grid,.feature-grid{min-width:0!important}" +
-            "@media(max-width:700px){" +
-              "main{padding-left:14px!important;padding-right:14px!important}" +
-              "header,.site-header{max-width:100%!important;padding-left:14px!important;padding-right:14px!important}" +
-              "nav{max-width:100%;gap:8px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}" +
-              "nav a{flex:0 0 auto!important;white-space:nowrap!important}" +
-              ".hero{max-width:100%!important;min-width:0!important}" +
-              "#home>.hero{position:relative!important;width:100%!important;margin:0!important;padding:78px 0 42px!important;padding-right:0!important}" +
-              "#home>.hero h1{width:100%!important;max-width:100%!important;font-size:clamp(23px,6.8vw,30px)!important;line-height:1.2!important;letter-spacing:-.025em!important}" +
-              "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{position:absolute!important;left:auto!important;right:10px!important;top:8px!important;width:56px!important;height:56px!important;min-height:56px!important;padding:4px!important;margin:0!important;transform:none!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}" +
-              "#ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap{position:relative!important;width:46px!important;height:46px!important;flex:0 0 46px!important}" +
-              "#ldv-world-launcher.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:32px!important;height:32px!important;flex:none!important}" +
-              "#ldv-world-launcher.ldvw-hero-launcher .ldvw-orb-ring{font-size:5.4px!important;letter-spacing:.4px!important}" +
-              "#ldv-world-launcher.ldvw-hero-launcher>.ldvw-launcher-label{display:none!important}" +
-              "#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}" +
-              "#explore .feature{min-width:0!important;padding:13px!important;min-height:0!important}" +
-              "#explore .feature h3{font-size:16px!important;line-height:1.3!important;margin:10px 0 6px!important}" +
-              "#explore .feature p{font-size:14px!important;line-height:1.5!important}" +
-              "#explore .feature .module-link{font-size:13px!important;line-height:1.45!important}" +
-              ".market-preview{padding-bottom:30px!important}" +
-              ".market-preview-card{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:15px!important}" +
-              ".market-preview-chart{min-width:0!important;width:100%!important}" +
-              ".market-preview-chart svg{width:100%!important;height:118px!important;max-height:118px!important}" +
-              ".chart-frame{height:230px!important;max-height:230px!important}" +
-              ".chart-panel{min-width:0!important;padding:10px!important}" +
-              ".tradingview-widget-container,.tradingview-widget-container iframe{max-width:100%!important}" +
-              ".section{padding-top:28px!important;padding-bottom:40px!important}" +
-            "}" +
-            "@media(max-width:380px){" +
-              "#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}" +
-              "#explore .feature{padding:10px!important}" +
-              "#explore .feature h3{font-size:15px!important}" +
-              "#explore .feature p{font-size:13px!important}" +
-            "}";
-        String js = "(function(){var id='web3-android-layout';var s=document.getElementById(id);" +
-            "if(!s){s=document.createElement('style');s.id=id;}" +
-            "s.textContent=" + org.json.JSONObject.quote(css) + ";" +
-            "if(document.head&&s.parentNode!==document.head)document.head.appendChild(s);" +
-            "})();";
+        // Preserve the website's own responsive design. Only retain the requested
+        // two-column layout for the four main homepage feature cards on phones.
+        String css = "@media(max-width:700px){#explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#explore .feature{min-width:0!important;padding:16px!important}#explore .feature h3{font-size:15px!important;line-height:1.3!important}#explore .feature p{font-size:13px!important;line-height:1.5!important}}";
+        String js = "(function(){var s=document.getElementById('web3-android-layout');" +
+            "if(!s){s=document.createElement('style');s.id='web3-android-layout';" +
+            "document.head.appendChild(s);}s.textContent=" + JSONObject.quote(css) + ";})();";
         view.evaluateJavascript(js, null);
     }
 
@@ -94,9 +45,9 @@ public class MainActivity extends Activity {
         settings.setLoadsImagesAutomatically(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
-        settings.setUseWideViewPort(true);
+        settings.setUseWideViewPort(false);
         settings.setLoadWithOverviewMode(false);
-        settings.setTextZoom(100);
+        settings.setTextZoom(90);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
