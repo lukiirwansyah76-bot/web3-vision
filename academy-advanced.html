@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Materi lanjutan LUKI DIGITAL VISION Academy tentang Solidity, EVM, dApp, testing dan keamanan smart contract.">
+<link rel="canonical" href="https://lukiirwansyah76-bot.github.io/web3-vision/academy-advanced.html">
+<title>Advanced Web3 Learning | LUKI DIGITAL VISION</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071326;color:#eaf5ff;font-family:Arial,sans-serif;line-height:1.7}
+header,main,footer{max-width:950px;margin:auto;padding:20px}
+header{border-bottom:1px solid #24415e}
+a{color:#39dcff}
+.hero,.lesson,.quiz{background:#0d2038;border:1px solid #24415e;border-radius:14px;padding:20px;margin:18px 0}
+h1,h2,h3{color:#39dcff}
+.tag{display:inline-block;background:#123653;padding:5px 10px;border-radius:20px;font-size:13px}
+.lesson li{margin:8px 0}
+button{background:#123653;color:#39dcff;border:1px solid #286080;padding:12px 16px;border-radius:9px;margin:8px 5px 8px 0}
+label{display:block;margin:9px 0}
+.progress{height:10px;background:#20344b;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#39dcff}
+.result{font-weight:bold;margin-top:15px}
+small{color:#a9c4d8}
+</style>
+<link rel="alternate" hreflang="id" href="https://lukiirwansyah76-bot.github.io/web3-vision/academy-advanced.html">
+<link rel="alternate" hreflang="en" href="https://lukiirwansyah76-bot.github.io/web3-vision/en/academy-advanced.html">
+<link rel="alternate" hreflang="x-default" href="https://lukiirwansyah76-bot.github.io/web3-vision/academy-advanced.html">
+<link rel="stylesheet" href="web3-gold-theme.css">
+<style id="ldv-heading-refresh">h1,.hero h1,.page-title,.article-title{font-size:clamp(2.35rem,6.2vw,4.35rem)!important;line-height:1.12!important;font-weight:850!important;letter-spacing:-.035em!important;color:#f7fbff!important;text-wrap:balance}h2,.section-title,.section-head h2{font-size:clamp(1.65rem,3.3vw,2.25rem)!important;line-height:1.2!important;font-weight:800!important;color:#8ceaff!important;text-wrap:balance}h3,.card h3,.topic h3{font-size:clamp(1.2rem,2.2vw,1.5rem)!important;line-height:1.3!important;font-weight:750!important;color:#e8f2fc!important}@media(max-width:600px){h1,.hero h1,.page-title,.article-title{font-size:clamp(2.05rem,9vw,2.8rem)!important;line-height:1.16!important}h2,.section-title,.section-head h2{font-size:clamp(1.45rem,6.5vw,1.85rem)!important}h3,.card h3,.topic h3{font-size:1.2rem!important}}</style></head>
+<body>
+<header>
+<a href="academy.html">← Kembali ke LUKI DIGITAL VISION Academy</a>
+<h1>LUKI DIGITAL VISION Academy Lanjutan: Solidity, EVM, dApp &amp; Keamanan Smart Contract</h1>
+<span class="tag">Advanced Learning Path</span>
+<p>Memahami fondasi pengembangan aplikasi blockchain dan keamanan smart contract.</p>
+</header>
+<main>
+<section class="hero">
+<h1>Tujuan Pembelajaran</h1>
+<p>Setelah mempelajari modul ini, kamu diharapkan memahami dasar Solidity, EVM, dApp, serta proses pengujian dan pemeriksaan keamanan kontrak pintar.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">0 dari 4 modul selesai</p>
+</section>
+
+<section class="lesson">
+<h2>1. Solidity dan Smart Contract</h2>
+<h3>Konsep Dasar Solidity</h3>
+<p>Solidity digunakan untuk membuat smart contract pada jaringan yang kompatibel dengan EVM.</p>
+<h3>Mapping, Struct, dan Array</h3>
+<ul>
+<li><b>Mapping:</b> menyimpan pasangan key dan value, misalnya alamat dan saldo.</li>
+<li><b>Struct:</b> mengelompokkan beberapa data dalam satu struktur.</li>
+<li><b>Array:</b> menyimpan kumpulan elemen.</li>
+</ul>
+<h3>Contoh Mapping</h3>
+<pre><code>mapping(address =&gt; uint256) public balances;
+
+function setBalance(uint256 amount) public {
+    balances[msg.sender] = amount;
+}</code></pre>
+<p>Contoh ini hanya untuk pembelajaran, bukan sistem saldo token siap produksi.</p>
+<h3>Access Control</h3>
+<p>Gunakan pembatasan akses seperti pola onlyOwner untuk fungsi administratif. Hak akses harus dirancang dan diuji dengan benar.</p>
+<button onclick="done(0)">Tandai Modul 1 Selesai</button>
+</section>
+
+<section class="lesson">
+<h2>2. Ethereum Virtual Machine (EVM)</h2>
+<h3>Mengenal EVM</h3>
+<p>Ethereum Virtual Machine adalah lingkungan yang menjalankan bytecode smart contract dan memproses transaksi berdasarkan aturan jaringan.</p>
+<h3>Storage, Memory, dan Calldata</h3>
+<ul>
+<li><b>Storage:</b> data permanen di blockchain.</li>
+<li><b>Memory:</b> data sementara selama eksekusi fungsi.</li>
+<li><b>Calldata:</b> input sementara yang bersifat read-only.</li>
+</ul>
+<h3>Gas dan Biaya Transaksi</h3>
+<p>Gas mengukur pekerjaan komputasi EVM. Operasi penyimpanan dan komputasi membutuhkan gas. Biaya dipengaruhi penggunaan gas dan harga gas jaringan.</p>
+<h3>Perbedaan Jaringan</h3>
+<p>Setiap jaringan dapat memiliki biaya dan parameter berbeda. Periksa jaringan tujuan sebelum mengirim transaksi.</p>
+<button onclick="done(1)">Tandai Modul 2 Selesai</button>
+</section>
+
+<section class="lesson">
+<h2>3. dApp dan Integrasi Blockchain</h2>
+<h3>Arsitektur dApp</h3>
+<p>dApp menghubungkan antarmuka pengguna dengan smart contract melalui wallet dan koneksi blockchain.</p>
+<ul>
+<li><b>Frontend:</b> tampilan dan interaksi aplikasi.</li>
+<li><b>Wallet:</b> mengelola akun dan menyetujui transaksi.</li>
+<li><b>RPC Provider:</b> menghubungkan aplikasi ke node.</li>
+<li><b>Smart Contract:</b> menjalankan logika aplikasi di blockchain.</li>
+</ul>
+<h3>Alur Transaksi</h3>
+<ol>
+<li>Pengguna menghubungkan wallet.</li>
+<li>Aplikasi menyiapkan transaksi.</li>
+<li>Wallet menampilkan detail untuk diperiksa.</li>
+<li>Pengguna menyetujui dan transaksi dikirim.</li>
+<li>Aplikasi membaca status atau event transaksi.</li>
+</ol>
+<h3>Keamanan Wallet</h3>
+<p>Jangan pernah meminta atau menyimpan seed phrase maupun private key pengguna. Tampilkan jaringan dan detail transaksi dengan jelas.</p>
+<button onclick="done(2)">Tandai Modul 3 Selesai</button>
+</section>
+
+<section class="lesson">
+<h2>4. Testing, Debugging, dan Audit Keamanan</h2>
+<h3>Pengujian Smart Contract</h3>
+<p>Pengujian membantu menemukan kesalahan sebelum kontrak digunakan.</p>
+<ul>
+<li><b>Unit test:</b> menguji fungsi satu per satu.</li>
+<li><b>Integration test:</b> menguji hubungan antar-komponen.</li>
+<li><b>Negative test:</b> menguji penolakan input tidak valid.</li>
+<li><b>Fuzz test:</b> mencoba berbagai variasi input.</li>
+</ul>
+<h3>Risiko Keamanan</h3>
+<ul>
+<li><b>Reentrancy:</b> pemanggilan ulang fungsi sebelum proses selesai.</li>
+<li><b>Access control:</b> akses fungsi sensitif oleh pihak tidak berwenang.</li>
+<li><b>Oracle manipulation:</b> manipulasi data eksternal.</li>
+<li><b>Input validation:</b> pemeriksaan input yang tidak memadai.</li>
+</ul>
+<h3>Checks-Effects-Interactions</h3>
+<p>Pola CEI: periksa kondisi, perbarui state, lalu lakukan interaksi eksternal. Pola ini membantu mengurangi risiko reentrancy, tetapi tidak menggantikan pengujian dan audit.</p>
+<p>Audit membantu menemukan kelemahan, tetapi tidak menjamin kontrak bebas dari semua risiko.</p>
+<button onclick="done(3)">Tandai Modul 4 Selesai</button>
+</section>
+
+<section class="quiz">
+<h2>Kuis Advanced</h2>
+<p>Jawab lima pertanyaan. Nilai minimal 4/5 untuk lulus.</p>
+<form id="quiz">
+<div>
+<b>1. Solidity umum digunakan untuk apa?</b>
+<label><input type="radio" name="q0" value="0"> Membuat dokumen</label>
+<label><input type="radio" name="q0" value="1"> Menulis smart contract</label>
+<label><input type="radio" name="q0" value="2"> Mengedit gambar</label>
+</div>
+<div>
+<b>2. Apa fungsi EVM?</b>
+<label><input type="radio" name="q1" value="0"> Menjalankan bytecode smart contract</label>
+<label><input type="radio" name="q1" value="1"> Menyimpan foto</label>
+<label><input type="radio" name="q1" value="2"> Mengirim email</label>
+</div>
+<div>
+<b>3. Apa fungsi testnet?</b>
+<label><input type="radio" name="q2" value="0"> Menjamin keuntungan</label>
+<label><input type="radio" name="q2" value="1"> Menghapus biaya transaksi</label>
+<label><input type="radio" name="q2" value="2"> Menguji aplikasi sebelum mainnet</label>
+</div>
+<div>
+<b>4. Apa tujuan unit test?</b>
+<label><input type="radio" name="q3" value="0"> Memeriksa fungsi secara terpisah</label>
+<label><input type="radio" name="q3" value="1"> Mengganti jaringan</label>
+<label><input type="radio" name="q3" value="2"> Menyimpan private key</label>
+</div>
+<div>
+<b>5. Apa yang tidak boleh diminta oleh dApp?</b>
+<label><input type="radio" name="q4" value="0"> Persetujuan koneksi wallet</label>
+<label><input type="radio" name="q4" value="1"> Seed phrase pengguna</label>
+<label><input type="radio" name="q4" value="2"> Alamat wallet publik</label>
+</div>
+<button type="button" onclick="grade()">Periksa Jawaban</button>
+</form>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="hero">
+<h2>Langkah Selanjutnya</h2>
+<p>Lanjutkan belajar melalui materi keamanan LUKI DIGITAL VISION dan Video Center.</p>
+<a href="security-first.html">Materi Security First</a> ·
+<a href="web3-directory.html">Buka Knowledge Directory</a>
+</section>
+<section class="hero"><h2>LUKI DIGITAL VISION Academy V3</h2><p>Interactive Smart Contract Lab</p><a href="academy-lab.html">Open Interactive Lab</a></section>
+</main>
+<footer><small>© 2026 LUKI DIGITAL VISION | Education & Information. Materi edukasi, bukan nasihat investasi atau jaminan keamanan.</small></footer>
+<script>
+const key="web3vision_advanced_course_v1";
+function data(){try{return JSON.parse(localStorage.getItem(key)||'{"modules":[],"passed":false}')}catch(e){return {modules:[],passed:false}}}
+function save(d){localStorage.setItem(key,JSON.stringify(d))}
+function render(){
+ const d=data(),n=d.modules.length;
+ document.getElementById("bar").style.width=(n/4*100)+"%";
+ document.getElementById("progressText").textContent=n+" dari 4 modul selesai"+(d.passed?" — Kuis lulus ✓":"");
+ d.modules.forEach(i=>{const b=document.querySelectorAll(".lesson button")[i];if(b)b.textContent="Modul "+(i+1)+" Selesai ✓"});
+}
+function done(i){const d=data();if(!d.modules.includes(i))d.modules.push(i);save(d);render()}
+function grade(){
+ const answers=[1,0,2,0,1];let score=0;
+ answers.forEach((a,i)=>{const v=document.querySelector('input[name="q'+i+'"]:checked');if(v&&Number(v.value)===a)score++});
+ const d=data();if(score>=4)d.passed=true;save(d);
+ document.getElementById("result").textContent="Nilai "+score+"/5 — "+(score>=4?"LULUS! Progres Advanced tersimpan.":"Belum lulus. Pelajari kembali materi dan coba lagi.");
+ render();
+}
+render();
+</script>
+
+<style id="web3-language-style">
+#web3-language-switcher{position:fixed;right:16px;bottom:18px;z-index:99999;display:flex;gap:9px;align-items:center;padding:10px 15px;border:1px solid #39dcff;border-radius:30px;background:#071326;color:#fff;font:600 13px Arial,sans-serif;box-shadow:0 4px 18px #0008}
+#web3-language-switcher a{color:#39dcff;text-decoration:none}
+#web3-language-switcher .current{color:#fff}
+</style>
+
+<div id="web3-language-switcher" aria-label="Language selector"><span class="current" aria-current="page">ID</span><span>|</span><a href="en/academy-advanced.html">EN</a></div>
+<script src="academy-progress.js" defer></script>
+</body>
+</html>
