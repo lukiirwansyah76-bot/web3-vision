@@ -77,3 +77,5 @@ Status: staging only; not published.
 - Wallet code remains read-only: no transaction submission, message-signing, seed phrase, private-key, password or OTP collection was introduced.
 - Changes committed in two small commits: `9291b919a756fcd277298861cc4b86f8bd517c72` and `e81163af338aadfbc1bd466e0533ad7daa9ec823`.
 - Fallback RPCs are not yet configured for the Wallet page. No live browser/mobile test has been completed; code-level review is not proof of runtime success.
+
+- Trade indicator correction: MACD histogram contribution to the alignment score previously used different scaling multipliers for positive and negative values (100 versus 8). It now uses a symmetric magnitude and sign, avoiding a built-in bullish/bearish weighting imbalance. This is a scoring consistency fix, not a validation that the signal is predictive.
