@@ -61,3 +61,22 @@ nav a:hover{color:#f0d58a!important}
 @media(prefers-reduced-motion:no-preference){
   .card,.panel,.btn,button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
 }
+
+
+/* Responsive safety layer — shared across WEB3 VISION pages */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:clip}
+body{min-width:320px;max-width:100%;overflow-x:clip}
+img,picture,video,canvas{max-width:100%;height:auto}
+iframe,embed,object{max-width:100%}
+pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{max-width:100%}
+input,select,textarea,button{max-width:100%;min-width:0}
+.flex,.row,.grid,.hero,.container,.content,.content-wrap,.main-content{min-width:0}
+@media(max-width:700px){
+  main,section,article,aside,header,footer{max-width:100%}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .flex,.row{flex-wrap:wrap}
+  img,video,iframe{max-width:100%}
+  pre,table{overflow-x:auto}
+}
