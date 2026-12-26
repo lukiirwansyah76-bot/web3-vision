@@ -47,6 +47,44 @@ Bob: 50</div></section>
 <button id="check">Check answer</button><p id="quizResult" aria-live="polite"></p></section>
 <section class="panel"><h2>Simulation log</h2><div class="output" id="log">Simulation reset.</div>
 <button id="reset">Reset simulation</button></section>
+
+<section class="panel">
+<h2>Practical Instructions and Expected Results</h2>
+<p>Use this lab to practice reading simple state changes. Every change takes place only in the browser's JavaScript simulation. No wallet is connected, no gas fee is charged, and no transaction is sent to a network.</p>
+<ol>
+<li><strong>Mapping and balance:</strong> set Alice's balance to 150. Expected result: Alice's balance changes while Bob's remains 50.</li>
+<li><strong>Transfer:</strong> select Alice as the sender and Bob as the recipient, then enter 20. If the balance is sufficient, Alice decreases by 20 and Bob increases by 20.</li>
+<li><strong>Validation:</strong> try an amount greater than the sender's balance. The simulation should reject the transfer and explain that the balance is insufficient.</li>
+<li><strong>Checks-Effects-Interactions:</strong> display the CEI sequence and explain why checks and state updates occur before external interactions.</li>
+<li><strong>Knowledge check:</strong> choose the answer that explains how the CEI order relates to reentrancy risk.</li>
+</ol>
+<p>If the result differs, reset the simulation and repeat one step at a time. Record the input, displayed result, and your suspected cause before changing any code.</p>
+</section>
+<section class="panel">
+<h2>Concepts Demonstrated by This Simulation</h2>
+<ul>
+<li><strong>Mapping:</strong> a data structure that associates a key, such as an account address, with a value such as a balance.</li>
+<li><strong>State:</strong> data stored and managed by a contract. In this lab, state is only a local JavaScript object.</li>
+<li><strong>Input validation:</strong> checks that a transfer amount is valid, positive, and does not exceed the sender's balance.</li>
+<li><strong>Access control:</strong> restricting certain functions to authorized parties. The owner control in this simulation illustrates the concept; it is not production authorization.</li>
+<li><strong>Reentrancy:</strong> a risk where an external call re-enters a function before the previous execution has finished, making the order of state changes important.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Security and Usage Limitations</h2>
+<p>This lab is not a Solidity compiler, contract test suite, security audit, or complete representation of Ethereum Virtual Machine behavior. The simulation does not cover gas costs, concurrency, network failures, Solidity data types, or every possible attack.</p>
+<p>The Checks-Effects-Interactions pattern can help reduce reentrancy risk, but it does not guarantee contract security. Real contracts require appropriate design, automated testing, code review, and context-specific security assessment.</p>
+<p>Do not copy this simulation into a production contract without understanding Solidity and its official documentation. Never enter a seed phrase, private key, password, or other secret data on this practice page.</p>
+</section>
+<section class="panel">
+<h2>Further Learning Resources</h2>
+<ul>
+<li><a href="https://docs.soliditylang.org/en/latest/types.html#mapping-types" target="_blank" rel="noopener noreferrer">Solidity Documentation — Mapping Types</a>: explains mapping structures in Solidity.</li>
+<li><a href="https://docs.soliditylang.org/en/latest/security-considerations.html" target="_blank" rel="noopener noreferrer">Solidity Documentation — Security Considerations</a>: security considerations, including external interaction patterns.</li>
+<li><a href="https://ethereum.org/en/developers/docs/smart-contracts/" target="_blank" rel="noopener noreferrer">Ethereum.org — Smart Contracts</a>: an introduction to smart contracts and the developer ecosystem.</li>
+</ul>
+<p>Documentation may change. Check the documentation version and the context of the network you are studying.</p>
+</section>
 <section class="panel"><a href="../academy-advanced.html">Return to Advanced Academy lessons</a></section>
 </main><footer><small>© 2026 WEB3 VISION | Educational content only. Not a security audit.</small></footer>
 <script>
