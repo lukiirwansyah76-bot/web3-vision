@@ -70,6 +70,28 @@ main{max-width:1240px}
  .principles{padding:42px 0 52px}
 }
 @media(prefers-reduced-motion:reduce){.feature,.site-header nav a{transition:none}.feature:hover{transform:none}}
+
+/* Clean full-width hero: remove the accidental boxed panel on the homepage */
+#home>.hero{
+  width:100%;
+  max-width:none!important;
+  margin:0;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+#home>.hero h1{max-width:none!important}
+@media(max-width:700px){
+  #home>.hero{
+    margin-left:-17px;
+    margin-right:-17px;
+    width:calc(100% + 34px);
+    padding:58px 17px 48px;
+  }
+  #home>.hero h1{max-width:100%!important}
+}
 </style>
 
 </head>
