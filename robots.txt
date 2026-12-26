@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /backend/
+Disallow: /legacy-web3/
+Disallow: /airdrop-system/
 Sitemap: https://lukiirwansyah76-bot.github.io/web3-vision/sitemap.xml
