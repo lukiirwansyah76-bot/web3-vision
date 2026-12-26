@@ -267,7 +267,7 @@ const timer=setTimeout(()=>controller.abort(),timeoutMs);
 try{
 const response=await fetch(url,{...options,signal:controller.signal});
 if(!response.ok){
-if(response.status===429)throw new Error('Batas permintaan CoinGecko tercapai. Tunggu sebentar sebelum mencoba lagi.');
+if(response.status===429)throw new Error('CoinGecko rate limit reached. Wait a moment before trying again.');
 throw new Error('HTTP '+response.status+' dari CoinGecko');
 }
 return await response.json();
@@ -370,9 +370,9 @@ async function loadAnalysis(id){
   const validPoints=normalizeDailyPoints(data.prices);
   const prices=validPoints.map(p=>p[1]);
   const latestPoint=validPoints.at(-1);
-  if(prices.length<200)throw new Error('Data harian unik belum cukup untuk EMA 200 ('+prices.length+'/200)');
+  if(prices.length<200)throw new Error('Not enough unique daily data for EMA 200 ('+prices.length+'/200)');
   const dataAgeHours=(Date.now()-Number(latestPoint[0]))/3600000;
-  if(!Number.isFinite(dataAgeHours)||dataAgeHours>72)throw new Error('Data historis terlalu lama ('+Math.round(dataAgeHours)+' jam). Sinyal ditahan demi keamanan.');
+  if(!Number.isFinite(dataAgeHours)||dataAgeHours>72)throw new Error('Historical data is too old ('+Math.round(dataAgeHours)+' jam). Sinyal ditahan demi keamanan.');
   const rsi=rsiWilder(prices,14);
   const ema20=emaSeries(prices,20).at(-1);
   const ema50=emaSeries(prices,50).at(-1);
@@ -405,10 +405,10 @@ async function loadAnalysis(id){
   const sideways=ema20Gap<1.5&&ema50Gap<1.5;
   const regime=sideways?'SIDEWAYS':emaBull?'UPTREND':emaBear?'DOWNTREND':'CAMPURAN';
   document.getElementById('marketRegimeValue').textContent=regime;
-  document.getElementById('marketRegimeDescription').textContent=sideways?'EMA20–50 dan EMA50–200 berdekatan; arah belum tegas':emaBull?'Harga dan susunan EMA mendukung tren naik':emaBear?'Harga dan susunan EMA mendukung tren turun':'Struktur EMA belum searah';
+  document.getElementById('marketRegimeDescription').textContent=sideways?'EMA20–50 and EMA50–200 are close; trend direction is unclear':emaBull?'Price and EMA structure support an upward trend':emaBear?'Price and EMA structure support a downward trend':'EMA structure is not aligned';
   const supportDistancePct=Math.max(0,(latestPrice-support20)/latestPrice*100);
   const resistanceDistancePct=Math.max(0,(resistance20-latestPrice)/latestPrice*100);
-  let levelAlert='AREA TENGAH',levelDetail='Harga belum dekat batas rentang 20 hari';
+  let levelAlert='MID-RANGE',levelDetail='Price is not near the 20-day range boundaries';
   if(supportDistancePct<=1.5&&supportDistancePct<=resistanceDistancePct){
     levelAlert='DEKAT SUPPORT';levelDetail='Jarak '+supportDistancePct.toFixed(2)+'% · potensi pantulan bukan kepastian';
   }else if(resistanceDistancePct<=1.5){
@@ -427,9 +427,9 @@ async function loadAnalysis(id){
   document.getElementById('resistanceValue').textContent=rupiah(resistance20);
   document.getElementById('resistanceDescription').textContent='Tertinggi dari 20 titik harga penutupan';
   document.getElementById('volatilityValue').textContent=dailyVolatility.toFixed(2)+'%';
-  document.getElementById('volatilityDescription').textContent='Volatilitas harian historis, bukan prediksi';
+  document.getElementById('volatilityDescription').textContent='Historical daily volatility, not a prediction';
   document.getElementById('emaTrendValue').textContent=emaBull?'NAIK':emaBear?'TURUN':'CAMPURAN';
-  document.getElementById('emaTrendDescription').textContent='Harga '+(latestPrice>=ema20?'di atas':'di bawah')+' EMA20 · EMA20 '+(ema20>=ema50?'di atas':'di bawah')+' EMA50 · EMA50 '+(ema50>=ema200?'di atas':'di bawah')+' EMA200';
+  document.getElementById('emaTrendDescription').textContent='Price '+(latestPrice>=ema20?'di atas':'di bawah')+' EMA20 · EMA20 '+(ema20>=ema50?'di atas':'di bawah')+' EMA50 · EMA50 '+(ema50>=ema200?'di atas':'di bawah')+' EMA200';
   const macdHist=macd-signal;
   const rsiScore=rsi>=50?Math.min(1,(rsi-50)/20):Math.max(-1,(rsi-50)/20);
   const emaScore=emaBull?1:emaBear?-1:latestPrice>ema20?0.35:latestPrice<ema20?-0.35:0;
@@ -446,7 +446,7 @@ async function loadAnalysis(id){
   if(alignment>=55&&rsi<70){decision='BUY';reason='Keselarasan bullish cukup kuat; RSI belum masuk zona overbought';}
   else if(alignment<=-55&&rsi>30){decision='SELL';reason='Keselarasan bearish cukup kuat; RSI belum masuk zona oversold';}
   const riskLevel=dailyVolatility>=8?'TINGGI':dailyVolatility>=5?'MENINGKAT':dailyVolatility>=3?'SEDANG':'RELATIF RENDAH';
-  const riskDetail=dailyVolatility>=8?'Volatilitas ekstrem untuk filter ini; sinyal BUY/SELL ditahan':dailyVolatility>=5?'Pergerakan besar; kurangi ukuran posisi dan periksa Stop Loss':dailyVolatility>=3?'Risiko pergerakan sedang; tetap gunakan batas risiko':'Volatilitas historis relatif rendah; risiko tetap ada';
+  const riskDetail=dailyVolatility>=8?'Extreme volatility for this filter; BUY/SELL signals are withheld':dailyVolatility>=5?'Large price movement; kurangi ukuran posisi dan periksa Stop Loss':dailyVolatility>=3?'Moderate price movement risk; keep using risk limits':'Historical volatility is relatively low; risk remains';
   document.getElementById('marketRiskValue').textContent=riskLevel;
   document.getElementById('marketRiskDescription').textContent=riskDetail+' · batas filter 8%';
   if(dailyVolatility>=8){decision='HOLD';reason='Sinyal arah ditahan karena volatilitas historis 30 hari mencapai '+dailyVolatility.toFixed(2)+'% per hari';}
@@ -454,20 +454,20 @@ async function loadAnalysis(id){
   el.textContent=decision;el.className=decision==='BUY'?'signal-buy':decision==='SELL'?'signal-sell':'signal-hold';
   document.getElementById('signalDescription').textContent=reason;
   recordSignal(id,decision,reason+' (skor '+alignment+'/100)',latestPrice);
-  status.textContent='Data terakhir '+new Date(Number(latestPoint[0])).toLocaleString('en-US')+' · histori hingga 365 hari';
+  status.textContent='Latest data '+new Date(Number(latestPoint[0])).toLocaleString('en-US')+' · histori hingga 365 hari';
  }catch(error){
   if(requestId!==analysisRequestId)return;
-  status.textContent='Analisis tidak tersedia: '+error.message;
+  status.textContent='Analysis unavailable: '+error.message;
   document.getElementById('rsiValue').textContent='—';
   document.getElementById('macdValue').textContent='—';
   document.getElementById('emaTrendValue').textContent='—';
-  document.getElementById('emaTrendDescription').textContent='Data EMA belum tersedia';
+  document.getElementById('emaTrendDescription').textContent='EMA data is not available';
   document.getElementById('signalValue').textContent='—';
   document.getElementById('signalDescription').textContent='Coba lagi nanti';
   document.getElementById('alignmentScore').textContent='—';
-  document.getElementById('alignmentDescription').textContent='Data indikator belum tersedia';
+  document.getElementById('alignmentDescription').textContent='Indicator data is not available';
   document.getElementById('confirmationValue').textContent='—';
-  document.getElementById('confirmationDescription').textContent='Data indikator belum tersedia';
+  document.getElementById('confirmationDescription').textContent='Indicator data is not available';
   document.getElementById('supportValue').textContent='—';
   document.getElementById('resistanceValue').textContent='—';
   document.getElementById('volatilityValue').textContent='—';
@@ -486,7 +486,7 @@ function applyAdaptiveStop(){
  const volatility=analysisVolatilityByAsset[selectedAsset];
  const hint=document.getElementById('adaptiveStopHint');
  if(!Number.isFinite(volatility)||volatility<=0){
-  hint.textContent='Belum ada volatilitas valid untuk aset ini. Jalankan analisis terlebih dahulu.';
+  hint.textContent='No valid volatility data for this asset yet. Run the analysis first.';
   return;
  }
  const suggested=Math.max(1,Math.min(15,volatility*2));
@@ -537,7 +537,7 @@ function resetRisk(){
  document.getElementById('riskReward').value=2;
  document.getElementById('tradeFriction').value=0.2;
  document.getElementById('tradeDirection').value='long';
- document.getElementById('riskResult').textContent='Masukkan harga masuk, lalu tekan Calculate Risk.';
+ document.getElementById('riskResult').textContent='Enter an entry price, then select Calculate Risk.';
 }
 
 
