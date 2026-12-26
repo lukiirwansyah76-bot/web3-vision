@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 <section id="price-alerts">
 <div class="section-title"><h2>Price Alerts & Market Notifications</h2><span class="tag">Stored locally</span></div>
 <div class="panel">
-<p>Buat batas harga untuk aset. Alert hanya diperiksa ketika halaman terbuka dan data market berhasil diperbarui (saat halaman dimuat atau tombol Refresh Prices digunakan). Tidak ada pemantauan latar belakang atau notifikasi jika halaman/browser ditutup.</p>
+<p>Set price thresholds for an asset. Alerts are checked only while this page is open and market data is successfully refreshed (when the page loads or you select Refresh Prices). There is no background monitoring or notification if the page or browser is closed.</p>
 <div class="inline-form">
 <label>Asset<select id="alertAsset"></select></label>
 <label>Condition<select id="alertCondition"><option value="above">Price rises to / above</option><option value="below">Price falls to / below</option></select></label>
@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
 </section>
 <section id="performance">
 <div class="section-title"><h2>Asset Performance</h2><span class="tag">24-hour change</span></div>
-<div class="table-wrap"><table class="performance-table"><thead><tr><th>Aset</th><th>Price (IDR)</th><th>24h Change</th><th>Market Cap</th></tr></thead><tbody id="performanceRows"><tr><td colspan="4">Waiting for market data...</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="performance-table"><thead><tr><th>Asset</th><th>Price (IDR)</th><th>24h Change</th><th>Market Cap</th></tr></thead><tbody id="performanceRows"><tr><td colspan="4">Waiting for market data...</td></tr></tbody></table></div>
 <p class="notice">Perbandingan menggunakan data CoinGecko yang sama dengan tabel market. 24-hour change dan kapitalisasi pasar bukan jaminan performa mendatang.</p>
 </section>
 <section id="signal-history">
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
     <div class="section-title"><h2>Crypto Prices</h2><span id="updated" style="color:var(--muted);font-size:12px">Not updated yet</span></div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Aset</th><th>Harga (IDR)</th><th>24 Jam</th><th>Market Cap</th></tr></thead>
+        <thead><tr><th>Asset</th><th>Price (IDR)</th><th>24 Hours</th><th>Market Cap</th></tr></thead>
         <tbody id="marketRows"><tr><td colspan="4">Loading market data...</td></tr></tbody>
       </table>
     </div>
@@ -206,7 +206,7 @@ loading="lazy" allowfullscreen></iframe>
 <label>Position direction<select id="tradeDirection"><option value="long">Long</option><option value="short">Short</option></select></label>
 </div>
 <div class="actions"><button type="button" onclick="calculateRisk()">Calculate Risk</button><button type="button" class="secondary" onclick="resetRisk()">Reset</button></div>
-<div class="result-box" id="riskResult" aria-live="polite">Entry price akan mengikuti aset yang dipilih dari tabel market. Anda tetap dapat mengubahnya secara manual.</div>
+<div class="result-box" id="riskResult" aria-live="polite">The entry price follows the asset selected in the market table. You can still change it manually.</div>
 </div>
 </section>
 
@@ -272,7 +272,7 @@ throw new Error('HTTP '+response.status+' dari CoinGecko');
 }
 return await response.json();
 }catch(error){
-if(error.name==='AbortError')throw new Error('Permintaan data melewati batas waktu 15 detik. Coba lagi nanti.');
+if(error.name==='AbortError')throw new Error('Data request timed out after 15 seconds. Try again later.');
 throw error;
 }finally{clearTimeout(timer);}
 }
@@ -372,7 +372,7 @@ async function loadAnalysis(id){
   const latestPoint=validPoints.at(-1);
   if(prices.length<200)throw new Error('Not enough unique daily data for EMA 200 ('+prices.length+'/200)');
   const dataAgeHours=(Date.now()-Number(latestPoint[0]))/3600000;
-  if(!Number.isFinite(dataAgeHours)||dataAgeHours>72)throw new Error('Historical data is too old ('+Math.round(dataAgeHours)+' jam). Sinyal ditahan demi keamanan.');
+  if(!Number.isFinite(dataAgeHours)||dataAgeHours>72)throw new Error('Historical data is too old ('+Math.round(dataAgeHours)+' hours). The signal is withheld as a precaution.');
   const rsi=rsiWilder(prices,14);
   const ema20=emaSeries(prices,20).at(-1);
   const ema50=emaSeries(prices,50).at(-1);
@@ -421,11 +421,11 @@ async function loadAnalysis(id){
   const bullishVotes=[rsi>=50,macd>signal,emaBull].filter(Boolean).length;
   const bearishVotes=[rsi<50,macd<signal,emaBear].filter(Boolean).length;
   document.getElementById('confirmationValue').textContent=Math.max(bullishVotes,bearishVotes)+'/3';
-  document.getElementById('confirmationDescription').textContent=bullishVotes>bearishVotes?'Konfirmasi bullish':bearishVotes>bullishVotes?'Konfirmasi bearish':'Belum ada dominasi';
+  document.getElementById('confirmationDescription').textContent=bullishVotes>bearishVotes?'Bullish confirmation':bearishVotes>bullishVotes?'Bearish confirmation':'No dominant direction';
   document.getElementById('supportValue').textContent=rupiah(support20);
-  document.getElementById('supportDescription').textContent='Terendah dari 20 titik harga penutupan';
+  document.getElementById('supportDescription').textContent='Lowest of the 20 closing-price points';
   document.getElementById('resistanceValue').textContent=rupiah(resistance20);
-  document.getElementById('resistanceDescription').textContent='Tertinggi dari 20 titik harga penutupan';
+  document.getElementById('resistanceDescription').textContent='Highest of the 20 closing-price points';
   document.getElementById('volatilityValue').textContent=dailyVolatility.toFixed(2)+'%';
   document.getElementById('volatilityDescription').textContent='Historical daily volatility, not a prediction';
   document.getElementById('emaTrendValue').textContent=emaBull?'NAIK':emaBear?'TURUN':'CAMPURAN';
@@ -441,10 +441,10 @@ async function loadAnalysis(id){
   const alignmentAbs=Math.abs(alignment);
   const alignmentLabel=alignmentAbs>=70?'Kuat':alignmentAbs>=40?'Sedang':alignmentAbs>=20?'Lemah':'Netral';
   document.getElementById('alignmentScore').textContent=(alignment>0?'+':'')+alignment+'/100';
-  document.getElementById('alignmentDescription').textContent=alignmentLabel+' · '+(alignment>0?'condong bullish':alignment<0?'condong bearish':'belum dominan')+'; bukan probabilitas profit';
-  let decision='HOLD',reason='Indikator belum cukup selaras untuk sinyal arah';
-  if(alignment>=55&&rsi<70){decision='BUY';reason='Keselarasan bullish cukup kuat; RSI belum masuk zona overbought';}
-  else if(alignment<=-55&&rsi>30){decision='SELL';reason='Keselarasan bearish cukup kuat; RSI belum masuk zona oversold';}
+  document.getElementById('alignmentDescription').textContent=alignmentLabel+' · '+(alignment>0?'bullish-leaning':alignment<0?'bearish-leaning':'not dominant')+'; bukan probabilitas profit';
+  let decision='HOLD',reason='Indicators are not sufficiently aligned for a directional signal';
+  if(alignment>=55&&rsi<70){decision='BUY';reason='Bullish alignment is relatively strong; RSI is not yet in the overbought zone';}
+  else if(alignment<=-55&&rsi>30){decision='SELL';reason='Bearish alignment is relatively strong; RSI is not yet in the oversold zone';}
   const riskLevel=dailyVolatility>=8?'TINGGI':dailyVolatility>=5?'MENINGKAT':dailyVolatility>=3?'SEDANG':'RELATIF RENDAH';
   const riskDetail=dailyVolatility>=8?'Extreme volatility for this filter; BUY/SELL signals are withheld':dailyVolatility>=5?'Large price movement; kurangi ukuran posisi dan periksa Stop Loss':dailyVolatility>=3?'Moderate price movement risk; keep using risk limits':'Historical volatility is relatively low; risk remains';
   document.getElementById('marketRiskValue').textContent=riskLevel;
@@ -463,7 +463,7 @@ async function loadAnalysis(id){
   document.getElementById('emaTrendValue').textContent='—';
   document.getElementById('emaTrendDescription').textContent='EMA data is not available';
   document.getElementById('signalValue').textContent='—';
-  document.getElementById('signalDescription').textContent='Coba lagi nanti';
+  document.getElementById('signalDescription').textContent='Try again later';
   document.getElementById('alignmentScore').textContent='—';
   document.getElementById('alignmentDescription').textContent='Indicator data is not available';
   document.getElementById('confirmationValue').textContent='—';
@@ -473,11 +473,11 @@ async function loadAnalysis(id){
   document.getElementById('volatilityValue').textContent='—';
   delete analysisVolatilityByAsset[id];
   document.getElementById('marketRiskValue').textContent='—';
-  document.getElementById('marketRiskDescription').textContent='Data volatilitas belum tersedia';
+  document.getElementById('marketRiskDescription').textContent='Volatility data is unavailable';
   document.getElementById('marketRegimeValue').textContent='—';
-  document.getElementById('marketRegimeDescription').textContent='Data struktur EMA belum tersedia';
+  document.getElementById('marketRegimeDescription').textContent='EMA structure data is unavailable';
   document.getElementById('levelAlertValue').textContent='—';
-  document.getElementById('levelAlertDescription').textContent='Data level harga belum tersedia';
+  document.getElementById('levelAlertDescription').textContent='Price-level data is unavailable';
  }
 }
 document.getElementById('entryPrice').addEventListener('input',()=>{riskPriceManuallyEdited=true;});
@@ -683,7 +683,7 @@ function evaluateSignalHistory(marketData){
   item.currentPrice=current;
   item.returnPct=Number(favorableReturn.toFixed(4));
   item.evaluatedAt=new Date().toISOString();
-  item.outcome=favorableReturn>0.05?'BERHASIL':favorableReturn< -0.05?'TIDAK BERHASIL':'IMPAS';
+  item.outcome=favorableReturn>0.05?'SUCCESSFUL':favorableReturn< -0.05?'TIDAK SUCCESSFUL':'IMPAS';
   changed=true;
  });
  if(changed){writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();}
@@ -691,23 +691,23 @@ function evaluateSignalHistory(marketData){
 function renderSignalHistory(){
  const host=document.getElementById('signalHistoryItems');if(!host)return;host.replaceChildren();
  const completed=signalHistory.filter(x=>x&&x.evaluatedAt&&['BUY','SELL'].includes(x.signal)&&Number.isFinite(Number(x.returnPct)));
- const wins=completed.filter(x=>x.outcome==='BERHASIL').length;
+ const wins=completed.filter(x=>x.outcome==='SUCCESSFUL').length;
  const rate=completed.length?(wins/completed.length*100).toFixed(1):'—';
  const summary=document.getElementById('signalPerformanceSummary');
- if(summary)summary.textContent=completed.length?'7-day evaluation: '+completed.length+' signals completed · '+wins+' successful · '+completed.filter(x=>x.outcome==='TIDAK BERHASIL').length+' tidak successful · '+completed.filter(x=>x.outcome==='IMPAS').length+' break-even · success rate '+rate+'%. HOLD signals and signals less than 7 days old are excluded.':'No completed 7-day evaluations yet. Only BUY/SELL signals with valid reference prices are counted.';
+ if(summary)summary.textContent=completed.length?'7-day evaluation: '+completed.length+' signals completed · '+wins+' successful · '+completed.filter(x=>x.outcome==='TIDAK SUCCESSFUL').length+' tidak successful · '+completed.filter(x=>x.outcome==='IMPAS').length+' break-even · success rate '+rate+'%. HOLD signals and signals less than 7 days old are excluded.':'No completed 7-day evaluations yet. Only BUY/SELL signals with valid reference prices are counted.';
  if(!signalHistory.length){const e=document.createElement('div');e.className='empty-state';e.textContent='No signal history yet. History appears after a successful technical analysis.';host.appendChild(e);return;}
  signalHistory.forEach(item=>{
  const row=document.createElement('div');row.className='history-item';
  const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=item.name+' · '+item.signal;
  const small=document.createElement('small');
  const dateText=new Date(item.time).toLocaleString('id-ID');
- const evaluation=item.evaluatedAt?' · '+item.outcome+' ('+(Number(item.returnPct)>0?'+':'')+Number(item.returnPct).toFixed(2)+'% arah sinyal)':item.signal==='HOLD'?' · Tidak dievaluasi (HOLD)':Number.isFinite(Number(item.entryPrice))?' · Menunggu evaluasi 7 hari':' · Catatan lama tanpa harga referensi';
+ const evaluation=item.evaluatedAt?' · '+item.outcome+' ('+(Number(item.returnPct)>0?'+':'')+Number(item.returnPct).toFixed(2)+'% arah sinyal)':item.signal==='HOLD'?' · Not evaluated (HOLD)':Number.isFinite(Number(item.entryPrice))?' · Awaiting 7-day evaluation':' · Older record without a reference price';
  small.textContent=dateText+' — '+item.reason+evaluation;
  info.append(strong,small);const badge=document.createElement('span');badge.className='pill';badge.textContent=item.outcome||item.signal;row.append(info,badge);host.appendChild(row);
  });
 }
 function clearSignalHistory(){
- if(!confirm('Remove seluruh riwayat sinyal yang tersimpan di perangkat ini?'))return;
+ if(!confirm('Remove all signal history stored on this device?'))return;
  signalHistory=[];writeLocal(STORAGE_KEYS.history,signalHistory);renderSignalHistory();
 }
 
