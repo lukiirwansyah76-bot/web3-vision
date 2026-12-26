@@ -106,7 +106,36 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 </article>
 
 <article>
-<h2>9. Layer 1, Layer 2, dan skalabilitas</h2>
+<h2>9. Ancaman keamanan pada jaringan blockchain</h2>
+<p>Keamanan jaringan tidak hanya bergantung pada kriptografi. Cara node saling menemukan, bertukar pesan, dan mencapai konsensus juga membuka jenis risiko yang berbeda. Dampak serangan bergantung pada protokol, distribusi peserta, serta layanan pendukung yang digunakan.</p>
+<ul>
+<li><strong>Sybil attack:</strong> satu pihak membuat banyak identitas atau peer untuk memengaruhi sistem yang mengandalkan partisipasi jaringan. Proof of Work, stake, biaya partisipasi, dan mekanisme reputasi dapat menaikkan biaya serangan, tetapi efektivitasnya bergantung pada desain protokol.</li>
+<li><strong>Serangan mayoritas:</strong> kendali dominan atas sumber daya konsensus—misalnya hash power pada PoW atau stake pada PoS—dapat mengancam urutan transaksi dan finality. Dampak dan ambang serangannya tidak identik pada semua mekanisme konsensus.</li>
+<li><strong>Double-spending dan chain reorganization:</strong> reorganisasi mengganti bagian riwayat blok yang belum cukup final. Dalam kondisi tertentu, penyerang dapat mencoba membelanjakan aset lalu membuat riwayat alternatif yang menghilangkan transaksi awal. Konfirmasi dan finality mengurangi risiko, tetapi pengguna harus memahami aturan jaringan.</li>
+<li><strong>Eclipse attack:</strong> koneksi sebuah node didominasi peer berbahaya sehingga pandangan node terhadap jaringan dapat terisolasi atau dimanipulasi. Keragaman peer, koneksi yang sehat, dan implementasi discovery yang baik membantu mengurangi risiko.</li>
+<li><strong>DoS/DDoS:</strong> permintaan atau lalu lintas berlebihan dapat membuat node, RPC, atau layanan pendukung lambat dan tidak tersedia. Gangguan pada RPC tidak selalu berarti konsensus blockchain berhenti.</li>
+</ul>
+<p>Mitigasi bukan satu tombol universal. Operator perlu memperbarui perangkat lunak, membatasi akses administratif, memantau anomali, menjaga keragaman koneksi dan infrastruktur, serta mengikuti prosedur respons insiden. Pengguna aplikasi sebaiknya tidak menganggap satu RPC endpoint sebagai gambaran sempurna kondisi seluruh jaringan.</p>
+<p><strong>Batas penting:</strong> serangan mayoritas tidak otomatis memberi kemampuan untuk mencuri aset dari wallet lain, memalsukan tanda tangan digital, atau mengubah aturan validasi yang dijalankan node jujur. Risiko spesifik tetap bergantung pada desain dan implementasi protokol.</p>
+</article>
+
+<article>
+<h2>10. Mengukur desentralisasi, bukan sekadar jumlah node</h2>
+<p>Desentralisasi menggambarkan bagaimana kendali, operasi, dan kemampuan mengambil keputusan tersebar di antara peserta independen. Banyaknya node saja belum cukup: ribuan node dapat tetap bergantung pada sedikit operator, penyedia cloud, atau layanan RPC yang sama.</p>
+<ul>
+<li><strong>Konsensus:</strong> periksa distribusi hash power atau stake, konsentrasi validator, delegasi, dan siapa yang dapat mengusulkan atau mengesahkan blok.</li>
+<li><strong>Operator dan lokasi:</strong> lihat apakah node/validator dijalankan oleh organisasi independen, tersebar secara geografis, dan tidak seluruhnya bergantung pada satu penyedia cloud atau pusat data.</li>
+<li><strong>Akses partisipasi:</strong> periksa biaya, persyaratan teknis, izin, dan hambatan untuk menjalankan node atau menjadi validator.</li>
+<li><strong>Klien perangkat lunak:</strong> keragaman implementasi klien dapat mengurangi risiko satu bug pada satu klien berdampak luas.</li>
+<li><strong>Tata kelola dan upgrade:</strong> identifikasi siapa yang dapat mengubah parameter, menyetujui upgrade, mengendalikan multisig, atau menghentikan komponen penting.</li>
+<li><strong>Ketergantungan layanan:</strong> periksa konsentrasi RPC, sequencer, bridge, oracle, antarmuka web, dan infrastruktur lain yang menjadi jalur akses pengguna.</li>
+</ul>
+<p>Desentralisasi memiliki beberapa dimensi dan tidak dapat diringkas dengan satu skor universal. Jaringan publik, jaringan berizin, dan sistem dengan operator terbatas memiliki model kepercayaan yang berbeda; model berizin tidak otomatis buruk, tetapi asumsi tata kelolanya harus dinyatakan dengan jelas.</p>
+<p>Untuk evaluasi yang lebih jujur, cari data aktual dan tanggal pengukurannya, bedakan jumlah alamat dari jumlah operator independen, dan tanyakan apa yang terjadi jika penyedia terbesar, sequencer, atau kelompok validator utama mengalami gangguan.</p>
+</article>
+
+<article>
+<h2>11. Layer 1, Layer 2, dan skalabilitas</h2>
 <p><strong>Layer 1 (L1)</strong> adalah blockchain dasar yang menjalankan konsensus dan menjadi lapisan penyelesaian utama. <strong>Layer 2 (L2)</strong> adalah pendekatan penskalaan yang memproses sebagian aktivitas di luar L1, lalu menggunakan L1 untuk mempublikasikan data, bukti, atau menyelesaikan transaksi sesuai desainnya. Tidak semua sistem yang disebut L2 memiliki model keamanan yang sama.</p>
 <p>Pada rollup, transaksi diproses di lingkungan L2 dan data atau bukti tertentu dipublikasikan ke L1. Optimistic rollup menggunakan mekanisme pembuktian kesalahan dalam periode tertentu, sedangkan zero-knowledge rollup menggunakan bukti kriptografi untuk memverifikasi hasil komputasi. Istilah, implementasi, dan asumsi keamanan tiap jaringan dapat berbeda.</p>
 <p>Sebelum memakai L2, periksa siapa yang mengoperasikan sequencer, bagaimana data tersedia, bagaimana proses penarikan ke L1 bekerja, apakah ada jeda penarikan, siapa yang dapat melakukan upgrade, serta risiko bridge. Biaya lebih rendah atau transaksi lebih cepat bukan bukti bahwa keamanan setara dengan L1.</p>
@@ -121,7 +150,7 @@ li{margin:8px 0}.meta{color:#b8b1a2;font-size:.9rem}.steps{padding-left:22px}
 <p>Karena istilah L2 sering dipakai secara longgar, jangan menyamakan rollup, sidechain, dan state channel. Tanyakan secara spesifik di mana transaksi dieksekusi, di mana data tersedia, siapa yang mengamankan konsensus, bagaimana hasil diselesaikan, dan bagaimana pengguna dapat keluar jika operator atau layanan berhenti.</p>
 </article>
 <article>
-<h2>9. Interoperabilitas, cross-chain, dan bridge</h2>
+<h2>12. Interoperabilitas, cross-chain, dan bridge</h2>
 <p>Blockchain yang berbeda tidak otomatis berbagi keadaan, saldo, atau riwayat transaksi. Interoperabilitas adalah kemampuan sistem-sistem tersebut bertukar informasi atau menjalankan tindakan lintas jaringan. Bridge merupakan salah satu bentuk penghubung, tetapi tidak semua interoperabilitas berarti memindahkan token.</p>
 <h3>Pesan lintas jaringan berbeda dari perpindahan aset</h3>
 <p><strong>Cross-chain messaging</strong> menyampaikan pesan atau instruksi dari satu jaringan agar dapat diverifikasi dan diproses oleh aplikasi di jaringan lain. <strong>Asset bridge</strong> memindahkan aset atau membuat representasinya tersedia pada jaringan tujuan. Sebuah protokol dapat mendukung salah satu atau keduanya; jangan menganggap keberhasilan pengiriman pesan otomatis berarti aset telah berpindah.</p>
