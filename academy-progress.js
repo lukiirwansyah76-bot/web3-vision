@@ -211,14 +211,14 @@
     let random = "";
     try { random = crypto.randomUUID().slice(0,8).toUpperCase(); }
     catch (_) { random = Math.random().toString(36).slice(2,10).toUpperCase(); }
-    const ref = "LDV-ADV-" + now.getFullYear() +
+    const ref = "WEB3-ADV-" + now.getFullYear() +
       String(now.getMonth()+1).padStart(2,"0") +
       String(now.getDate()).padStart(2,"0") + "-" + random;
 
     const print = document.getElementById("printCertificate");
     print.innerHTML = `
       <div class="certificate-sheet"><div class="certificate-frame">
-        <div class="certificate-brand">◈ LUKI DIGITAL VISION</div>
+        <div class="certificate-brand">◈ WEB3 VISION</div>
         <h1>${t.cert}</h1>
         <p>${t.presented}</p>
         <h2>${escapeHTML(name)}</h2>
@@ -227,7 +227,7 @@
           <p>${t.date}: ${date}</p>
           <p>${t.ref}: ${ref}</p>
         </div>
-        <p class="certificate-footer">LUKI DIGITAL VISION Academy · Advanced Learning Path</p>
+        <p class="certificate-footer">WEB3 VISION Academy · Advanced Learning Path</p>
       </div></div>`;
     print.style.display = "block";
     window.print();
