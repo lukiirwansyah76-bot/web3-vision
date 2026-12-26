@@ -193,3 +193,35 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
 #ldv-world-launcher.ldvw-inline-launcher > .ldvw-orb:after{
   transform-origin:center!important;
 }
+
+
+/* Compact globe launcher with circular typography */
+#ldv-world-launcher.ldvw-inline-launcher{
+  box-sizing:border-box!important;
+  width:180px!important;
+  height:180px!important;
+  min-height:180px!important;
+  padding:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  border-radius:50%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+.ldvw-globe-wrap{position:relative;display:grid;place-items:center;width:180px;height:180px;flex:0 0 180px}
+#ldv-world-launcher.ldvw-inline-launcher .ldvw-globe-wrap>.ldvw-orb{
+  position:relative!important;align-self:center!important;top:0!important;
+  width:104px!important;height:104px!important;z-index:1;flex:none!important;
+}
+.ldvw-orb-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none;fill:#f4d58d;font:800 9.2px/1 system-ui,sans-serif;letter-spacing:1.5px;filter:drop-shadow(0 1px 2px #101b1e)}
+.ldvw-orb-ring textPath{dominant-baseline:middle}
+#ldv-world-launcher.ldvw-inline-launcher>.ldvw-launcher-label{display:none!important}
+@media(max-width:480px){
+ #ldv-world-launcher.ldvw-inline-launcher{width:156px!important;height:156px!important;min-height:156px!important}
+ .ldvw-globe-wrap{width:156px;height:156px;flex-basis:156px}
+ #ldv-world-launcher.ldvw-inline-launcher .ldvw-globe-wrap>.ldvw-orb{width:90px!important;height:90px!important}
+ .ldvw-orb-ring{font-size:8.4px;letter-spacing:1.2px}
+}
