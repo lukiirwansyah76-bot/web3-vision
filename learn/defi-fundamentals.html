@@ -29,7 +29,19 @@
 <p><strong>Tokenomics</strong> membahas suplai, penerbitan, distribusi, vesting, utilitas, hak tata kelola, dan insentif token. Jadwal unlock atau konsentrasi kepemilikan dapat memengaruhi dinamika pasar, tetapi angka tokenomics tidak dapat memastikan harga atau keberhasilan proyek. Bedakan utilitas teknis token dari klaim pemasaran.</p>
 </article>
 <article><h2>8. Oracle dan data dari luar blockchain</h2>
-<p>Smart contract tidak otomatis mengetahui harga pasar, cuaca, atau kejadian dunia nyata. Oracle menyediakan data eksternal ke blockchain. Risiko dapat muncul dari sumber data, keterlambatan pembaruan, manipulasi harga, konsentrasi operator, atau kegagalan mekanisme fallback. Untuk protokol pinjaman dan derivatif, kualitas oracle dapat menentukan kapan posisi dinilai atau dilikuidasi.</p>
+<p>Smart contract tidak otomatis mengetahui harga pasar, cuaca, atau kejadian dunia nyata. Oracle adalah sistem yang mengambil, memeriksa, dan menyampaikan data off-chain agar dapat digunakan oleh aplikasi on-chain. Oracle bukan jaminan bahwa informasi dunia nyata benar; ia hanya menyediakan data melalui sumber dan aturan yang dirancang.</p>
+<h3>Alur dan bentuk oracle</h3>
+<p>Secara umum, sistem dapat mengambil data dari API, bursa, sensor, atau sumber lain; membandingkan atau menggabungkan beberapa masukan; lalu menerbitkan hasil ke blockchain. Ada oracle software dan hardware, inbound yang membawa data ke blockchain, serta outbound yang menyampaikan instruksi dari blockchain ke sistem eksternal. Sebagian sistem memakai satu operator, sedangkan yang lain menggabungkan beberapa sumber dan operator. Banyak sumber dapat mengurangi ketergantungan tunggal, tetapi tidak otomatis menghilangkan korelasi kesalahan atau manipulasi.</p>
+<h3>Hal yang perlu diperiksa pada data harga</h3>
+<ul>
+<li><strong>Sumber dan cakupan pasar:</strong> apakah sumber mewakili pasar yang relevan, memiliki likuiditas memadai, dan tidak bergantung pada satu venue yang mudah dimanipulasi?</li>
+<li><strong>Kesegaran data:</strong> kapan nilai terakhir diperbarui, seberapa sering feed diperbarui, dan apa batas keterlambatan yang diterima aplikasi?</li>
+<li><strong>Deviasi dan outlier:</strong> apakah sistem membandingkan beberapa sumber atau menggunakan ambang deviasi untuk menolak data yang menyimpang?</li>
+<li><strong>Fallback dan circuit breaker:</strong> apa yang dilakukan kontrak ketika feed berhenti, data terlalu lama, atau nilai tidak masuk akal? Apakah transaksi dihentikan, dibatasi, atau memakai sumber cadangan?</li>
+<li><strong>Ketergantungan operator:</strong> siapa yang mengoperasikan node, mengatur konfigurasi, dan dapat mengubah parameter feed?</li>
+</ul>
+<p>Dalam DeFi, data harga dapat memengaruhi nilai collateral, batas pinjaman, swap, dan likuidasi. Feed yang terlambat atau salah dapat membuat posisi dinilai keliru; manipulasi harga pada pasar yang tipis juga dapat berdampak pada protokol yang mengandalkan sumber tersebut. Karena itu, periksa dokumentasi feed dan kebijakan protokol ketika data tidak tersedia atau dianggap tidak valid.</p>
+<p>Oracle dapat menyediakan data yang tampak presisi, tetapi presisi angka tidak sama dengan kebenaran. Audit oracle maupun smart contract tidak menjamin sumber data selalu akurat atau layanan selalu tersedia.</p>
 </article>
 <article><h2>9. Risiko pasar, token, dan proyek</h2>
 <p>Risiko DeFi tidak berhenti pada kode kontrak. Nilai token dapat berubah tajam karena kondisi pasar, likuiditas, distribusi kepemilikan, perubahan insentif, atau sentimen. Harga yang naik cepat bukan bukti bahwa proyek memiliki model bisnis berkelanjutan atau bahwa token mudah dijual pada harga yang terlihat.</p>
