@@ -50,3 +50,7 @@ npx wrangler deploy
 
 ## Status saat ini
 File ini adalah fondasi backend. Worker belum dipasang ke akun Cloudflare dan form publik belum diarahkan ke API. Airdrop Live Hub yang sekarang tetap berjalan dengan penyimpanan draft lokal sampai integrasi backend selesai.
+
+
+## Standalone migration status
+This source is preserved only. It is not deployed or integrated with the standalone site's public form. Its CORS allowlist still references the former LDV GitHub Pages origin. Do not deploy until the final standalone origin is confirmed, a dedicated D1 database is created, secrets are configured through Cloudflare, and rate limiting and API tests pass. Never commit the admin token or other secrets to GitHub.
