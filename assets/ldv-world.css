@@ -156,3 +156,8 @@ a{ text-decoration-thickness:1px; text-underline-offset:3px; }
  background:#30474b!important;
  border-color:#668087!important;
 }
+
+
+/* Homepage launcher: lift the LDV Digital World orb closer to the market snapshot */
+#ldv-world-launcher.ldvw-inline-launcher{margin-top:-30px!important}
+@media(max-width:480px){#ldv-world-launcher.ldvw-inline-launcher{margin-top:-34px!important}}
