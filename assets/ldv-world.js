@@ -7,7 +7,8 @@ const projects=[
 {name:"LDV GLOBAL PICKS",desc:"Panduan produk dan pilihan praktis untuk pasar global.",status:"ONLINE",kind:"online",url:base+"/global-tech-picks.html"},
 {name:"LDV AI STUDIO",desc:"Workspace kreator; mesin generasi AI belum terhubung.",status:"COMING SOON",kind:"soon",url:base+"/ldv-ai-studio/"},
 {name:"LDV QUICKTOOLS",desc:"Layanan QuickTools dan integrasi backend masih dalam tahap penyelesaian dan pengujian.",status:"COMING SOON",kind:"soon"},
-{name:"LDV BOT NETWORK",desc:"Jaringan bot Telegram, asisten, dan otomasi LDV.",status:"COMING SOON",kind:"soon"},
+{name:"LDV BOT NETWORK",desc:"Pusat navigasi bot Telegram, asisten, dan otomasi LDV.",status:"COMING SOON",kind:"soon"},
+{name:"LDV QUICKTOOLS TELEGRAM BOT",desc:"Bot layanan LDV yang masih dalam tahap integrasi dan pengujian.",status:"COMING SOON",kind:"soon"},
 {name:"LDV ISLAND",desc:"Dunia interaktif untuk eksplorasi, permainan, dan layanan.",status:"COMING SOON",kind:"soon"},
 {name:"VIQUN",desc:"Platform independen dalam tahap perencanaan.",status:"PLANNED",kind:"planned"},
 {name:"LDV CREATOR NETWORK",desc:"Ekosistem kreator; peluncuran dan layanan publik belum tersedia.",status:"PLANNED",kind:"planned"}
