@@ -12,23 +12,19 @@ const projects=[
 {name:"WEB3 VISION",desc:"Platform belajar, eksplorasi, dan alat praktis Web3.",status:"ONLINE",kind:"online",url:base+"/web3-vision/"},
 {name:"LDV SMART TOOLS",desc:"Kumpulan alat digital praktis untuk kebutuhan sehari-hari.",status:"ONLINE",kind:"online",url:base+"/smart-tools/"},
 {name:"LDV GLOBAL PICKS",desc:"Panduan produk dan pilihan praktis untuk pasar global.",status:"ONLINE",kind:"online",url:base+"/global-tech-picks.html"},
-{name:"LDV AI STUDIO",desc:"Workspace kreator; mesin generasi AI belum terhubung.",status:"COMING SOON",kind:"soon",url:base+"/ldv-ai-studio/"},
-{name:"LDV QUICKTOOLS",desc:"Layanan QuickTools dan integrasi backend masih dalam tahap penyelesaian dan pengujian.",status:"COMING SOON",kind:"soon"},
-{name:"LDV BOT NETWORK",desc:"Pusat navigasi bot Telegram, asisten, dan otomasi LDV.",status:"COMING SOON",kind:"soon"},
-{name:"LDV QUICKTOOLS TELEGRAM BOT",desc:"Bot layanan LDV yang masih dalam tahap integrasi dan pengujian.",status:"COMING SOON",kind:"soon"},
-{name:"LDV ISLAND",desc:"Dunia interaktif untuk eksplorasi, permainan, dan layanan.",status:"COMING SOON",kind:"soon"},
-{name:"VIQUN",desc:"Platform independen dalam tahap perencanaan.",status:"PLANNED",kind:"planned"},
-{name:"LDV CREATOR NETWORK",desc:"Ekosistem kreator; peluncuran dan layanan publik belum tersedia.",status:"PLANNED",kind:"planned"}
+{name:"LDV MOVIE",desc:"Platform penemuan film dan hiburan digital.",status:"ONLINE",kind:"online",url:base+"/luki-ecosystem-app/ldv-movie/"},
+{name:"LDV ADS STUDIO",desc:"Workspace strategi, materi kreatif, dan pengelolaan iklan.",status:"ONLINE",kind:"online",url:base+"/ldv-ads/"}
 ];
 const launcher=document.createElement("button");launcher.id="ldv-world-launcher";launcher.type="button";launcher.setAttribute("aria-haspopup","dialog");launcher.setAttribute("aria-controls","ldv-world-panel");launcher.setAttribute("aria-label","Buka LDV Digital World");launcher.innerHTML='<span class="ldvw-globe-wrap"><span class="ldvw-orb" aria-hidden="true"></span><svg class="ldvw-orb-ring" viewBox="0 0 180 180" aria-hidden="true"><defs><path id="ldvw-ring-top" d="M 18,90 A 72,72 0 0 1 162,90"/><path id="ldvw-ring-bottom" d="M 162,90 A 72,72 0 0 1 18,90"/></defs><text><textPath href="#ldvw-ring-top" startOffset="50%" text-anchor="middle">LDV DIGITAL WORLD</textPath></text><text><textPath href="#ldvw-ring-bottom" startOffset="50%" text-anchor="middle">ONE DIGITAL ECOSYSTEM</textPath></text></svg></span>';
 const hero=document.querySelector("#home > .hero");
 if(hero){launcher.classList.add("ldvw-inline-launcher","ldvw-hero-launcher");hero.append(launcher);const alignToHeading=()=>{const heading=hero.querySelector("h1");if(heading){launcher.style.setProperty("--ldvw-heading-center",(heading.offsetTop+heading.offsetHeight/2)+"px")}};alignToHeading();window.addEventListener("resize",alignToHeading,{passive:true});if("ResizeObserver"in window){new ResizeObserver(alignToHeading).observe(hero.querySelector("h1"))}}else{launcher.classList.add("ldvw-global-launcher");document.body.append(launcher)}
-const panel=document.createElement("div");panel.id="ldv-world-panel";panel.setAttribute("aria-hidden","true");panel.innerHTML='<section class="ldvw-dialog" role="dialog" aria-modal="true" aria-labelledby="ldvw-title"><button class="ldvw-close" type="button" aria-label="Tutup menu">×</button><header class="ldvw-head"><span class="ldvw-orb" aria-hidden="true"></span><h2 id="ldvw-title">LDV DIGITAL WORLD</h2><p>ONE DIGITAL ECOSYSTEM · INDEPENDENT PROJECTS, CONNECTED TOGETHER</p></header><div class="ldvw-grid"></div><footer class="ldvw-foot">ONLINE = READY TO USE · COMING SOON = IN DEVELOPMENT · PLANNED = NOT STARTED</footer></section>';
+const panel=document.createElement("div");panel.id="ldv-world-panel";panel.setAttribute("aria-hidden","true");panel.innerHTML='<section class="ldvw-dialog" role="dialog" aria-modal="true" aria-labelledby="ldvw-title"><button class="ldvw-close" type="button" aria-label="Tutup menu">×</button><header class="ldvw-head"><span class="ldvw-orb" aria-hidden="true"></span><h2 id="ldvw-title">LDV DIGITAL WORLD</h2><p>ONE DIGITAL ECOSYSTEM · INDEPENDENT PROJECTS, CONNECTED TOGETHER</p></header><div class="ldvw-grid"></div><footer class="ldvw-foot">ONLY LIVE AND ACCESSIBLE LDV PLATFORMS ARE SHOWN</footer></section>';
 const grid=panel.querySelector(".ldvw-grid");
 projects.forEach(p=>{const card=document.createElement("article");card.className="ldvw-card";const title=document.createElement("h3");title.textContent=p.name;const status=document.createElement("span");status.className="ldvw-status "+p.kind;status.textContent=p.status;const desc=document.createElement("p");desc.textContent=p.desc;card.append(title,status,desc);if(p.url){const link=document.createElement("a");link.href=p.url;link.textContent="BUKA PLATFORM →";card.append(link)}grid.append(card)});
 document.body.append(panel);
 const close=()=>{panel.setAttribute("aria-hidden","true");launcher.focus()};
 launcher.addEventListener("click",()=>{panel.setAttribute("aria-hidden","false");panel.querySelector(".ldvw-close").focus()});
+if(new URLSearchParams(window.location.search).get("ecosystem")==="1") launcher.click();
 panel.querySelector(".ldvw-close").addEventListener("click",close);
 panel.addEventListener("click",e=>{if(e.target===panel)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.getAttribute("aria-hidden")==="false")close()});
