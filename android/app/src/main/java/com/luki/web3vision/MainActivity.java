@@ -23,7 +23,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void setZoom(int value) {
             int zoom = Math.max(70, Math.min(120, value));
             getPreferences(MODE_PRIVATE).edit().putInt("web_text_zoom", zoom).apply();
-            runOnUiThread(() -> webView.getSettings().setTextZoom(zoom));
+            runOnUiThread(() -> {
+                webView.getSettings().setTextZoom(100);
+                webView.evaluateJavascript("window.__web3ApplyTextZoom && window.__web3ApplyTextZoom(" + zoom + ")", null);
+            });
         }
     }
     private static final String HOME_URL =
@@ -63,6 +66,22 @@ public class MainActivity extends Activity {
             "}" +
             "})();";
         view.evaluateJavascript(js, null);
+        String textZoomJs = "(function(){" +
+            "window.__web3ApplyTextZoom=function(zoom){" +
+            "var scale=Math.max(70,Math.min(120,Number(zoom)||85))/100;" +
+            "document.querySelectorAll('body *').forEach(function(el){" +
+            "if(el.closest('svg')||el.closest('#web3-text-controls'))return;" +
+            "var hasText=false;for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim()){hasText=true;break;}}" +
+            "if(!hasText)return;" +
+            "if(!el.dataset.web3BaseFont){el.dataset.web3BaseFont=getComputedStyle(el).fontSize;}" +
+            "var base=parseFloat(el.dataset.web3BaseFont);if(Number.isFinite(base))el.style.setProperty('font-size',(base*scale)+'px','important');" +
+            "});" +
+            "};" +
+            "window.__web3ApplyTextZoom(Web3TextZoom.getZoom());" +
+            "if(!window.__web3TextZoomObserver){window.__web3TextZoomObserver=new MutationObserver(function(){window.__web3ApplyTextZoom(Web3TextZoom.getZoom());});" +
+            "window.__web3TextZoomObserver.observe(document.body,{childList:true,subtree:true});}" +
+            "})();";
+        view.evaluateJavascript(textZoomJs, null);
         String controls = "(function(){if(document.getElementById('web3-text-controls'))return;" +
             "var box=document.createElement('div');box.id='web3-text-controls';" +
             "box.style.cssText='position:fixed;z-index:2147483000;right:14px;bottom:18px;display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #6c858b;border-radius:14px;background:rgba(24,39,43,.94);box-shadow:0 5px 18px #0006;font:600 13px system-ui,sans-serif;color:#fff;';" +
@@ -95,7 +114,7 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(false);
-        settings.setTextZoom(getPreferences(MODE_PRIVATE).getInt("web_text_zoom", DEFAULT_TEXT_ZOOM));
+        settings.setTextZoom(100);
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
