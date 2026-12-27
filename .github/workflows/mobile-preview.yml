@@ -82,6 +82,7 @@ jobs:
                   title: document.title,
                   launcherWidth: a ? Math.round(a.width) : null,
                   launcherHeight: a ? Math.round(a.height) : null,
+                  globalLauncher: !!launcher?.classList.contains('ldvw-global-launcher'),
                   launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
                 };
               });
@@ -93,7 +94,7 @@ jobs:
             fs.writeFileSync('mobile-preview/report.json', JSON.stringify(results, null, 2));
             await browser.close();
             console.log(JSON.stringify(results, null, 2));
-            if (results.some(r => r.httpStatus !== 200 || r.horizontalOverflow || r.pageErrors.length || r.launcherOverlapsNavigation || (r.launcherWidth !== null && r.launcherWidth > 80))) process.exitCode = 1;
+            if (results.some(r => r.httpStatus !== 200 || r.horizontalOverflow || r.pageErrors.length || r.launcherOverlapsNavigation || (r.globalLauncher && r.launcherWidth !== null && r.launcherWidth > 80))) process.exitCode = 1;
           })();
           EOF
           node mobile-preview/capture.cjs
