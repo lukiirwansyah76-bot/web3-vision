@@ -60,7 +60,7 @@ jobs:
               // Force production-hosted shared assets to resolve from this checked-out preview branch.
               await page.route('https://lukiirwansyah76-bot.github.io/web3-vision/assets/**', async route => {
                 const url = new URL(route.request().url());
-                const relative = url.pathname.replace(/^\\/web3-vision\\//, '');
+                const relative = url.pathname.startsWith('/web3-vision/') ? url.pathname.slice('/web3-vision/'.length) : url.pathname.replace(/^\\/+/, '');
                 const localFile = pathModule.resolve(process.cwd(), relative);
                 if (!localFile.startsWith(process.cwd() + pathModule.sep) || !fs.existsSync(localFile)) return route.continue();
                 const ext = pathModule.extname(localFile);
