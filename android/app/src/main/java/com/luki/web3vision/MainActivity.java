@@ -8,12 +8,24 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView webView;
     private SwipeRefreshLayout refreshLayout;
+    private static final int DEFAULT_TEXT_ZOOM = 85;
+    private class TextZoomBridge {
+        @JavascriptInterface public int getZoom() {
+            return getPreferences(MODE_PRIVATE).getInt("web_text_zoom", DEFAULT_TEXT_ZOOM);
+        }
+        @JavascriptInterface public void setZoom(int value) {
+            int zoom = Math.max(70, Math.min(120, value));
+            getPreferences(MODE_PRIVATE).edit().putInt("web_text_zoom", zoom).apply();
+            runOnUiThread(() -> webView.getSettings().setTextZoom(zoom));
+        }
+    }
     private static final String HOME_URL =
         "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
@@ -51,6 +63,16 @@ public class MainActivity extends Activity {
             "}" +
             "})();";
         view.evaluateJavascript(js, null);
+        String controls = "(function(){if(document.getElementById('web3-text-controls'))return;" +
+            "var box=document.createElement('div');box.id='web3-text-controls';" +
+            "box.style.cssText='position:fixed;z-index:2147483000;right:14px;bottom:18px;display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #6c858b;border-radius:14px;background:rgba(24,39,43,.94);box-shadow:0 5px 18px #0006;font:600 13px system-ui,sans-serif;color:#fff;';" +
+            "function btn(label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-width:34px;height:34px;border:1px solid #789197;border-radius:9px;background:#30474b;color:#fff;font:700 17px system-ui;';b.addEventListener('click',fn);box.appendChild(b);}" +
+            "var status=document.createElement('span');status.style.cssText='min-width:38px;text-align:center;font:600 11px system-ui;color:#e9d7a7';" +
+            "function current(){return window.Web3TextZoom?Web3TextZoom.getZoom():85;}" +
+            "function apply(n){n=Math.max(70,Math.min(120,n));if(window.Web3TextZoom)Web3TextZoom.setZoom(n);status.textContent=n+'%';}" +
+            "btn('A−',function(){apply(current()-5)});box.appendChild(status);btn('A+',function(){apply(current()+5)});" +
+            "btn('↺',function(){apply(85)});document.body.appendChild(box);apply(current());})();";
+        view.evaluateJavascript(controls, null);
     }
 
     @Override
@@ -73,13 +95,15 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(false);
-        settings.setTextZoom(100);
+        settings.setTextZoom(getPreferences(MODE_PRIVATE).getInt("web_text_zoom", DEFAULT_TEXT_ZOOM));
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
         settings.setDefaultTextEncodingName("UTF-8");
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        webView.addJavascriptInterface(new TextZoomBridge(), "Web3TextZoom");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
