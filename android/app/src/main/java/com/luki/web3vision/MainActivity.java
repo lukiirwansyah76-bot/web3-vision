@@ -54,20 +54,17 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(true);
         s.setDisplayZoomControls(false);
         updateModeLabel();
-        String width = desktopMode ? "1024" : "device-width";
-        String js = "(function(){var m=document.querySelector('meta[name=viewport]');" +
-            "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
-            "m.setAttribute('content','width=" + width + ", initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes');})();";
-        webView.evaluateJavascript(js, null);
+        if (desktopMode) {
+            String js = "(function(){var m=document.querySelector('meta[name=viewport]');" +
+                "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
+                "m.setAttribute('content','width=1024, initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes');})();";
+            webView.evaluateJavascript(js, null);
+        }
         if (reload) webView.reload();
     }
 
     private void applyAndroidLayout(WebView view) {
         String css =
-            "html,body{max-width:100%!important;overflow-x:hidden!important}" +
-            "p,li,h1,h2,h3,h4,h5,h6,blockquote,figcaption,td,th{overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;max-width:100%!important}" +
-            "img,video,iframe,svg,table{max-width:100%!important}" +
-            "pre,code{white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-width:100%!important}" +
             ".site-header{position:sticky!important;top:0!important;z-index:99970!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
             "body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}" +
             "#web3-app-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:2147482000!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(12,27,32,.98)!important;border-top:1px solid #557078!important;box-shadow:0 -8px 24px #0005!important}" +
@@ -149,8 +146,9 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
                 applyAndroidLayout(view);
-                String width = desktopMode ? "1024" : "device-width";
-                view.evaluateJavascript("(function(){var m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}m.content='width=" + width + ", initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes';})();", null);
+                if (desktopMode) {
+                    view.evaluateJavascript("(function(){var m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}m.content='width=1024, initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes';})();", null);
+                }
                 refreshLayout.setRefreshing(false);
             }
             @Override public void onReceivedError(WebView view, android.webkit.WebResourceRequest request, android.webkit.WebResourceError error) {
