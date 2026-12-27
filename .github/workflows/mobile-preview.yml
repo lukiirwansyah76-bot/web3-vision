@@ -1,0 +1,108 @@
+name: Mobile layout preview
+
+on:
+  push:
+    branches: [responsive-mobile-fix]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/web3-preview-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/web3-preview-server.log
+          exit 1
+
+      - name: Capture Android-sized page previews
+        run: |
+          mkdir -p mobile-preview
+          cat > mobile-preview/capture.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const pathModule = require('path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const pages = fs.readdirSync('.', { recursive: true })
+            .filter(file => typeof file === 'string' && file.endsWith('.html'))
+            .filter(file => !file.split('/').some(part => part.startsWith('.') || part === 'node_modules' || part === 'mobile-preview'))
+            .sort();
+            const results = [];
+            for (const path of pages) {
+              const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true });
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              // Force production-hosted shared assets to resolve from this checked-out preview branch.
+              await page.route('https://lukiirwansyah76-bot.github.io/web3-vision/assets/**', async route => {
+                const url = new URL(route.request().url());
+                const prefix = '/web3-vision/';
+                const relative = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) : url.pathname;
+                const localFile = pathModule.resolve(process.cwd(), relative);
+                if (!localFile.startsWith(process.cwd() + pathModule.sep) || !fs.existsSync(localFile)) return route.continue();
+                const ext = pathModule.extname(localFile);
+                const contentType = ext === '.css' ? 'text/css' : ext === '.js' ? 'application/javascript' : 'application/octet-stream';
+                return route.fulfill({ status: 200, contentType, body: fs.readFileSync(localFile) });
+              });
+              const response = await page.goto('http://127.0.0.1:4173/' + path, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => null);
+              await page.waitForTimeout(700);
+              const metrics = await page.evaluate(() => {
+                const launcher = document.querySelector('#ldv-world-launcher');
+                const nav = document.querySelector('header nav, nav');
+                const a = launcher?.getBoundingClientRect();
+                const b = nav?.getBoundingClientRect();
+                return {
+                  viewportWidth: document.documentElement.clientWidth,
+                  documentWidth: document.documentElement.scrollWidth,
+                  horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2,
+                  title: document.title,
+                  launcherWidth: a ? Math.round(a.width) : null,
+                  launcherHeight: a ? Math.round(a.height) : null,
+                  globalLauncher: !!launcher?.classList.contains('ldvw-global-launcher'),
+                  launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
+                };
+              });
+              const safeName = path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
+              await page.screenshot({ path: 'mobile-preview/' + safeName + '.png', fullPage: true, animations: 'disabled' });
+              results.push({ path, httpStatus: response ? response.status() : null, ...metrics, pageErrors: errors });
+              await page.close();
+            }
+            fs.writeFileSync('mobile-preview/report.json', JSON.stringify(results, null, 2));
+            await browser.close();
+            console.log(JSON.stringify(results, null, 2));
+            if (results.some(r => r.httpStatus !== 200 || r.horizontalOverflow || r.pageErrors.length || r.launcherOverlapsNavigation || (r.globalLauncher && r.launcherWidth !== null && r.launcherWidth > 80))) process.exitCode = 1;
+          })();
+          EOF
+          node mobile-preview/capture.cjs
+
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web3-vision-android-preview
+          path: mobile-preview/
+          retention-days: 7
