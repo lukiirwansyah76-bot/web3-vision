@@ -36,9 +36,7 @@ public class MainActivity extends Activity {
         // APK-only responsive corrections. Keep the website files untouched.
         String css = "html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
             // Let the website's own responsive stylesheet control articles, cards, tables and typography.
-            ".site-header nav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:7px 9px!important}" +
-            ".site-header nav a{font-size:inherit!important;line-height:1.35!important;white-space:normal!important;min-height:34px!important;padding:7px 9px!important;flex:0 1 auto!important}" +
-            "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
+            ""#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
             "#ldv-world-launcher.ldvw-global-launcher{box-sizing:border-box!important;width:60px!important;height:60px!important;min-height:60px!important;padding:0!important;gap:0!important;border-radius:50%!important;overflow:hidden!important;justify-content:center!important;align-items:center!important}" +
             "#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{width:56px!important;height:56px!important;flex:0 0 56px!important}" +
             "#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap>.ldvw-orb{width:42px!important;height:42px!important}" +
