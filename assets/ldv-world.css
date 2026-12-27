@@ -98,3 +98,35 @@ input,select,textarea,button{max-width:100%;min-width:0}
   img,video,iframe{max-width:100%}
   pre,table{overflow-x:auto}
 }
+
+/* Keep the floating LDV launcher compact and clear of mobile navigation. */
+#ldv-world-launcher.ldvw-global-launcher{
+  box-sizing:border-box!important;
+  width:64px!important;height:64px!important;min-height:64px!important;
+  padding:0!important;border-radius:50%!important;overflow:hidden!important;
+  display:grid!important;place-items:center!important;
+}
+#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{
+  width:64px!important;height:64px!important;flex:0 0 64px!important;
+}
+#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap>.ldvw-orb{
+  width:38px!important;height:38px!important;
+}
+#ldv-world-launcher.ldvw-global-launcher .ldvw-orb-ring{
+  width:64px!important;height:64px!important;font-size:7px;letter-spacing:1px;
+}
+@media(max-width:600px){
+  #ldv-world-launcher.ldvw-global-launcher{
+    top:auto!important;right:12px!important;bottom:14px!important;
+    width:56px!important;height:56px!important;min-height:56px!important;
+  }
+  #ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{
+    width:56px!important;height:56px!important;flex-basis:56px!important;
+  }
+  #ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap>.ldvw-orb{
+    width:33px!important;height:33px!important;
+  }
+  #ldv-world-launcher.ldvw-global-launcher .ldvw-orb-ring{
+    width:56px!important;height:56px!important;font-size:6.2px;letter-spacing:.8px;
+  }
+}
