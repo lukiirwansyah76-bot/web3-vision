@@ -2,9 +2,9 @@
   "name": "WEB3 VISION — Blockchain & Web3",
   "short_name": "WEB3",
   "description": "Explore, learn and use practical blockchain and Web3 tools.",
-  "id": "./",
-  "start_url": "./index.html?source=pwa",
-  "scope": "./",
+  "id": "/web3-vision/",
+  "start_url": "/web3-vision/index.html?source=pwa",
+  "scope": "/web3-vision/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -16,13 +16,13 @@
   "lang": "id",
   "icons": [
     {
-      "src": "./assets/web3-app-icon.svg",
+      "src": "/web3-vision/assets/web3-app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./assets/web3-app-icon.svg",
+      "src": "/web3-vision/assets/web3-app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

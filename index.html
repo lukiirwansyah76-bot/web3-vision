@@ -253,7 +253,7 @@ main{max-width:1240px}
 
 <script>
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(error=>console.warn("WEB3 app setup:",error)));
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/web3-vision/sw.js",{scope:"/web3-vision/",updateViaCache:"none"}).catch(error=>console.warn("WEB3 app setup:",error)));
 }
 </script>
 </body>
