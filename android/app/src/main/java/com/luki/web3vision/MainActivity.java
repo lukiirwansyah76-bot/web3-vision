@@ -21,7 +21,7 @@ public class MainActivity extends Activity {
             return getPreferences(MODE_PRIVATE).getInt("web_text_zoom", DEFAULT_TEXT_ZOOM);
         }
         @JavascriptInterface public void setZoom(int value) {
-            int zoom = Math.max(70, Math.min(120, value));
+            int zoom = Math.max(50, Math.min(120, value));
             getPreferences(MODE_PRIVATE).edit().putInt("web_text_zoom", zoom).apply();
             runOnUiThread(() -> {
                 webView.getSettings().setTextZoom(100);
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         view.evaluateJavascript(js, null);
         String textZoomJs = "(function(){" +
             "window.__web3ApplyTextZoom=function(zoom){" +
-            "var scale=Math.max(70,Math.min(120,Number(zoom)||85))/100;" +
+            "var scale=Math.max(50,Math.min(120,Number(zoom)||85))/100;" +
             "document.querySelectorAll('body *').forEach(function(el){" +
             "if(el.closest('svg')||el.closest('#web3-text-controls'))return;" +
             "var hasText=false;for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim()){hasText=true;break;}}" +
@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
             "function btn(label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-width:34px;height:34px;border:1px solid #789197;border-radius:9px;background:#30474b;color:#fff;font:700 17px system-ui;';b.addEventListener('click',fn);box.appendChild(b);}" +
             "var status=document.createElement('span');status.style.cssText='min-width:38px;text-align:center;font:600 11px system-ui;color:#e9d7a7';" +
             "function current(){return window.Web3TextZoom?Web3TextZoom.getZoom():85;}" +
-            "function apply(n){n=Math.max(70,Math.min(120,n));if(window.Web3TextZoom)Web3TextZoom.setZoom(n);status.textContent=n+'%';}" +
+            "function apply(n){n=Math.max(50,Math.min(120,n));if(window.Web3TextZoom)Web3TextZoom.setZoom(n);status.textContent=n+'%';}" +
             "btn('A−',function(){apply(current()-5)});box.appendChild(status);btn('A+',function(){apply(current()+5)});" +
             "btn('↺',function(){apply(85)});document.body.appendChild(box);apply(current());})();";
         view.evaluateJavascript(controls, null);
