@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
             "#web3-app-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:2147482000!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(12,27,32,.98)!important;border-top:1px solid #557078!important;box-shadow:0 -8px 24px #0005!important;backdrop-filter:blur(16px)!important}" +
             "#web3-app-bottom-nav a,#web3-app-bottom-nav button{min-width:0!important;min-height:50px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#a9bec2!important;text-decoration:none!important;font:600 10px/1.15 system-ui,sans-serif!important;white-space:nowrap!important}" +
             "#web3-app-bottom-nav .nav-icon{font:22px/1 system-ui,sans-serif!important}" +
+            "#web3-text-controls{bottom:86px!important;right:12px!important}" +
             "#web3-app-bottom-nav a.active,#web3-app-bottom-nav button.active{background:#263f43!important;color:#f1d18d!important;box-shadow:inset 0 0 0 1px #6d8583!important}" +
             "main{max-width:900px!important}" +
             "#home>.hero{padding-top:36px!important;padding-bottom:34px!important}" +
