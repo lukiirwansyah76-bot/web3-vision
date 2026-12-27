@@ -20,7 +20,6 @@ public class MainActivity extends Activity {
     private SwipeRefreshLayout refreshLayout;
     private TextView modeLabel;
     private boolean desktopMode;
-    private int textZoom = 100;
     private static final String HOME_URL = "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
     private int dp(float value) {
@@ -50,9 +49,6 @@ public class MainActivity extends Activity {
         WebSettings s = webView.getSettings();
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(desktopMode);
-        s.setSupportZoom(true);
-        s.setBuiltInZoomControls(true);
-        s.setDisplayZoomControls(false);
         updateModeLabel();
         if (desktopMode) {
             String js = "(function(){var m=document.querySelector('meta[name=viewport]');" +
@@ -87,7 +83,6 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.rgb(24,39,43));
         getWindow().setNavigationBarColor(Color.rgb(24,39,43));
         desktopMode = getPreferences(MODE_PRIVATE).getBoolean("desktop_mode", false);
-        textZoom = getPreferences(MODE_PRIVATE).getInt("text_zoom", 100);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -112,14 +107,8 @@ public class MainActivity extends Activity {
         modeLabel.setTextColor(Color.WHITE);
         modeLabel.setTextSize(10);
         modeLabel.setPadding(dp(5), 0, dp(5), 0);
-        Button zoomOut = makeButton("A−");
-        Button zoomIn = makeButton("A+");
-        Button zoomReset = makeButton("↺");
         toolbar.addView(mobile);
         toolbar.addView(desktop);
-        toolbar.addView(zoomOut);
-        toolbar.addView(zoomIn);
-        toolbar.addView(zoomReset);
         root.addView(toolbar, new LinearLayout.LayoutParams(-1, dp(52)));
 
         refreshLayout = new SwipeRefreshLayout(this);
@@ -135,10 +124,10 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(desktopMode);
-        settings.setSupportZoom(true);
-        settings.setBuiltInZoomControls(true);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        settings.setTextZoom(textZoom);
+        settings.setTextZoom(100);
         settings.setDefaultTextEncodingName("UTF-8");
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -176,20 +165,11 @@ public class MainActivity extends Activity {
                 applyViewMode(true);
             }
         });
-        zoomOut.setOnClickListener(v -> changeTextZoom(-10));
-        zoomIn.setOnClickListener(v -> changeTextZoom(10));
-        zoomReset.setOnClickListener(v -> { textZoom = 100; getPreferences(MODE_PRIVATE).edit().putInt("text_zoom", textZoom).apply(); webView.getSettings().setTextZoom(textZoom); });
 
         updateModeLabel();
 
         if (state == null) webView.loadUrl(HOME_URL);
         else webView.restoreState(state);
-    }
-
-    private void changeTextZoom(int delta) {
-        textZoom = Math.max(70, Math.min(180, textZoom + delta));
-        getPreferences(MODE_PRIVATE).edit().putInt("text_zoom", textZoom).apply();
-        webView.getSettings().setTextZoom(textZoom);
     }
 
     @Override protected void onSaveInstanceState(Bundle outState) {
