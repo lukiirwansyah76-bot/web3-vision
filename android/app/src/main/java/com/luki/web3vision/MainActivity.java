@@ -36,6 +36,9 @@ public class MainActivity extends Activity {
         // APK-only responsive corrections. Keep the website files untouched.
         String css = "html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}" +
             // Let the website's own responsive stylesheet control articles, cards, tables and typography.
+            "#ldv-world-panel .ldvw-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}" +
+            "@media(min-width:700px){#ldv-world-panel .ldvw-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}" +
+            "@media(min-width:1050px){#ldv-world-panel .ldvw-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}" +
             "#ldv-world-launcher.ldvw-inline-launcher.ldvw-hero-launcher{top:var(--web3-android-heading-center,90px)!important}" +
             "#ldv-world-launcher.ldvw-global-launcher{box-sizing:border-box!important;width:60px!important;height:60px!important;min-height:60px!important;padding:0!important;gap:0!important;border-radius:50%!important;overflow:hidden!important;justify-content:center!important;align-items:center!important}" +
             "#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{width:56px!important;height:56px!important;flex:0 0 56px!important}" +
