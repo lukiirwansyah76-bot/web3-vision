@@ -1,4 +1,11 @@
 (()=>{"use strict";if(document.getElementById("ldv-world-launcher"))return;
+const compactStyle=document.createElement("style");compactStyle.id="ldvw-global-launcher-fix";compactStyle.textContent=`
+#ldv-world-launcher.ldvw-global-launcher{box-sizing:border-box!important;width:64px!important;height:64px!important;min-height:64px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important}
+#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{width:64px!important;height:64px!important;flex:0 0 64px!important}
+#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap>.ldvw-orb{width:38px!important;height:38px!important}
+#ldv-world-launcher.ldvw-global-launcher .ldvw-orb-ring{width:64px!important;height:64px!important;font-size:7px!important;letter-spacing:1px!important}
+@media(max-width:600px){#ldv-world-launcher.ldvw-global-launcher{top:auto!important;right:12px!important;bottom:14px!important;width:56px!important;height:56px!important;min-height:56px!important}#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap{width:56px!important;height:56px!important;flex-basis:56px!important}#ldv-world-launcher.ldvw-global-launcher .ldvw-globe-wrap>.ldvw-orb{width:33px!important;height:33px!important}#ldv-world-launcher.ldvw-global-launcher .ldvw-orb-ring{width:56px!important;height:56px!important;font-size:6.2px!important;letter-spacing:.8px!important}}
+`;document.head.append(compactStyle);
 const base="https://lukiirwansyah76-bot.github.io";
 const projects=[
 {name:"LUKI DIGITAL VISION",desc:"Pusat identitas dan navigasi ekosistem LDV.",status:"ONLINE",kind:"online",url:base+"/"},
