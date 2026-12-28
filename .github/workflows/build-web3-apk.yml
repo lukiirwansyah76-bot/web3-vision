@@ -37,7 +37,7 @@ jobs:
           AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
           test -n "$AAPT"
           "$AAPT" dump badging "$APK" | tee /tmp/apk-badging.txt
-          grep -q "package: name='com.luki.web3vision'" /tmp/apk-badging.txt
+          grep -q "package: name='com.luki.web3vision.preview'" /tmp/apk-badging.txt
       - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -45,12 +45,3 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish standalone APK download
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: web3-vision-android-v1.0.21
-          name: WEB3 VISION Android 1.0.21
-          body: "WEB3 VISION Android 1.0.21. APK-only layout fix: centered home globe, original website typography retained, two-column home cards. Package: com.luki.web3vision."
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-          overwrite_files: true
-          make_latest: true
