@@ -129,7 +129,30 @@ jobs:
                 .hero-actions a.button{flex:0 0 auto!important;padding:7px 5px!important;min-height:0!important;font-size:8px!important;line-height:1.15!important;border-radius:6px!important;white-space:nowrap!important}
                 .hero .parent-note{display:block!important;width:calc(100% + 100px)!important;max-width:none!important;margin-top:13px!important;font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
               ` });
-              await page.waitForTimeout(700);
+              await page.waitForTimeout(900);
+              // Re-apply the APK-specific market typography after remote/shared styles finish loading.
+              await page.addStyleTag({ content: `
+                .market-preview .market-preview-head .eyebrow,
+                .market-preview .market-preview-head h2,
+                .market-preview .market-preview-head p:not(.eyebrow),
+                .market-preview .market-preview-head .market-cta,
+                .market-preview .market-preview-info .market-live,
+                .market-preview .market-preview-info .market-asset strong,
+                .market-preview .market-preview-info .market-asset small,
+                .market-preview .market-preview-info .market-price,
+                .market-preview .market-preview-info .market-change,
+                .market-preview .market-preview-info .market-updated,
+                .market-preview .market-preview-chart .chart-label,
+                .market-preview .market-preview-chart .chart-foot,
+                .market-preview .market-preview-note {font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}
+                .market-preview .market-preview-head .eyebrow{line-height:1.1!important;letter-spacing:.05em!important}
+                .market-preview .market-preview-head h2{line-height:1.15!important;margin:3px 0!important}
+                .market-preview .market-preview-head p:not(.eyebrow){margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}
+                .market-preview .market-preview-head .market-cta{padding:5px 7px!important}
+                .market-preview .market-preview-chart svg text{font-size:6px!important}
+                .market-preview .market-preview-info .market-coin-mark{font-size:14px!important}
+              ` });
+              await page.waitForTimeout(250);
               const metrics = await page.evaluate(() => {
                 const launcher = document.querySelector('#ldv-world-launcher');
                 const nav = document.querySelector('header nav, nav');
