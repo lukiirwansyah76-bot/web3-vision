@@ -18,45 +18,10 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 public class MainActivity extends Activity {
     private WebView webView;
     private SwipeRefreshLayout refreshLayout;
-    private TextView modeLabel;
-    private boolean desktopMode;
     private static final String HOME_URL = "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
     private int dp(float value) {
         return (int)(value * getResources().getDisplayMetrics().density + 0.5f);
-    }
-
-    private Button makeButton(String label) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextSize(12);
-        b.setTextColor(Color.WHITE);
-        b.setMinWidth(0);
-        b.setMinimumWidth(0);
-        b.setMinHeight(dp(38));
-        b.setMinimumHeight(dp(38));
-        b.setPadding(dp(9), 0, dp(9), 0);
-        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(47, 72, 77)));
-        return b;
-    }
-
-    private void updateModeLabel() {
-        if (modeLabel != null) modeLabel.setText(desktopMode ? "DESKTOP" : "MOBILE");
-    }
-
-    private void applyViewMode(boolean reload) {
-        WebSettings s = webView.getSettings();
-        s.setUseWideViewPort(true);
-        s.setLoadWithOverviewMode(desktopMode);
-        updateModeLabel();
-        if (desktopMode) {
-            String js = "(function(){var m=document.querySelector('meta[name=viewport]');" +
-                "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
-                "m.setAttribute('content','width=1024, initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes');})();";
-            webView.evaluateJavascript(js, null);
-        }
-        if (reload) webView.reload();
     }
 
     private void applyAndroidLayout(WebView view) {
@@ -70,8 +35,8 @@ public class MainActivity extends Activity {
 
             "@media(min-width:700px){#web3-app-bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(680px,100%)!important;border:1px solid #557078!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}" +
             "#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}" +
-            ".site-header nav a[href='web3-activity-center.html'],.site-header nav a[href='web3-vision-wallet.html'],.site-header nav a[href='airdrop-radar.html'],.site-header nav a[href='#ecosystem'],.site-header nav a[href='en/index.html']{font-size:10px!important}" +
-            "@media(max-width:700px){.site-header nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important}.site-header nav a{min-width:0!important;min-height:28px!important;height:28px!important;font-size:10px!important;line-height:1.15!important;text-align:center!important;justify-content:center!important;overflow-wrap:anywhere!important;padding-top:3px!important;padding-bottom:3px!important;padding-left:2px!important;padding-right:2px!important}#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#home #explore .feature{padding:15px!important}}";
+            "" +
+            "@media(max-width:700px){.site-header nav{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important}.site-header nav a{min-width:0!important;min-height:28px!important;height:28px!important;font-size:8px!important;line-height:1.15!important;text-align:center!important;justify-content:center!important;overflow-wrap:anywhere!important;padding:3px 1px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#home #explore .feature{padding:15px!important}}";
         String js = "(function(){var id='web3-android-layout',s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}s.textContent=" +
             org.json.JSONObject.quote(css) + ";" +
             "var n=document.getElementById('web3-app-bottom-nav');if(!n){n=document.createElement('nav');n.id='web3-app-bottom-nav';n.setAttribute('aria-label','Navigasi aplikasi');" +
@@ -86,7 +51,6 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(24,39,43));
         getWindow().setNavigationBarColor(Color.rgb(24,39,43));
-        desktopMode = getPreferences(MODE_PRIVATE).getBoolean("desktop_mode", false);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -105,14 +69,6 @@ public class MainActivity extends Activity {
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
         toolbar.addView(brand, new LinearLayout.LayoutParams(0, dp(42), 1));
 
-        Button mobile = makeButton("Mobile");
-        Button desktop = makeButton("Desktop");
-        modeLabel = new TextView(this);
-        modeLabel.setTextColor(Color.WHITE);
-        modeLabel.setTextSize(10);
-        modeLabel.setPadding(dp(5), 0, dp(5), 0);
-        toolbar.addView(mobile);
-        toolbar.addView(desktop);
         root.addView(toolbar, new LinearLayout.LayoutParams(-1, dp(52)));
 
         refreshLayout = new SwipeRefreshLayout(this);
@@ -127,7 +83,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(desktopMode);
+        settings.setLoadWithOverviewMode(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
@@ -139,9 +95,6 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
                 applyAndroidLayout(view);
-                if (desktopMode) {
-                    view.evaluateJavascript("(function(){var m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}m.content='width=1024, initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes';})();", null);
-                }
                 refreshLayout.setRefreshing(false);
             }
             @Override public void onReceivedError(WebView view, android.webkit.WebResourceRequest request, android.webkit.WebResourceError error) {
@@ -154,23 +107,6 @@ public class MainActivity extends Activity {
         refreshLayout.setOnChildScrollUpCallback((parent, child) -> webView.getScrollY() > 0);
         root.addView(refreshLayout, new LinearLayout.LayoutParams(-1,0,1));
         setContentView(root);
-
-        mobile.setOnClickListener(v -> {
-            if (desktopMode) {
-                desktopMode = false;
-                getPreferences(MODE_PRIVATE).edit().putBoolean("desktop_mode", false).apply();
-                applyViewMode(true);
-            }
-        });
-        desktop.setOnClickListener(v -> {
-            if (!desktopMode) {
-                desktopMode = true;
-                getPreferences(MODE_PRIVATE).edit().putBoolean("desktop_mode", true).apply();
-                applyViewMode(true);
-            }
-        });
-
-        updateModeLabel();
 
         if (state == null) webView.loadUrl(HOME_URL);
         else webView.restoreState(state);
