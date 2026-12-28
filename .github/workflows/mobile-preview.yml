@@ -101,7 +101,9 @@ jobs:
                   globalLauncher: !!launcher?.classList.contains('ldvw-global-launcher'),
                   launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top),
                   headerDisplay: getComputedStyle(document.querySelector('.site-header')).display,
-                  navFlexDirection: nav ? getComputedStyle(nav).flexDirection : null,\n                  navVisibleItems: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').length : 0,\n                  navSingleRow: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').every(x => Math.abs(x.getBoundingClientRect().top - nav.getBoundingClientRect().top) < 3) : false
+                  navFlexDirection: nav ? getComputedStyle(nav).flexDirection : null,
+                  navVisibleItems: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').length : 0,
+                  navSingleRow: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').every(x => Math.abs(x.getBoundingClientRect().top - nav.getBoundingClientRect().top) < 3) : false
                 };
               });
               const safeName = path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
