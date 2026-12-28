@@ -100,9 +100,10 @@ jobs:
                 .site-header nav{display:flex!important;flex:1 0 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;align-items:center!important;gap:5px 12px!important;width:100%!important;overflow:visible!important;padding:3px 0 5px!important}
                 .site-header nav a{display:inline-flex!important;flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;min-height:0!important;padding:5px 1px!important;font:650 9px/1.25 system-ui,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
                 .market-preview-head .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}
-                .market-preview-head h2{font-size:6px!important;line-height:1.15!important;margin:3px 0!important}
+                .market-preview-head h2{font-size:16px!important;line-height:1.2!important;font-weight:750!important;margin:4px 0!important}
                 .market-preview-head p:not(.eyebrow){font-size:6px!important;line-height:1.2!important;margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}
                 .market-preview-head .market-cta{font-size:6px!important;line-height:1.2!important;padding:5px 7px!important}
+                .market-preview-chart .market-cta{display:inline-flex!important;align-self:flex-end!important;justify-content:center!important;margin:0 0 6px auto!important;padding:6px 9px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;order:-1!important}
                 .market-preview-info .market-live,.market-preview-info .market-asset strong,.market-preview-info .market-asset small,.market-preview-info .market-price,.market-preview-info .market-change,.market-preview-info .market-updated,.market-preview-chart .chart-label,.market-preview-chart .chart-foot,.market-preview-note{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}
                 .market-preview-chart svg text{font-size:6px!important}
                 .market-preview-info .market-coin-mark{font-size:14px!important}
@@ -131,10 +132,11 @@ jobs:
                 .hero .parent-note{display:block!important;width:calc(100% + 100px)!important;max-width:none!important;margin-top:13px!important;font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
               ` });
               await page.waitForTimeout(900);
+              // Mirror MainActivity: place the full-market action above the chart, aligned right.
+              await page.evaluate(() => { const cta=document.querySelector('.market-preview-head .market-cta'); const chart=document.querySelector('.market-preview-chart'); if(cta&&chart&&cta.parentNode!==chart) chart.insertBefore(cta,chart.firstChild); });
               // Re-apply the APK-specific market typography after remote/shared styles finish loading.
               await page.addStyleTag({ content: `
                 .market-preview .market-preview-head .eyebrow,
-                .market-preview .market-preview-head h2,
                 .market-preview .market-preview-head p:not(.eyebrow),
                 .market-preview .market-preview-head .market-cta,
                 .market-preview .market-preview-info .market-live,
@@ -147,7 +149,7 @@ jobs:
                 .market-preview .market-preview-chart .chart-foot,
                 .market-preview .market-preview-note {font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}
                 .market-preview .market-preview-head .eyebrow{line-height:1.1!important;letter-spacing:.05em!important}
-                .market-preview .market-preview-head h2{line-height:1.15!important;margin:3px 0!important}
+                .market-preview .market-preview-head h2{font-size:16px!important;line-height:1.2!important;font-weight:750!important;margin:4px 0!important}
                 .market-preview .market-preview-head p:not(.eyebrow){margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}
                 .market-preview .market-preview-head .market-cta{padding:5px 7px!important}
                 .market-preview .market-preview-chart svg text{font-size:6px!important}
