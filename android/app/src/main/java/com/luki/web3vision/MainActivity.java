@@ -125,7 +125,10 @@ public class MainActivity extends Activity {
             "body.web3-android-detail-page main :is(h1,h2,h3,h4,h5,h6){font-size:8px!important;line-height:1.3!important}body.web3-android-detail-page main :is(p,li,blockquote,figcaption,td,th,label,small,dt,dd,summary,a,button,strong,em,b,i,span){font-size:6px!important;line-height:1.35!important}body.web3-android-detail-page main :is(.eyebrow,.section-title,.card-title,.feature-title,.description,.caption,.meta,.note,.badge,.tag,.tool-label,.tool-description){font-size:6px!important;line-height:1.35!important}body.web3-android-detail-page main :is(.title,.page-title,.article-title){font-size:8px!important;line-height:1.3!important}" +
             ".principles h2{font-size:6px!important;line-height:1.25!important}" +
             ".principles>p:not(.eyebrow){font-size:6px!important;line-height:1.3!important}" +
-            "footer,footer span,footer nav,footer nav a{font-size:6px!important;line-height:1.25!important}";
+            "footer,footer span,footer nav,footer nav a{font-size:6px!important;line-height:1.25!important}" +
+            ".market-preview-card{background:rgba(24,39,43,.12)!important;border:0!important;box-shadow:none!important}" +
+            ".market-preview-chart{min-width:0!important;background:transparent!important}" +
+            ".market-preview-chart iframe{display:block!important;width:100%!important;height:112px!important;border:0!important;border-radius:7px!important;background:#18272b!important}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
             "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
@@ -134,6 +137,7 @@ public class MainActivity extends Activity {
             "var old=document.getElementById('web3-app-bottom-nav');if(old)old.remove();" +
             "function pageType(){var p=location.pathname.replace(/\\/$/,''),h=location.hash;var home=p==='/web3-vision'&&(h===''||h==='#home');document.body.classList.toggle('web3-android-detail-page',!home);}" +
             "pageType();window.addEventListener('hashchange',pageType);window.addEventListener('popstate',pageType);" +
+            "var svg=document.getElementById('homeBtcChart');if(svg&&svg.parentNode){var frame=document.createElement('iframe');frame.id='homeBtcLiveChart';frame.title='Grafik candlestick Bitcoin live dari TradingView';frame.loading='eager';frame.referrerPolicy='origin';frame.setAttribute('allowfullscreen','');frame.src='https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=15&theme=dark&style=1&timezone=Asia%2FJakarta&withdateranges=0&hide_top_toolbar=1&hide_side_toolbar=1&allow_symbol_change=0&saveimage=0&details=0&hotlist=0&calendar=0&locale=id&backgroundColor=%2318272b';svg.replaceWith(frame);var label=document.querySelector('.market-preview-chart .chart-label');if(label&&label.children.length>1){label.children[0].textContent='BTC · LIVE CANDLE';label.children[1].textContent='USDT';}var foot=document.querySelector('.market-preview-chart .chart-foot');if(foot&&foot.children.length>1){foot.children[0].textContent='Candlestick 15 menit';foot.children[1].textContent='TradingView · Binance';}}" +
             "})();";
         view.evaluateJavascript(js, value -> { if (onApplied != null) onApplied.run(); });
     }
