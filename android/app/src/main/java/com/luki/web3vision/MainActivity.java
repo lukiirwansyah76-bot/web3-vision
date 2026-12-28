@@ -123,17 +123,17 @@ public class MainActivity extends Activity {
             "#explore>.grid>.feature h3{font-size:8px!important;line-height:1.25!important}#explore>.grid>.feature p{font-size:6px!important;line-height:1.35!important}#explore>.grid>.feature .module-link{font-size:6px!important;line-height:1.25!important}" +
             "body.web3-android-detail-page main p,body.web3-android-detail-page main li,body.web3-android-detail-page main blockquote,body.web3-android-detail-page main figcaption,body.web3-android-detail-page main td,body.web3-android-detail-page main th,body.web3-android-detail-page main label,body.web3-android-detail-page main small,body.web3-android-detail-page main dt,body.web3-android-detail-page main dd,body.web3-android-detail-page main summary,body.web3-android-detail-page main .description,body.web3-android-detail-page main .content,body.web3-android-detail-page main .article-content,body.web3-android-detail-page main .article-body,body.web3-android-detail-page main .post-content,body.web3-android-detail-page main .post-body{font-size:6px!important;line-height:1.35!important}" +
             "body.web3-android-detail-page main a,body.web3-android-detail-page main button,body.web3-android-detail-page main input,body.web3-android-detail-page main select,body.web3-android-detail-page main textarea{font-size:6px!important;line-height:1.3!important}";
-        String js =
-            "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
-            "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
-            "s.textContent=" + org.json.JSONObject.quote(css) + ";" +
-            "var cta=document.querySelector('.market-preview-head .market-cta'),chart=document.querySelector('.market-preview-chart');if(cta&&chart&&cta.parentNode!==chart)chart.insertBefore(cta,chart.firstChild);" +
-            "var old=document.getElementById('web3-app-bottom-nav');if(old)old.remove();" +
-            "function pageType(){var p=location.pathname.replace(/\\/$/,''),h=location.hash;var home=p==='/web3-vision'&&(h===''||h==='#home');document.body.classList.toggle('web3-android-detail-page',!home);}" +
-            "pageType();window.addEventListener('hashchange',pageType);window.addEventListener('popstate',pageType);" +
-            "function shrinkExactText(){var targets=[\\"BUILT AROUND TRUST\\",\\"WEB3 VISION tidak meminta seed phrase, private key, atau kata sandi wallet. Informasi dan alat harus membantu pengguna memahami risiko sebelum mengambil tindakan.\\",\\"© 2026 WEB3 VISION\\",\\"Independent platform · LUKI DIGITAL VISION\\"];var footerLinks=[\\"About\\",\\"Contact\\",\\"Privacy\\",\\"Disclaimer\\",\\"Editorial Policy\\",\\"Terms of Use\\"];document.querySelectorAll('body *').forEach(function(el){var t=(el.textContent||'').replace(/\\\\s+/g,' ').trim();var match=targets.indexOf(t)!==-1||(footerLinks.indexOf(t)!==-1&&el.closest('footer'));if(el.children.length===0&&match){el.style.setProperty('font-size','6px','important');el.style.setProperty('line-height','1.2','important');}});}" +
-            "shrinkExactText();})();";
-        view.evaluateJavascript(js, null);
+        StringBuilder js = new StringBuilder();
+        js.append("(function(){var id='web3-android-layout',s=document.getElementById(id);");
+        js.append("if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}");
+        js.append("s.textContent=").append(org.json.JSONObject.quote(css)).append(";");
+        js.append("var cta=document.querySelector('.market-preview-head .market-cta'),chart=document.querySelector('.market-preview-chart');if(cta&&chart&&cta.parentNode!==chart)chart.insertBefore(cta,chart.firstChild);");
+        js.append("var old=document.getElementById('web3-app-bottom-nav');if(old)old.remove();");
+        js.append("function pageType(){var p=location.pathname.replace(/\\\\/$/,''),h=location.hash;var home=p==='/web3-vision'&&(h===''||h==='#home');document.body.classList.toggle('web3-android-detail-page',!home);}");
+        js.append("pageType();window.addEventListener('hashchange',pageType);window.addEventListener('popstate',pageType);");
+        js.append("function shrinkExactText(){var targets=['BUILT AROUND TRUST','WEB3 VISION tidak meminta seed phrase, private key, atau kata sandi wallet. Informasi dan alat harus membantu pengguna memahami risiko sebelum mengambil tindakan.','© 2026 WEB3 VISION','Independent platform · LUKI DIGITAL VISION'];var footerLinks=['About','Contact','Privacy','Disclaimer','Editorial Policy','Terms of Use'];document.querySelectorAll('body *').forEach(function(el){var t=(el.textContent||'').replace(/\\\\s+/g,' ').trim();var match=targets.indexOf(t)!==-1||(footerLinks.indexOf(t)!==-1&&el.closest('footer'));if(el.children.length===0&&match){el.style.setProperty('font-size','6px','important');el.style.setProperty('line-height','1.2','important');}});}");
+        js.append("shrinkExactText();})();");
+        view.evaluateJavascript(js.toString(), null);
     }
 
     @Override public void onCreate(Bundle state) {
