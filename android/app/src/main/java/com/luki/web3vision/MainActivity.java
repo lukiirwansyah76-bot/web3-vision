@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
             ".feature h3{font-size:8px!important;line-height:1.25!important;margin:0!important;letter-spacing:-.15px!important;color:#e5eff0!important}" +
             ".feature p{font-size:5px!important;line-height:1.35!important;margin:0!important;color:#b9c9cc!important}" +
             ".feature .module-link{font-size:5px!important;line-height:1.25!important;margin-top:2px!important;white-space:normal!important;color:#8fcac7!important}" +
-            ".market-preview-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important;padding:13px!important;border-radius:14px!important}" +
+            ".market-preview-card{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important;gap:8px!important;padding:13px!important;border-radius:14px!important}" +
             ".market-asset{gap:7px!important;margin:10px 0 8px!important}" +
             ".market-coin-mark{width:30px!important;height:30px!important;font-size:18px!important}" +
             ".market-asset strong{font-size:13px!important}.market-asset small{font-size:10px!important}" +
