@@ -71,10 +71,12 @@ public class MainActivity extends Activity {
             ".hero .intro{font-size:11px!important;line-height:1.35!important}" +
             ".hero h1 span{font-size:18px!important;line-height:1.2!important;white-space:nowrap!important}" +
             ".grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}" +
-            ".feature{min-width:0!important;min-height:0!important;padding:14px!important;border-radius:13px!important}" +
-            ".feature h3{font-size:13px!important;line-height:1.25!important;margin:10px 0 6px!important}" +
-            ".feature p{font-size:11px!important;line-height:1.45!important;margin:0!important}" +
-            ".module-link{font-size:10px!important;line-height:1.3!important}" +
+            ".feature{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;column-gap:7px!important;align-content:start!important;min-width:0!important;min-height:0!important;padding:10px!important;border-radius:13px!important}" +
+            ".feature .number{grid-column:1!important;grid-row:1 / span 3!important;align-self:start!important;margin:1px 0 0!important;font-size:9px!important;line-height:1.2!important}" +
+            ".feature h3,.feature p,.feature .module-link{grid-column:2!important;min-width:0!important}" +
+            ".feature h3{font-size:11px!important;line-height:1.2!important;margin:0 0 4px!important}" +
+            ".feature p{font-size:9px!important;line-height:1.3!important;margin:0!important}" +
+            ".feature .module-link{font-size:8px!important;line-height:1.2!important;margin-top:5px!important}" +
             ".market-preview-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important;padding:13px!important;border-radius:14px!important}" +
             ".market-asset{gap:7px!important;margin:10px 0 8px!important}" +
             ".market-coin-mark{width:30px!important;height:30px!important;font-size:18px!important}" +
