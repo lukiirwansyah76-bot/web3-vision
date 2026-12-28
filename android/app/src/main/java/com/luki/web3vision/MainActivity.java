@@ -18,6 +18,7 @@ public class MainActivity extends Activity {
     private void applyAndroidLayout(WebView view) {
         String css =
             "html,body{width:100%;max-width:100%;overflow-x:hidden!important}" +
+            ".hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:10px!important;max-width:100%!important}" +
             ".site-header{position:static!important;top:auto!important;z-index:2!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px 7px!important;margin:0!important;overflow:hidden!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
             ".site-header .brand{display:flex!important;flex:0 0 80px!important;align-items:center!important;gap:3px!important;min-width:0!important;max-width:80px!important;overflow:hidden!important;text-decoration:none!important}" +
             ".site-header .brand img{width:20px!important;height:20px!important;flex:0 0 20px!important}" +
