@@ -1,6 +1,12 @@
 package com.luki.web3vision;
 
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.net.Uri;
+import android.os.Environment;
+import android.webkit.CookieManager;
+import android.webkit.URLUtil;
+import android.widget.Toast;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.view.ViewGroup;
@@ -126,6 +132,30 @@ public class MainActivity extends Activity {
             }
         });
         webView.setWebChromeClient(new WebChromeClient());
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            try {
+                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+                String cookies = CookieManager.getInstance().getCookie(url);
+                if (cookies != null) request.addRequestHeader("Cookie", cookies);
+                if (userAgent != null) request.addRequestHeader("User-Agent", userAgent);
+                request.setMimeType("application/vnd.android.package-archive");
+                request.setTitle("WEB3 VISION APK");
+                request.setDescription("Mengunduh aplikasi WEB3 VISION");
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "WEB3-VISION.apk");
+                request.setAllowedOverMetered(true);
+                request.setAllowedOverRoaming(true);
+                DownloadManager manager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                if (manager != null) {
+                    manager.enqueue(request);
+                    Toast.makeText(MainActivity.this, "Unduhan APK dimulai. Periksa notifikasi.", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "Pengelola unduhan tidak tersedia.", Toast.LENGTH_LONG).show();
+                }
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "Gagal memulai unduhan APK.", Toast.LENGTH_LONG).show();
+            }
+        });
         refreshLayout.addView(webView, new ViewGroup.LayoutParams(-1,-1));
         refreshLayout.setOnRefreshListener(() -> webView.reload());
         refreshLayout.setOnChildScrollUpCallback((parent, child) -> webView.getScrollY() > 0);
