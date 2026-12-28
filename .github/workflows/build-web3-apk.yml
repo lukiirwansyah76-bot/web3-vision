@@ -1,4 +1,5 @@
 name: Build WEB3 VISION APK
+# Rebuild trigger for the Android homepage chart layout update.
 on:
   workflow_dispatch:
   push:
