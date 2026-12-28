@@ -70,6 +70,7 @@ public class MainActivity extends Activity {
 
             "@media(min-width:700px){#web3-app-bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(680px,100%)!important;border:1px solid #557078!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}" +
             "#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}" +
+            ".site-header nav a[href='web3-activity-center.html'],.site-header nav a[href='web3-vision-wallet.html'],.site-header nav a[href='airdrop-radar.html'],.site-header nav a[href='#ecosystem'],.site-header nav a[href='en/index.html']{font-size:10px!important}" +
             "@media(max-width:700px){#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#home #explore .feature{padding:15px!important}}";
         String js = "(function(){var id='web3-android-layout',s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}s.textContent=" +
             org.json.JSONObject.quote(css) + ";" +
