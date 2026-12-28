@@ -132,3 +132,4 @@ public class MainActivity extends Activity {
 }
 
 // Android-only layout adjustments are injected into the WebView; website source remains untouched.
+// Preview and APK use the same Android layout rules.
