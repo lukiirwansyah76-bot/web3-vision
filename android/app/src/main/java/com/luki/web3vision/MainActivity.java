@@ -36,7 +36,13 @@ public class MainActivity extends Activity {
             ".hero .intro{margin-top:3px!important;margin-bottom:4px!important}" +
             ".hero-actions{margin-top:3px!important;margin-bottom:0!important}" +
             ".hero .parent-note{margin-top:4px!important}" +
-            ".market-preview{margin-top:24px!important}" +
+            ".market-preview-head{margin-bottom:12px!important;gap:9px!important}" +
+            ".market-preview-head h2{margin:8px 0!important}" +
+            ".market-preview-head p:not(.eyebrow){margin-top:4px!important}" +
+            ".market-preview-card{margin-top:8px!important;gap:14px!important;padding:16px!important}" +
+            ".market-preview-info .market-live{display:block!important;margin-bottom:8px!important}" +
+            ".market-preview-info .market-asset{margin:12px 0!important}" +
+            ".market-preview-info .market-updated{display:block!important;margin-top:6px!important}" +
             ".site-header{position:static!important;top:auto!important;z-index:2!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px 7px!important;margin:0!important;overflow:hidden!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
             ".site-header .brand{display:flex!important;flex:0 0 80px!important;align-items:center!important;gap:3px!important;min-width:0!important;max-width:80px!important;overflow:hidden!important;text-decoration:none!important}" +
             ".site-header .brand img{width:20px!important;height:20px!important;flex:0 0 20px!important}" +
