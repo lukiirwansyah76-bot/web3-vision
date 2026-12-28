@@ -241,4 +241,5 @@ public class MainActivity extends Activity {
 }
 
 // Android-only layout adjustments are injected into the WebView; website source remains untouched.
+// Build checkpoint: chart sizing and startup flash prevention.
 // Preview and APK use the same Android layout rules.
