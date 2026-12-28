@@ -154,6 +154,8 @@ jobs:
                 .market-preview .market-preview-head .market-cta{padding:5px 7px!important}
                 .market-preview .market-preview-chart svg text{font-size:6px!important}
                 .market-preview .market-preview-info .market-coin-mark{font-size:14px!important}
+                #explore>.section-heading>.eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}
+                #explore>.section-heading>p:last-child{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;margin-top:3px!important}
               ` });
               await page.waitForTimeout(250);
               const metrics = await page.evaluate(() => {
