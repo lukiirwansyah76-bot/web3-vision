@@ -79,7 +79,10 @@ jobs:
                 .site-header nav{display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:0!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
                 .site-header nav a{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#d5e1e4!important;font:600 5.5px/1.1 system-ui,sans-serif!important;letter-spacing:-.2px!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important}
                 .site-header nav a[lang='en']{display:none!important}
-                .hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:10px!important;max-width:100%!important}
+                .hero h1{margin-top:0!important;margin-bottom:3px!important;line-height:1.08!important}
+                .hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:3px!important;margin-bottom:4px!important;max-width:100%!important}
+                .hero-actions{margin-top:3px!important;margin-bottom:0!important}
+                .hero .parent-note{margin-top:4px!important}
                 .hero h1 span{display:inline-block!important;white-space:nowrap!important;font-size:13px!important;line-height:1.2!important}
                 .hero-actions{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:8px!important;max-width:100%!important}
                 .hero-actions a.button{display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
