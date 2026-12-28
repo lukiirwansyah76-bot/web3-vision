@@ -84,7 +84,7 @@ public class MainActivity extends Activity {
             ".hero h1 span{font-size:18px!important;line-height:1.2!important;white-space:nowrap!important}" +
             "#explore{width:100vw!important;max-width:none!important;box-sizing:border-box!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;padding-left:12px!important;padding-right:12px!important}" +
             "#explore>.section-heading{padding-left:2px!important;padding-right:2px!important}" +
-            "#explore>.grid{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;box-sizing:border-box!important}" +
+            "#explore>.grid{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;box-sizing:border-box!important}" +
             ".feature{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;min-width:0!important;min-height:0!important;width:100%!important;padding:12px!important;border-radius:13px!important;box-sizing:border-box!important;background:rgba(110,151,158,.075)!important;border:1px solid rgba(151,190,195,.14)!important;box-shadow:none!important}" +
             ".feature .number{display:block!important;align-self:flex-start!important;margin:0 0 1px!important;padding:2px 5px!important;border-radius:5px!important;background:rgba(151,190,195,.09)!important;color:#9fb8bc!important;font-size:8px!important;line-height:1.2!important}" +
             ".feature h3,.feature p,.feature .module-link{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}" +
@@ -117,9 +117,9 @@ public class MainActivity extends Activity {
             "#home{padding-top:2em!important;margin-top:0!important}#home>.hero{padding-top:4px!important;margin-top:0!important}.section{margin-top:2em!important}main>section+section{margin-top:2em!important}" +
             ".principles{margin-top:1em!important}" +
             "#explore{margin-top:1em!important}" +
-            "#explore .feature h3{font-size:8px!important;line-height:1.25!important}#explore .feature p{font-size:5px!important;line-height:1.3!important}#explore .feature .module-link{font-size:5px!important;line-height:1.2!important}" +
+            "#explore .feature h3{font-size:12px!important;line-height:1.3!important}#explore .feature p{font-size:10px!important;line-height:1.45!important}#explore .feature .module-link{font-size:10px!important;line-height:1.35!important}" +
             "article p,article li,article blockquote,article figcaption,article td,.article-content p,.article-content li,.article-content blockquote,.article-body p,.article-body li,.post-content p,.post-content li,.post-body p,.post-body li,.blog-content p,.blog-content li{font-size:6px!important;line-height:1.35!important}" +
-            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:8px!important;line-height:1.25!important}#explore .feature p{font-size:5px!important;line-height:1.3!important}#explore .feature .module-link{font-size:5px!important;line-height:1.2!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
+            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:12px!important;line-height:1.3!important}#explore .feature p{font-size:10px!important;line-height:1.45!important}#explore .feature .module-link{font-size:10px!important;line-height:1.35!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
             "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
