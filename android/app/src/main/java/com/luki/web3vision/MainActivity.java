@@ -119,7 +119,7 @@ public class MainActivity extends Activity {
             "#explore{margin-top:1em!important}" +
             "#explore .feature h3{font-size:8px!important;line-height:1.25!important}#explore .feature p{font-size:5px!important;line-height:1.3!important}#explore .feature .module-link{font-size:5px!important;line-height:1.2!important}" +
             "article p,article li,article blockquote,article figcaption,article td,.article-content p,.article-content li,.article-content blockquote,.article-body p,.article-body li,.post-content p,.post-content li,.post-body p,.post-body li,.blog-content p,.blog-content li{font-size:6px!important;line-height:1.35!important}" +
-            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:12px!important}#explore .feature p{font-size:6px!important}#explore .feature .module-link{font-size:6px!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
+            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:8px!important;line-height:1.25!important}#explore .feature p{font-size:5px!important;line-height:1.3!important}#explore .feature .module-link{font-size:5px!important;line-height:1.2!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
             "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
