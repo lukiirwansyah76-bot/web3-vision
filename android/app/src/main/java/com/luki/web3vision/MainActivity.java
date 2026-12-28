@@ -1,14 +1,15 @@
 package com.luki.web3vision;
 
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.net.Uri;
+import android.os.Environment;
+import android.webkit.CookieManager;
+import android.webkit.URLUtil;
+import android.widget.Toast;
 import android.os.Bundle;
 import android.graphics.Color;
-import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -18,98 +19,127 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 public class MainActivity extends Activity {
     private WebView webView;
     private SwipeRefreshLayout refreshLayout;
-    private TextView modeLabel;
-    private boolean desktopMode;
     private static final String HOME_URL = "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
-
-    private int dp(float value) {
-        return (int)(value * getResources().getDisplayMetrics().density + 0.5f);
-    }
-
-    private Button makeButton(String label) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextSize(12);
-        b.setTextColor(Color.WHITE);
-        b.setMinWidth(0);
-        b.setMinimumWidth(0);
-        b.setMinHeight(dp(38));
-        b.setMinimumHeight(dp(38));
-        b.setPadding(dp(9), 0, dp(9), 0);
-        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(47, 72, 77)));
-        return b;
-    }
-
-    private void updateModeLabel() {
-        if (modeLabel != null) modeLabel.setText(desktopMode ? "DESKTOP" : "MOBILE");
-    }
-
-    private void applyViewMode(boolean reload) {
-        WebSettings s = webView.getSettings();
-        s.setUseWideViewPort(true);
-        s.setLoadWithOverviewMode(desktopMode);
-        updateModeLabel();
-        if (desktopMode) {
-            String js = "(function(){var m=document.querySelector('meta[name=viewport]');" +
-                "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
-                "m.setAttribute('content','width=1024, initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes');})();";
-            webView.evaluateJavascript(js, null);
-        }
-        if (reload) webView.reload();
-    }
 
     private void applyAndroidLayout(WebView view) {
         String css =
-            ".site-header{position:sticky!important;top:0!important;z-index:99970!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
-            "body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}" +
-            "#web3-app-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:2147482000!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(12,27,32,.98)!important;border-top:1px solid #557078!important;box-shadow:0 -8px 24px #0005!important}" +
-            "#web3-app-bottom-nav a,#web3-app-bottom-nav button{min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#a9bec2!important;text-decoration:none!important;font:600 10px/1.15 system-ui,sans-serif!important}" +
-            "#web3-app-bottom-nav .nav-icon{font:22px/1 system-ui,sans-serif!important}" +
-            "#web3-app-bottom-nav a.active,#web3-app-bottom-nav button.active{background:#263f43!important;color:#f1d18d!important}" +
-            "@media(min-width:700px){#web3-app-bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(680px,100%)!important;border:1px solid #557078!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}";
-        String js = "(function(){var id='web3-android-layout',s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}s.textContent=" +
-            org.json.JSONObject.quote(css) + ";" +
-            "var n=document.getElementById('web3-app-bottom-nav');if(!n){n=document.createElement('nav');n.id='web3-app-bottom-nav';n.setAttribute('aria-label','Navigasi aplikasi');" +
-            "n.innerHTML=`<a href='index.html#home' data-k='home'><span class='nav-icon'>⌂</span><span>Home</span></a><a href='index.html#explore' data-k='explore'><span class='nav-icon'>◇</span><span>Explore</span></a><a href='index.html#learn' data-k='learn'><span class='nav-icon'>▤</span><span>Learn</span></a><a href='web3-tools.html' data-k='tools'><span class='nav-icon'>⚒</span><span>Tools</span></a><button type='button' data-k='world'><span class='nav-icon'>◎</span><span>World</span></button>`;document.body.appendChild(n);}" +
-            "n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.querySelectorAll('a,button').forEach(function(x){x.classList.remove('active')});a.classList.add('active')})});" +
-            "var w=n.querySelector('[data-k=world]');if(w)w.addEventListener('click',function(){var g=document.getElementById('ldv-world-launcher');if(g)g.click();w.classList.add('active')});" +
-            "var k=location.pathname.indexOf('web3-tools.html')>-1?'tools':(location.hash==='#explore'?'explore':(location.hash==='#learn'?'learn':'home'));var a=n.querySelector('[data-k='+k+']');if(a)a.classList.add('active');})();";
-        view.evaluateJavascript(js, null);
+            "html,body{width:100%;max-width:100%;overflow-x:hidden!important}" +
+            ".hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:10px!important;max-width:100%!important}" +
+            ".hero h1 span{display:inline-block!important;white-space:nowrap!important;font-size:13px!important;line-height:1.2!important}" +
+            ".hero-actions{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:8px!important;max-width:100%!important}" +
+            ".hero-actions a.button{display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}" +
+            ".hero-actions{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:calc(100% + 100px)!important;max-width:none!important;margin-right:-100px!important;overflow:visible!important}" +
+            ".hero-actions a.button{flex:0 0 auto!important;padding:7px 5px!important;min-height:0!important;font-size:8px!important;line-height:1.15!important;border-radius:6px!important;white-space:nowrap!important}" +
+            ".hero .parent-note{display:block!important;width:calc(100% + 100px)!important;max-width:none!important;margin-top:13px!important;font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}" +
+            ".hero .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important;margin-bottom:2px!important}" +
+            ".hero h1{margin-top:0!important;margin-bottom:3px!important;line-height:1.08!important}" +
+            ".hero .intro{margin-top:3px!important;margin-bottom:4px!important}" +
+            ".hero-actions{margin-top:3px!important;margin-bottom:0!important}" +
+            ".hero .parent-note{margin-top:4px!important}" +
+            ".market-preview-head{margin-bottom:12px!important;gap:9px!important}" +
+            ".market-preview-head h2{margin:8px 0!important}" +
+            ".market-preview-head p:not(.eyebrow){margin-top:4px!important}" +
+            ".market-preview-card{margin-top:8px!important;gap:14px!important;padding:16px!important}" +
+            ".market-preview-info .market-live{display:block!important;margin-bottom:8px!important}" +
+            ".market-preview-info .market-asset{margin:12px 0!important}" +
+            ".market-preview-info .market-updated{display:block!important;margin-top:6px!important}" +
+            ".site-header{position:static!important;top:auto!important;z-index:2!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px 7px!important;margin:0!important;overflow:hidden!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
+            ".site-header .brand{display:flex!important;flex:0 0 80px!important;align-items:center!important;gap:3px!important;min-width:0!important;max-width:80px!important;overflow:hidden!important;text-decoration:none!important}" +
+            ".site-header .brand img{width:20px!important;height:20px!important;flex:0 0 20px!important}" +
+            ".site-header .brand span{display:block!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important}" +
+            ".site-header .brand strong{display:block!important;font-size:8px!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important}" +
+            ".site-header .brand small{display:none!important}" +
+            ".site-header nav{display:flex!important;flex:1 0 100%!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:3px 10px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}" +
+            ".site-header nav a{display:block!important;flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 1px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#d5e1e4!important;font:600 5.5px/1.1 system-ui,sans-serif!important;letter-spacing:-.2px!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important}" +
+            ".site-header nav a[lang='en']{display:none!important}" +
+            ".site-header nav a:hover,.site-header nav a:focus-visible{background:transparent!important;border:0!important;color:#fff!important}" +
+            "#web3-app-bottom-nav{display:none!important}" +
+            "#ldv-world-launcher{position:fixed!important;left:auto!important;right:10px!important;top:50%!important;bottom:auto!important;width:88px!important;height:88px!important;min-height:88px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important;z-index:2147483000!important}" +
+            "#ldv-world-launcher .ldvw-globe-wrap{width:88px!important;height:88px!important;flex:0 0 88px!important}" +
+            "#ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:52px!important;height:52px!important}" +
+            "body{padding-bottom:0!important}" +
+            "@media(max-width:360px){.site-header{gap:5px!important;padding-left:9px!important;padding-right:9px!important}.site-header .brand{flex-basis:100%!important;max-width:100%!important}.site-header nav{gap:6px 10px!important}.site-header nav a{font-size:9px!important;letter-spacing:0!important;padding-left:1px!important;padding-right:1px!important}#ldv-world-launcher{right:7px!important;width:76px!important;height:76px!important;min-height:76px!important}.site-header .brand img{width:24px!important;height:24px!important;flex-basis:24px!important}#ldv-world-launcher .ldvw-globe-wrap{width:76px!important;height:76px!important;flex-basis:76px!important}#ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:44px!important;height:44px!important}}" +
+            ".site-header{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:10px 12px!important;overflow:visible!important}" +
+            ".site-header .brand{display:flex!important;flex:1 0 100%!important;max-width:none!important;min-width:0!important;gap:8px!important;overflow:visible!important}" +
+            ".site-header .brand img{width:28px!important;height:28px!important;flex:0 0 28px!important}" +
+            ".site-header .brand span{display:grid!important;overflow:visible!important}" +
+            ".site-header .brand strong{font-size:14px!important;line-height:1.2!important;letter-spacing:.1em!important}" +
+            ".site-header .brand small{display:block!important;font-size:7px!important;line-height:1.2!important;letter-spacing:.08em!important;margin-top:3px!important}" +
+            ".site-header nav{display:flex!important;flex:1 0 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;align-items:center!important;gap:5px 12px!important;width:100%!important;overflow:visible!important;padding:3px 0 5px!important}" +
+            ".site-header nav a{display:inline-flex!important;flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;min-height:0!important;padding:5px 1px!important;font:650 9px/1.25 system-ui,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}" +
+            ".hero-actions{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:100%!important;overflow:visible!important;white-space:nowrap!important}" +
+            ".hero-actions a.button{display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:auto!important;max-width:none!important;padding:6px 5px!important;font-size:7px!important;line-height:1.15!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}" +
+            ".parent-note{display:block!important;width:100%!important;max-width:100%!important;margin-top:8px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;letter-spacing:-.15px!important}" +
+            ".market-preview-head .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}" +
+            ".market-preview-head h2{font-size:16px!important;line-height:1.2!important;font-weight:750!important;margin:4px 0!important;letter-spacing:0!important}" +
+            ".market-preview-head p:not(.eyebrow){font-size:6px!important;line-height:1.2!important;margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}" +
+            ".market-preview-head .market-cta{font-size:6px!important;line-height:1.2!important;padding:5px 7px!important}" +
+            ".market-preview-chart .market-cta{display:inline-flex!important;align-self:flex-end!important;justify-content:center!important;margin:0 0 6px auto!important;padding:6px 9px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;order:-1!important}" +
+            "#explore>.section-heading>.eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}" +
+            "#explore>.section-heading>p:last-child{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;margin-top:3px!important}" +
+            ".market-preview-info .market-live,.market-preview-info .market-asset strong,.market-preview-info .market-asset small,.market-preview-info .market-price,.market-preview-info .market-change,.market-preview-info .market-updated,.market-preview-chart .chart-label,.market-preview-chart .chart-foot,.market-preview-note{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}" +
+            ".market-preview-chart svg text{font-size:6px!important}" +
+            ".market-preview-info .market-coin-mark{font-size:14px!important}" +
+            ".hero .intro{font-size:11px!important;line-height:1.35!important}" +
+            ".hero h1 span{font-size:18px!important;line-height:1.2!important;white-space:nowrap!important}" +
+            "#explore{width:100vw!important;max-width:none!important;box-sizing:border-box!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;padding-left:12px!important;padding-right:12px!important}" +
+            "#explore>.section-heading{padding-left:2px!important;padding-right:2px!important}" +
+            "#explore>.grid{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;box-sizing:border-box!important}" +
+            ".feature{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;min-width:0!important;min-height:0!important;width:100%!important;padding:12px!important;border-radius:13px!important;box-sizing:border-box!important;background:rgba(110,151,158,.075)!important;border:1px solid rgba(151,190,195,.14)!important;box-shadow:none!important}" +
+            ".feature .number{display:block!important;align-self:flex-start!important;margin:0 0 1px!important;padding:2px 5px!important;border-radius:5px!important;background:rgba(151,190,195,.09)!important;color:#9fb8bc!important;font-size:8px!important;line-height:1.2!important}" +
+            ".feature h3,.feature p,.feature .module-link{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}" +
+            ".feature h3{font-size:8px!important;line-height:1.25!important;margin:0!important;letter-spacing:-.15px!important;color:#e5eff0!important}" +
+            ".feature p{font-size:5px!important;line-height:1.35!important;margin:0!important;color:#b9c9cc!important}" +
+            ".feature .module-link{font-size:5px!important;line-height:1.25!important;margin-top:2px!important;white-space:normal!important;color:#8fcac7!important}" +
+            ".market-preview-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important;padding:13px!important;border-radius:14px!important}" +
+            ".market-asset{gap:7px!important;margin:10px 0 8px!important}" +
+            ".market-coin-mark{width:30px!important;height:30px!important;font-size:18px!important}" +
+            ".market-asset strong{font-size:13px!important}.market-asset small{font-size:10px!important}" +
+            ".market-price{font-size:clamp(14px,4vw,19px)!important;overflow-wrap:anywhere!important}" +
+            ".market-change{font-size:11px!important}.market-updated{font-size:9px!important}" +
+            ".market-preview-chart svg{height:105px!important}" +
+            ".chart-label,.chart-foot{font-size:8px!important;letter-spacing:0!important}" +
+            ".market-preview-note{font-size:9px!important;line-height:1.35!important}" +
+            "#home{padding-top:0!important;margin-top:0!important}#home>.hero{padding-top:4px!important;padding-bottom:6px!important;margin-top:-8px!important}.market-preview{padding-top:0!important;padding-bottom:5px!important}.market-preview-head{margin-bottom:5px!important;gap:5px!important}.section{padding-top:8px!important;padding-bottom:16px!important}.section-heading{margin-bottom:9px!important}.principles{padding-top:12px!important;padding-bottom:14px!important}footer{margin-top:0!important;padding-top:12px!important;padding-bottom:12px!important}" +
+            ".market-preview{padding-top:0!important;padding-bottom:20px!important;margin-bottom:0!important}" +
+            ".market-preview-head{margin-bottom:14px!important;gap:10px!important}" +
+            ".market-preview-head h2{margin:8px 0!important}" +
+            ".market-preview-head p:not(.eyebrow){margin-top:5px!important;margin-bottom:0!important}" +
+            ".market-preview-card{margin-top:10px!important;gap:14px!important;padding:16px!important}" +
+            ".market-preview-info .market-live{display:block!important;margin-bottom:10px!important}" +
+            ".market-preview-info .market-asset{margin:14px 0!important}" +
+            ".market-preview-info .market-updated{display:block!important;margin-top:8px!important}" +
+            ".section{padding-top:16px!important;padding-bottom:22px!important}" +
+            ".section-heading{margin-bottom:14px!important}" +
+            ".principles{padding-top:18px!important;padding-bottom:22px!important}" +
+            "footer{margin-top:14px!important;padding-top:16px!important;padding-bottom:16px!important}" +
+            ".site-header{gap:2px!important;padding:3px 8px 4px!important;margin:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}.site-header::before,.site-header::after{display:none!important;background:transparent!important;border:0!important;box-shadow:none!important}.site-header .brand{gap:5px!important;margin:0!important;padding:0!important}.site-header .brand img{width:22px!important;height:22px!important;flex-basis:22px!important}.site-header .brand span{display:grid!important;gap:0!important;margin:0!important;padding:0!important;line-height:1!important}.site-header .brand strong{font-size:11px!important;line-height:1.05!important;letter-spacing:.04em!important;margin:0!important;padding:0!important}.site-header .brand small{display:block!important;font-size:5.5px!important;line-height:1.05!important;letter-spacing:.04em!important;margin:1px 0 0!important;padding:0!important}.site-header nav{gap:2px 8px!important;margin:0!important;padding:0!important;align-content:flex-start!important}.site-header nav a{font-size:7px!important;line-height:1.05!important;padding:2px 0!important;margin:0!important;letter-spacing:0!important}" +
+            "#home{padding-top:2em!important;margin-top:0!important}#home>.hero{padding-top:4px!important;margin-top:0!important}.section{margin-top:2em!important}main>section+section{margin-top:2em!important}" +
+            ".principles{margin-top:1em!important}" +
+            "#explore{margin-top:1em!important}" +
+            "#explore .feature h3{font-size:9px!important;line-height:1.25!important}#explore .feature p{font-size:7px!important;line-height:1.4!important}#explore .feature .module-link{font-size:7px!important;line-height:1.3!important}" +
+            "article p,article li,article blockquote,article figcaption,article td,.article-content p,.article-content li,.article-content blockquote,.article-body p,.article-body li,.post-content p,.post-content li,.post-body p,.post-body li,.blog-content p,.blog-content li{font-size:6px!important;line-height:1.35!important}" +
+            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:9px!important;line-height:1.25!important}#explore .feature p{font-size:7px!important;line-height:1.4!important}#explore .feature .module-link{font-size:7px!important;line-height:1.3!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}" +
+            "#explore>.grid>.feature h3{font-size:8px!important;line-height:1.25!important}#explore>.grid>.feature p{font-size:6px!important;line-height:1.35!important}#explore>.grid>.feature .module-link{font-size:6px!important;line-height:1.25!important}" +
+            "body.web3-android-detail-page main p,body.web3-android-detail-page main li,body.web3-android-detail-page main blockquote,body.web3-android-detail-page main figcaption,body.web3-android-detail-page main td,body.web3-android-detail-page main th,body.web3-android-detail-page main label,body.web3-android-detail-page main small,body.web3-android-detail-page main dt,body.web3-android-detail-page main dd,body.web3-android-detail-page main summary,body.web3-android-detail-page main .description,body.web3-android-detail-page main .content,body.web3-android-detail-page main .article-content,body.web3-android-detail-page main .article-body,body.web3-android-detail-page main .post-content,body.web3-android-detail-page main .post-body{font-size:6px!important;line-height:1.35!important}" +
+            "body.web3-android-detail-page main a,body.web3-android-detail-page main button,body.web3-android-detail-page main input,body.web3-android-detail-page main select,body.web3-android-detail-page main textarea{font-size:6px!important;line-height:1.3!important}";
+        StringBuilder js = new StringBuilder();
+        js.append("(function(){var id='web3-android-layout',s=document.getElementById(id);");
+        js.append("if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}");
+        js.append("s.textContent=").append(org.json.JSONObject.quote(css)).append(";");
+        js.append("var cta=document.querySelector('.market-preview-head .market-cta'),chart=document.querySelector('.market-preview-chart');if(cta&&chart&&cta.parentNode!==chart)chart.insertBefore(cta,chart.firstChild);");
+        js.append("var old=document.getElementById('web3-app-bottom-nav');if(old)old.remove();");
+        js.append("function pageType(){var p=location.pathname.replace(/\\\\/$/,''),h=location.hash;var home=p==='/web3-vision'&&(h===''||h==='#home');document.body.classList.toggle('web3-android-detail-page',!home);}");
+        js.append("pageType();window.addEventListener('hashchange',pageType);window.addEventListener('popstate',pageType);");
+        js.append("function shrinkExactText(){var targets=['BUILT AROUND TRUST','WEB3 VISION tidak meminta seed phrase, private key, atau kata sandi wallet. Informasi dan alat harus membantu pengguna memahami risiko sebelum mengambil tindakan.','© 2026 WEB3 VISION','Independent platform · LUKI DIGITAL VISION'];var footerLinks=['About','Contact','Privacy','Disclaimer','Editorial Policy','Terms of Use'];document.querySelectorAll('body *').forEach(function(el){var t=(el.textContent||'').replace(/\\\\s+/g,' ').trim();var match=targets.indexOf(t)!==-1||(footerLinks.indexOf(t)!==-1&&el.closest('footer'));if(el.children.length===0&&match){el.style.setProperty('font-size','6px','important');el.style.setProperty('line-height','1.2','important');}});}");
+        js.append("shrinkExactText();})();");
+        view.evaluateJavascript(js.toString(), null);
     }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(24,39,43));
         getWindow().setNavigationBarColor(Color.rgb(24,39,43));
-        desktopMode = getPreferences(MODE_PRIVATE).getBoolean("desktop_mode", false);
-
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(24,39,43));
-
-        LinearLayout toolbar = new LinearLayout(this);
-        toolbar.setOrientation(LinearLayout.HORIZONTAL);
-        toolbar.setGravity(Gravity.CENTER_VERTICAL);
-        toolbar.setPadding(dp(8), dp(5), dp(8), dp(5));
-        toolbar.setBackgroundColor(Color.rgb(18,34,39));
-
-        TextView brand = new TextView(this);
-        brand.setText("WEB3 VISION");
-        brand.setTextColor(Color.rgb(238,211,157));
-        brand.setTextSize(13);
-        brand.setTypeface(null, android.graphics.Typeface.BOLD);
-        toolbar.addView(brand, new LinearLayout.LayoutParams(0, dp(42), 1));
-
-        Button mobile = makeButton("Mobile");
-        Button desktop = makeButton("Desktop");
-        modeLabel = new TextView(this);
-        modeLabel.setTextColor(Color.WHITE);
-        modeLabel.setTextSize(10);
-        modeLabel.setPadding(dp(5), 0, dp(5), 0);
-        toolbar.addView(mobile);
-        toolbar.addView(desktop);
-        root.addView(toolbar, new LinearLayout.LayoutParams(-1, dp(52)));
 
         refreshLayout = new SwipeRefreshLayout(this);
         refreshLayout.setColorSchemeColors(Color.rgb(0,190,170), Color.rgb(80,190,255));
@@ -123,7 +153,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(desktopMode);
+        settings.setLoadWithOverviewMode(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
@@ -135,9 +165,6 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
                 applyAndroidLayout(view);
-                if (desktopMode) {
-                    view.evaluateJavascript("(function(){var m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}m.content='width=1024, initial-scale=1, minimum-scale=0.5, maximum-scale=3, user-scalable=yes';})();", null);
-                }
                 refreshLayout.setRefreshing(false);
             }
             @Override public void onReceivedError(WebView view, android.webkit.WebResourceRequest request, android.webkit.WebResourceError error) {
@@ -145,28 +172,34 @@ public class MainActivity extends Activity {
             }
         });
         webView.setWebChromeClient(new WebChromeClient());
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            try {
+                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+                String cookies = CookieManager.getInstance().getCookie(url);
+                if (cookies != null) request.addRequestHeader("Cookie", cookies);
+                if (userAgent != null) request.addRequestHeader("User-Agent", userAgent);
+                request.setMimeType("application/vnd.android.package-archive");
+                request.setTitle("WEB3 VISION APK");
+                request.setDescription("Mengunduh aplikasi WEB3 VISION");
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "WEB3-VISION.apk");
+                request.setAllowedOverMetered(true);
+                request.setAllowedOverRoaming(true);
+                DownloadManager manager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                if (manager != null) {
+                    manager.enqueue(request);
+                    Toast.makeText(MainActivity.this, "Unduhan APK dimulai. Periksa notifikasi.", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "Pengelola unduhan tidak tersedia.", Toast.LENGTH_LONG).show();
+                }
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "Gagal memulai unduhan APK.", Toast.LENGTH_LONG).show();
+            }
+        });
         refreshLayout.addView(webView, new ViewGroup.LayoutParams(-1,-1));
         refreshLayout.setOnRefreshListener(() -> webView.reload());
         refreshLayout.setOnChildScrollUpCallback((parent, child) -> webView.getScrollY() > 0);
-        root.addView(refreshLayout, new LinearLayout.LayoutParams(-1,0,1));
-        setContentView(root);
-
-        mobile.setOnClickListener(v -> {
-            if (desktopMode) {
-                desktopMode = false;
-                getPreferences(MODE_PRIVATE).edit().putBoolean("desktop_mode", false).apply();
-                applyViewMode(true);
-            }
-        });
-        desktop.setOnClickListener(v -> {
-            if (!desktopMode) {
-                desktopMode = true;
-                getPreferences(MODE_PRIVATE).edit().putBoolean("desktop_mode", true).apply();
-                applyViewMode(true);
-            }
-        });
-
-        updateModeLabel();
+        setContentView(refreshLayout);
 
         if (state == null) webView.loadUrl(HOME_URL);
         else webView.restoreState(state);
@@ -185,3 +218,6 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+
+// Android-only layout adjustments are injected into the WebView; website source remains untouched.
+// Preview and APK use the same Android layout rules.

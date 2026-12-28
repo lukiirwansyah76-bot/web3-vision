@@ -2,7 +2,7 @@ name: Mobile layout preview
 
 on:
   push:
-    branches: [responsive-mobile-fix]
+    branches: [responsive-mobile-fix, fix/android-globe-centered]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
           (async () => {
             const browser = await chromium.launch({ headless: true });
             const pages = fs.readdirSync('.', { recursive: true })
-            .filter(file => typeof file === 'string' && file.endsWith('.html'))
+            .filter(file => file === 'index.html')
             .filter(file => !file.split('/').some(part => part.startsWith('.') || part === 'node_modules' || part === 'mobile-preview'))
             .sort();
             const results = [];
@@ -69,7 +69,125 @@ jobs:
                 return route.fulfill({ status: 200, contentType, body: fs.readFileSync(localFile) });
               });
               const response = await page.goto('http://127.0.0.1:4173/' + path, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => null);
-              await page.waitForTimeout(700);
+              // Mirror the CSS injected by Android MainActivity so this preview tests the APK layout, not the plain website.
+              await page.addStyleTag({ content: `
+                .site-header{position:static!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px 7px!important;margin:0!important;overflow:hidden!important}
+                .site-header .brand{display:flex!important;flex:0 0 80px!important;align-items:center!important;gap:3px!important;min-width:0!important;max-width:80px!important;overflow:hidden!important}
+                .site-header .brand img{width:20px!important;height:20px!important;flex:0 0 20px!important}
+                .site-header .brand span,.site-header .brand strong{display:block!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;font-size:8px!important;line-height:1.15!important;letter-spacing:0!important}
+                .site-header .brand small{display:none!important}
+                .site-header nav{display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:0!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+                .site-header nav a{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#d5e1e4!important;font:600 5.5px/1.1 system-ui,sans-serif!important;letter-spacing:-.2px!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important}
+                .site-header nav a[lang='en']{display:none!important}
+                .hero h1{margin-top:0!important;margin-bottom:3px!important;line-height:1.08!important}
+                .hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:3px!important;margin-bottom:4px!important;max-width:100%!important}
+                .hero-actions{margin-top:3px!important;margin-bottom:0!important}
+                .hero .parent-note{margin-top:4px!important}
+                .market-preview-head{margin-bottom:12px!important;gap:9px!important}
+                .market-preview-head h2{margin:8px 0!important}
+                .market-preview-head p:not(.eyebrow){margin-top:4px!important}
+                .market-preview-card{margin-top:8px!important;gap:14px!important;padding:16px!important}
+                .market-preview-info .market-live{display:block!important;margin-bottom:8px!important}
+                .market-preview-info .market-asset{margin:12px 0!important}
+                .market-preview-info .market-updated{display:block!important;margin-top:6px!important}
+                .hero h1 span{display:inline-block!important;white-space:nowrap!important;font-size:13px!important;line-height:1.2!important}
+                .hero-actions{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:8px!important;max-width:100%!important}
+                .hero-actions a.button{display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+                .site-header{flex-flow:row wrap!important;justify-content:flex-start!important}
+                .site-header nav{flex:1 0 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;gap:3px 10px!important;width:100%!important}
+                .site-header nav a{flex:0 0 auto!important;min-width:max-content!important;padding:5px 1px!important}
+                #web3-app-bottom-nav{display:none!important}
+                #ldv-world-launcher{position:fixed!important;left:auto!important;right:10px!important;top:50%!important;bottom:auto!important;width:88px!important;height:88px!important;min-height:88px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important;z-index:2147483000!important}
+                #ldv-world-launcher .ldvw-globe-wrap{width:88px!important;height:88px!important;flex:0 0 88px!important}
+                #ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:52px!important;height:52px!important}
+                @media(max-width:360px){.site-header{gap:2px!important;padding-left:5px!important;padding-right:5px!important}.site-header .brand{flex-basis:74px!important;max-width:74px!important}.site-header nav a{font-size:5px!important;letter-spacing:-.25px!important}#ldv-world-launcher{right:7px!important;width:80px!important;height:80px!important;min-height:80px!important}.site-header .brand img{width:18px!important;height:18px!important;flex-basis:18px!important}#ldv-world-launcher .ldvw-globe-wrap{width:80px!important;height:80px!important;flex-basis:80px!important}#ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:46px!important;height:46px!important}}
+                .site-header{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:10px 12px!important;overflow:visible!important}
+                .site-header .brand{display:flex!important;flex:1 0 100%!important;max-width:none!important;min-width:0!important;gap:8px!important;overflow:visible!important}
+                .site-header .brand img{width:28px!important;height:28px!important;flex:0 0 28px!important}
+                .site-header .brand span{display:grid!important;overflow:visible!important}
+                .site-header .brand strong{font-size:14px!important;line-height:1.2!important;letter-spacing:.1em!important}
+                .site-header .brand small{display:block!important;font-size:7px!important;line-height:1.2!important;letter-spacing:.08em!important;margin-top:3px!important}
+                .site-header nav{display:flex!important;flex:1 0 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;align-items:center!important;gap:5px 12px!important;width:100%!important;overflow:visible!important;padding:3px 0 5px!important}
+                .site-header nav a{display:inline-flex!important;flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;min-height:0!important;padding:5px 1px!important;font:650 9px/1.25 system-ui,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
+                .market-preview-head .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}
+                .market-preview-head h2{font-size:16px!important;line-height:1.2!important;font-weight:750!important;margin:4px 0!important}
+                .market-preview-head p:not(.eyebrow){font-size:6px!important;line-height:1.2!important;margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}
+                .market-preview-head .market-cta{font-size:6px!important;line-height:1.2!important;padding:5px 7px!important}
+                .market-preview-chart .market-cta{display:inline-flex!important;align-self:flex-end!important;justify-content:center!important;margin:0 0 6px auto!important;padding:6px 9px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;order:-1!important}
+                .market-preview-info .market-live,.market-preview-info .market-asset strong,.market-preview-info .market-asset small,.market-preview-info .market-price,.market-preview-info .market-change,.market-preview-info .market-updated,.market-preview-chart .chart-label,.market-preview-chart .chart-foot,.market-preview-note{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}
+                .market-preview-chart svg text{font-size:6px!important}
+                .market-preview-info .market-coin-mark{font-size:14px!important}
+                #home{padding-top:0!important;margin-top:0!important}#home>.hero{padding-top:4px!important;padding-bottom:6px!important;margin-top:-8px!important}.market-preview{padding-top:0!important;padding-bottom:5px!important}.market-preview-head{margin-bottom:5px!important;gap:5px!important}.section{padding-top:8px!important;padding-bottom:16px!important}.section-heading{margin-bottom:9px!important}.principles{padding-top:12px!important;padding-bottom:14px!important}footer{margin-top:0!important;padding-top:12px!important;padding-bottom:12px!important}#home{padding-top:2em!important;margin-top:0!important}.section{margin-top:2em!important}main>section+section{margin-top:2em!important}
+                .principles{margin-top:1em!important}
+                .hero-actions{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:100%!important;overflow:visible!important;white-space:nowrap!important}
+                .hero-actions a.button{display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:auto!important;max-width:none!important;padding:6px 5px!important;font-size:7px!important;line-height:1.15!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+                .parent-note{display:block!important;width:100%!important;max-width:100%!important;margin-top:8px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;letter-spacing:-.15px!important}
+                .hero .intro{font-size:11px!important;line-height:1.35!important}
+                .hero h1 span{font-size:18px!important;line-height:1.2!important;white-space:nowrap!important}
+                #explore{width:100vw!important;max-width:none!important;box-sizing:border-box!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;padding-left:12px!important;padding-right:12px!important}
+                #explore>.section-heading{padding-left:2px!important;padding-right:2px!important}
+                #explore>.grid{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;box-sizing:border-box!important}
+                .feature{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;min-width:0!important;min-height:0!important;width:100%!important;padding:12px!important;border-radius:13px!important;box-sizing:border-box!important;background:rgba(110,151,158,.075)!important;border:1px solid rgba(151,190,195,.14)!important;box-shadow:none!important}
+                .feature .number{display:block!important;align-self:flex-start!important;margin:0 0 1px!important;padding:2px 5px!important;border-radius:5px!important;background:rgba(151,190,195,.09)!important;color:#9fb8bc!important;font-size:8px!important;line-height:1.2!important}
+                .feature h3,.feature p,.feature .module-link{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+                .feature h3{font-size:12px!important;line-height:1.25!important;margin:0!important;letter-spacing:-.15px!important;color:#e5eff0!important}
+                .feature p{font-size:9px!important;line-height:1.35!important;margin:0!important;color:#b9c9cc!important}
+                .feature .module-link{font-size:8px!important;line-height:1.25!important;margin-top:2px!important;white-space:normal!important;color:#8fcac7!important}
+                .market-preview-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important;padding:13px!important;border-radius:14px!important}
+                .market-asset{gap:7px!important;margin:10px 0 8px!important}
+                .market-coin-mark{width:30px!important;height:30px!important;font-size:18px!important}
+                .market-asset strong{font-size:13px!important}.market-asset small{font-size:10px!important}
+                .market-price{font-size:clamp(14px,4vw,19px)!important;overflow-wrap:anywhere!important}
+                .market-change{font-size:11px!important}.market-updated{font-size:9px!important}
+                .market-preview-chart svg{height:105px!important}
+                .chart-label,.chart-foot{font-size:8px!important;letter-spacing:0!important}
+                .market-preview-note{font-size:9px!important;line-height:1.35!important}
+                .hero-actions{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:calc(100% + 100px)!important;max-width:none!important;margin-right:-100px!important;overflow:visible!important}
+                .hero-actions a.button{flex:0 0 auto!important;padding:7px 5px!important;min-height:0!important;font-size:8px!important;line-height:1.15!important;border-radius:6px!important;white-space:nowrap!important}
+                .hero .parent-note{display:block!important;width:calc(100% + 100px)!important;max-width:none!important;margin-top:13px!important;font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
+                .hero .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important;margin-bottom:2px!important}
+              ` });
+              await page.waitForTimeout(900);
+              // Mirror MainActivity: place the full-market action above the chart, aligned right.
+              await page.evaluate(() => { const cta=document.querySelector('.market-preview-head .market-cta'); const chart=document.querySelector('.market-preview-chart'); if(cta&&chart&&cta.parentNode!==chart) chart.insertBefore(cta,chart.firstChild); });
+              // Re-apply the APK-specific market typography after remote/shared styles finish loading.
+              await page.addStyleTag({ content: `
+                .market-preview .market-preview-head .eyebrow,
+                .market-preview .market-preview-head p:not(.eyebrow),
+                .market-preview .market-preview-head .market-cta,
+                .market-preview .market-preview-info .market-live,
+                .market-preview .market-preview-info .market-asset strong,
+                .market-preview .market-preview-info .market-asset small,
+                .market-preview .market-preview-info .market-price,
+                .market-preview .market-preview-info .market-change,
+                .market-preview .market-preview-info .market-updated,
+                .market-preview .market-preview-chart .chart-label,
+                .market-preview .market-preview-chart .chart-foot,
+                .market-preview .market-preview-note {font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}
+                .market-preview .market-preview-head .eyebrow{line-height:1.1!important;letter-spacing:.05em!important}
+                .market-preview .market-preview-head h2{font-size:16px!important;line-height:1.2!important;font-weight:750!important;margin:4px 0!important}
+                .market-preview .market-preview-head p:not(.eyebrow){margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}
+                .market-preview .market-preview-head .market-cta{padding:5px 7px!important}
+                .market-preview .market-preview-chart svg text{font-size:6px!important}
+                .market-preview .market-preview-info .market-coin-mark{font-size:14px!important}
+                #explore>.section-heading>.eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}
+                #explore>.section-heading>p:last-child{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;margin-top:3px!important}
+                .market-preview{padding-top:0!important;padding-bottom:20px!important;margin-bottom:0!important}
+                .market-preview-head{margin-bottom:14px!important;gap:10px!important}
+                .market-preview-head h2{margin:8px 0!important}
+                .market-preview-head p:not(.eyebrow){margin-top:5px!important;margin-bottom:0!important}
+                .market-preview-card{margin-top:10px!important;gap:14px!important;padding:16px!important}
+                .market-preview-info .market-live{display:block!important;margin-bottom:10px!important}
+                .market-preview-info .market-asset{margin:14px 0!important}
+                .market-preview-info .market-updated{display:block!important;margin-top:8px!important}
+                .section{padding-top:16px!important;padding-bottom:22px!important}
+                .section-heading{margin-bottom:14px!important}
+                .principles{padding-top:18px!important;padding-bottom:22px!important}
+                footer{margin-top:14px!important;padding-top:16px!important;padding-bottom:16px!important}
+.site-header{gap:2px!important;padding:3px 8px 4px!important;margin:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}.site-header::before,.site-header::after{display:none!important;background:transparent!important;border:0!important;box-shadow:none!important}.site-header .brand{gap:5px!important;margin:0!important;padding:0!important}.site-header .brand img{width:22px!important;height:22px!important;flex-basis:22px!important}.site-header .brand span{display:grid!important;gap:0!important;margin:0!important;padding:0!important;line-height:1!important}.site-header .brand strong{font-size:11px!important;line-height:1.05!important;letter-spacing:.04em!important;margin:0!important;padding:0!important}.site-header .brand small{display:block!important;font-size:5.5px!important;line-height:1.05!important;letter-spacing:.04em!important;margin:1px 0 0!important;padding:0!important}.site-header nav{gap:2px 8px!important;margin:0!important;padding:0!important;align-content:flex-start!important}.site-header nav a{font-size:7px!important;line-height:1.05!important;padding:2px 0!important;margin:0!important;letter-spacing:0!important}
+                #home{padding-top:36px!important;margin-top:0!important}#home>.hero{padding-top:4px!important;margin-top:0!important}
+              ` });
+              await page.waitForTimeout(250);
               const metrics = await page.evaluate(() => {
                 const launcher = document.querySelector('#ldv-world-launcher');
                 const nav = document.querySelector('header nav, nav');
@@ -83,7 +201,11 @@ jobs:
                   launcherWidth: a ? Math.round(a.width) : null,
                   launcherHeight: a ? Math.round(a.height) : null,
                   globalLauncher: !!launcher?.classList.contains('ldvw-global-launcher'),
-                  launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
+                  launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top),
+                  headerDisplay: document.querySelector('.site-header') ? getComputedStyle(document.querySelector('.site-header')).display : null,
+                  navFlexDirection: nav ? getComputedStyle(nav).flexDirection : null,
+                  navVisibleItems: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').length : 0,
+                  navSingleRow: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').every(x => Math.abs(x.getBoundingClientRect().top - nav.getBoundingClientRect().top) < 3) : false
                 };
               });
               const safeName = path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
