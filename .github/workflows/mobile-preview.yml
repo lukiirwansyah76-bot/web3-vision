@@ -83,7 +83,13 @@ jobs:
                 .hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:3px!important;margin-bottom:4px!important;max-width:100%!important}
                 .hero-actions{margin-top:3px!important;margin-bottom:0!important}
                 .hero .parent-note{margin-top:4px!important}
-                .market-preview{margin-top:24px!important}
+                .market-preview-head{margin-bottom:12px!important;gap:9px!important}
+                .market-preview-head h2{margin:8px 0!important}
+                .market-preview-head p:not(.eyebrow){margin-top:4px!important}
+                .market-preview-card{margin-top:8px!important;gap:14px!important;padding:16px!important}
+                .market-preview-info .market-live{display:block!important;margin-bottom:8px!important}
+                .market-preview-info .market-asset{margin:12px 0!important}
+                .market-preview-info .market-updated{display:block!important;margin-top:6px!important}
                 .hero h1 span{display:inline-block!important;white-space:nowrap!important;font-size:13px!important;line-height:1.2!important}
                 .hero-actions{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:8px!important;max-width:100%!important}
                 .hero-actions a.button{display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
