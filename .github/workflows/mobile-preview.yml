@@ -69,6 +69,22 @@ jobs:
                 return route.fulfill({ status: 200, contentType, body: fs.readFileSync(localFile) });
               });
               const response = await page.goto('http://127.0.0.1:4173/' + path, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => null);
+              // Mirror the CSS injected by Android MainActivity so this preview tests the APK layout, not the plain website.
+              await page.addStyleTag({ content: `
+                .site-header{position:static!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px 7px!important;margin:0!important;overflow:hidden!important}
+                .site-header .brand{display:flex!important;flex:0 0 80px!important;align-items:center!important;gap:3px!important;min-width:0!important;max-width:80px!important;overflow:hidden!important}
+                .site-header .brand img{width:20px!important;height:20px!important;flex:0 0 20px!important}
+                .site-header .brand span,.site-header .brand strong{display:block!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;font-size:8px!important;line-height:1.15!important;letter-spacing:0!important}
+                .site-header .brand small{display:none!important}
+                .site-header nav{display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:0!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+                .site-header nav a{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#d5e1e4!important;font:600 5.5px/1.1 system-ui,sans-serif!important;letter-spacing:-.2px!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important}
+                .site-header nav a[lang='en']{display:none!important}
+                #web3-app-bottom-nav{display:none!important}
+                #ldv-world-launcher{position:fixed!important;left:auto!important;right:10px!important;top:50%!important;bottom:auto!important;width:88px!important;height:88px!important;min-height:88px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important;z-index:2147483000!important}
+                #ldv-world-launcher .ldvw-globe-wrap{width:88px!important;height:88px!important;flex:0 0 88px!important}
+                #ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:52px!important;height:52px!important}
+                @media(max-width:360px){.site-header{gap:2px!important;padding-left:5px!important;padding-right:5px!important}.site-header .brand{flex-basis:74px!important;max-width:74px!important}.site-header nav a{font-size:5px!important;letter-spacing:-.25px!important}#ldv-world-launcher{right:7px!important;width:80px!important;height:80px!important;min-height:80px!important}.site-header .brand img{width:18px!important;height:18px!important;flex-basis:18px!important}#ldv-world-launcher .ldvw-globe-wrap{width:80px!important;height:80px!important;flex-basis:80px!important}#ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:46px!important;height:46px!important}}
+              ` });
               await page.waitForTimeout(700);
               const metrics = await page.evaluate(() => {
                 const launcher = document.querySelector('#ldv-world-launcher');
@@ -83,7 +99,7 @@ jobs:
                   launcherWidth: a ? Math.round(a.width) : null,
                   launcherHeight: a ? Math.round(a.height) : null,
                   globalLauncher: !!launcher?.classList.contains('ldvw-global-launcher'),
-                  launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
+                  launcherOverlapsNavigation: !!(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top),\n                  headerDisplay: getComputedStyle(document.querySelector('.site-header')).display,\n                  navFlexDirection: nav ? getComputedStyle(nav).flexDirection : null,\n                  navVisibleItems: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').length : 0,\n                  navSingleRow: nav ? [...nav.querySelectorAll('a')].filter(x => getComputedStyle(x).display !== 'none').every(x => Math.abs(x.getBoundingClientRect().top - nav.getBoundingClientRect().top) < 3) : false
                 };
               });
               const safeName = path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
