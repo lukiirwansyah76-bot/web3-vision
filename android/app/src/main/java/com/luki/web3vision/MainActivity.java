@@ -164,6 +164,10 @@ public class MainActivity extends Activity {
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                // Hide every navigation/reload until the Android layout CSS has been applied.
+                view.setVisibility(android.view.View.INVISIBLE);
+            }
             @Override public void onPageFinished(WebView view, String url) {
                 applyAndroidLayout(view, () -> view.setVisibility(android.view.View.VISIBLE));
                 refreshLayout.setRefreshing(false);
