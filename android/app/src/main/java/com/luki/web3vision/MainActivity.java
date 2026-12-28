@@ -57,6 +57,8 @@ public class MainActivity extends Activity {
             ".market-preview-head p:not(.eyebrow){font-size:6px!important;line-height:1.2!important;margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}" +
             ".market-preview-head .market-cta{font-size:6px!important;line-height:1.2!important;padding:5px 7px!important}" +
             ".market-preview-chart .market-cta{display:inline-flex!important;align-self:flex-end!important;justify-content:center!important;margin:0 0 6px auto!important;padding:6px 9px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;order:-1!important}" +
+            "#explore>.section-heading>.eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}" +
+            "#explore>.section-heading>p:last-child{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;margin-top:3px!important}" +
             ".market-preview-info .market-live,.market-preview-info .market-asset strong,.market-preview-info .market-asset small,.market-preview-info .market-price,.market-preview-info .market-change,.market-preview-info .market-updated,.market-preview-chart .chart-label,.market-preview-chart .chart-foot,.market-preview-note{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}" +
             ".market-preview-chart svg text{font-size:6px!important}" +
             ".market-preview-info .market-coin-mark{font-size:14px!important}" +
