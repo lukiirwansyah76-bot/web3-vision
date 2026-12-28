@@ -182,7 +182,7 @@ public class MainActivity extends Activity {
             @Override public void onReceivedError(WebView view, android.webkit.WebResourceRequest request, android.webkit.WebResourceError error) {
                 if (request.isForMainFrame()) {
                     refreshLayout.setRefreshing(false);
-                    view.setVisibility(android.view.View.VISIBLE);
+                    // Keep the WebView hidden on load failure; never expose unformatted webpage text.
                 }
             }
         });
