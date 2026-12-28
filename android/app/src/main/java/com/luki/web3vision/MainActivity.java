@@ -75,6 +75,7 @@ public class MainActivity extends Activity {
             ".market-preview-chart svg{height:105px!important}" +
             ".chart-label,.chart-foot{font-size:8px!important;letter-spacing:0!important}" +
             ".market-preview-note{font-size:9px!important;line-height:1.35!important}" +
+            ".hero{padding-top:26px!important;padding-bottom:18px!important}.market-preview{padding-top:0!important;padding-bottom:16px!important}.market-preview-head{margin-bottom:10px!important;gap:8px!important}.section{padding-top:18px!important;padding-bottom:28px!important}.section-heading{margin-bottom:16px!important}.principles{padding-top:22px!important;padding-bottom:26px!important}footer{margin-top:0!important;padding-top:18px!important;padding-bottom:18px!important}" +
             "@media(max-width:340px){.grid{gap:7px!important}.feature{padding:10px!important}.feature p{font-size:10px!important}.module-link{font-size:9px!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
