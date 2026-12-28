@@ -21,7 +21,7 @@ public class MainActivity extends Activity {
     private SwipeRefreshLayout refreshLayout;
     private static final String HOME_URL = "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
-    private void applyAndroidLayout(WebView view) {
+    private void applyAndroidLayout(WebView view, Runnable onApplied) {
         String css =
             "html,body{width:100%;max-width:100%;overflow-x:hidden!important}" +
             ".hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:10px!important;max-width:100%!important}" +
@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
             "function pageType(){var p=location.pathname.replace(/\\/$/,''),h=location.hash;var home=p==='/web3-vision'&&(h===''||h==='#home');document.body.classList.toggle('web3-android-detail-page',!home);}" +
             "pageType();window.addEventListener('hashchange',pageType);window.addEventListener('popstate',pageType);" +
             "})();";
-        view.evaluateJavascript(js, null);
+        view.evaluateJavascript(js, value -> { if (onApplied != null) onApplied.run(); });
     }
 
     @Override public void onCreate(Bundle state) {
@@ -144,6 +144,8 @@ public class MainActivity extends Activity {
         refreshLayout.setColorSchemeColors(Color.rgb(0,190,170), Color.rgb(80,190,255));
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(24,39,43));
+        // Keep the unformatted webpage hidden until Android typography/layout CSS is applied.
+        webView.setVisibility(android.view.View.INVISIBLE);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -163,11 +165,14 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
-                applyAndroidLayout(view);
+                applyAndroidLayout(view, () -> view.setVisibility(android.view.View.VISIBLE));
                 refreshLayout.setRefreshing(false);
             }
             @Override public void onReceivedError(WebView view, android.webkit.WebResourceRequest request, android.webkit.WebResourceError error) {
-                if (request.isForMainFrame()) refreshLayout.setRefreshing(false);
+                if (request.isForMainFrame()) {
+                    refreshLayout.setRefreshing(false);
+                    view.setVisibility(android.view.View.VISIBLE);
+                }
             }
         });
         webView.setWebChromeClient(new WebChromeClient());
