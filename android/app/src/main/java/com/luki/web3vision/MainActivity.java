@@ -117,8 +117,8 @@ public class MainActivity extends Activity {
             "#home{padding-top:2em!important;margin-top:0!important}#home>.hero{padding-top:4px!important;margin-top:0!important}.section{margin-top:2em!important}main>section+section{margin-top:2em!important}" +
             ".principles{margin-top:1em!important}" +
             "#explore{margin-top:1em!important}" +
-            "#explore .feature h3{font-size:12px!important;line-height:1.25!important}#explore .feature p{font-size:7px!important;line-height:1.3!important}#explore .feature .module-link{font-size:7px!important;line-height:1.2!important}" +
-            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:12px!important}#explore .feature p{font-size:7px!important}#explore .feature .module-link{font-size:7px!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
+            "#explore .feature h3{font-size:8px!important;line-height:1.25!important}#explore .feature p{font-size:6px!important;line-height:1.3!important}#explore .feature .module-link{font-size:6px!important;line-height:1.2!important}" +
+            "@media(max-width:340px){#explore .grid{gap:7px!important}#explore .feature{padding:10px!important}#explore .feature h3{font-size:8px!important}#explore .feature p{font-size:6px!important}#explore .feature .module-link{font-size:6px!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
             "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
