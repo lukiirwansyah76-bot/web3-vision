@@ -2,7 +2,7 @@ name: Mobile layout preview
 
 on:
   push:
-    branches: [responsive-mobile-fix]
+    branches: [responsive-mobile-fix, fix/android-globe-centered]
   pull_request:
     branches: [main]
   workflow_dispatch:
