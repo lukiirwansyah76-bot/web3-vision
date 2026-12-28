@@ -101,3 +101,5 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+
+// Android-only layout adjustments are injected into the WebView; website source remains untouched.
