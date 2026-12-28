@@ -3,12 +3,7 @@ package com.luki.web3vision;
 import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
-import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -20,30 +15,31 @@ public class MainActivity extends Activity {
     private SwipeRefreshLayout refreshLayout;
     private static final String HOME_URL = "https://lukiirwansyah76-bot.github.io/web3-vision/?app=android";
 
-    private int dp(float value) {
-        return (int)(value * getResources().getDisplayMetrics().density + 0.5f);
-    }
-
     private void applyAndroidLayout(WebView view) {
         String css =
-            ".site-header{position:static!important;top:auto!important;z-index:auto!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
+            "html,body{width:100%;max-width:100%;overflow-x:hidden!important}" +
+            ".site-header{position:static!important;top:auto!important;z-index:2!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:8px 7px!important;margin:0!important;overflow:hidden!important;background:rgba(12,28,33,.97)!important;backdrop-filter:blur(14px)!important}" +
+            ".site-header .brand{display:flex!important;flex:0 0 80px!important;align-items:center!important;gap:3px!important;min-width:0!important;max-width:80px!important;overflow:hidden!important;text-decoration:none!important}" +
+            ".site-header .brand img{width:20px!important;height:20px!important;flex:0 0 20px!important}" +
+            ".site-header .brand span{display:block!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important}" +
+            ".site-header .brand strong{display:block!important;font-size:8px!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important}" +
+            ".site-header .brand small{display:none!important}" +
+            ".site-header nav{display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:0!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}" +
+            ".site-header nav a{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#d5e1e4!important;font:600 5.5px/1.1 system-ui,sans-serif!important;letter-spacing:-.2px!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important}" +
+            ".site-header nav a[lang='en']{display:none!important}" +
+            ".site-header nav a:hover,.site-header nav a:focus-visible{background:transparent!important;border:0!important;color:#fff!important}" +
+            "#web3-app-bottom-nav{display:none!important}" +
+            "#ldv-world-launcher{position:fixed!important;left:auto!important;right:10px!important;top:50%!important;bottom:auto!important;width:88px!important;height:88px!important;min-height:88px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important;z-index:2147483000!important}" +
+            "#ldv-world-launcher .ldvw-globe-wrap{width:88px!important;height:88px!important;flex:0 0 88px!important}" +
+            "#ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:52px!important;height:52px!important}" +
             "body{padding-bottom:0!important}" +
-            "#web3-app-bottom-nav{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;z-index:auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(12,27,32,.98)!important;border-top:1px solid #557078!important;box-shadow:none!important}" +
-            "#web3-app-bottom-nav a,#web3-app-bottom-nav button{min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#a9bec2!important;text-decoration:none!important;font:600 10px/1.15 system-ui,sans-serif!important}" +
-            "#web3-app-bottom-nav .nav-icon{font:22px/1 system-ui,sans-serif!important}" +
-            "#web3-app-bottom-nav a.active,#web3-app-bottom-nav button.active{background:#263f43!important;color:#f1d18d!important}" +
-
-            "#ldv-world-launcher{position:fixed!important;z-index:2147483000!important}" +
-            "#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}" +
-            "" +
-            "@media(max-width:700px){.site-header nav{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important}.site-header nav a{min-width:0!important;min-height:28px!important;height:28px!important;font-size:6px!important;line-height:1.1!important;text-align:center!important;justify-content:center!important;overflow-wrap:anywhere!important;padding:3px 1px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#home #explore .feature{padding:15px!important}}";
-        String js = "(function(){var id='web3-android-layout',s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}s.textContent=" +
-            org.json.JSONObject.quote(css) + ";" +
-            "var n=document.getElementById('web3-app-bottom-nav');if(!n){n=document.createElement('nav');n.id='web3-app-bottom-nav';n.setAttribute('aria-label','Navigasi aplikasi');" +
-            "n.innerHTML=`<a href='index.html#home' data-k='home'><span class='nav-icon'>⌂</span><span>Home</span></a><a href='index.html#explore' data-k='explore'><span class='nav-icon'>◇</span><span>Explore</span></a><a href='index.html#learn' data-k='learn'><span class='nav-icon'>▤</span><span>Learn</span></a><a href='web3-tools.html' data-k='tools'><span class='nav-icon'>⚒</span><span>Tools</span></a><button type='button' data-k='world'><span class='nav-icon'>◎</span><span>World</span></button>`;document.body.appendChild(n);}" +
-            "n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.querySelectorAll('a,button').forEach(function(x){x.classList.remove('active')});a.classList.add('active')})});" +
-            "var w=n.querySelector('[data-k=world]');if(w)w.addEventListener('click',function(){var g=document.getElementById('ldv-world-launcher');if(g)g.click();w.classList.add('active')});" +
-            "var k=location.pathname.indexOf('web3-tools.html')>-1?'tools':(location.hash==='#explore'?'explore':(location.hash==='#learn'?'learn':'home'));var a=n.querySelector('[data-k='+k+']');if(a)a.classList.add('active');})();";
+            "@media(max-width:360px){.site-header{gap:2px!important;padding-left:5px!important;padding-right:5px!important}.site-header .brand{flex-basis:74px!important;max-width:74px!important}.site-header nav a{font-size:5px!important;letter-spacing:-.25px!important}#ldv-world-launcher{right:7px!important;width:80px!important;height:80px!important;min-height:80px!important}.site-header .brand img{width:18px!important;height:18px!important;flex-basis:18px!important}#ldv-world-launcher .ldvw-globe-wrap{width:80px!important;height:80px!important;flex-basis:80px!important}#ldv-world-launcher .ldvw-globe-wrap>.ldvw-orb{width:46px!important;height:46px!important}}";
+        String js =
+            "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
+            "if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}" +
+            "s.textContent=" + org.json.JSONObject.quote(css) + ";" +
+            "var old=document.getElementById('web3-app-bottom-nav');if(old)old.remove();" +
+            "})();";
         view.evaluateJavascript(js, null);
     }
 
@@ -51,25 +47,6 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(24,39,43));
         getWindow().setNavigationBarColor(Color.rgb(24,39,43));
-
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(24,39,43));
-
-        LinearLayout toolbar = new LinearLayout(this);
-        toolbar.setOrientation(LinearLayout.HORIZONTAL);
-        toolbar.setGravity(Gravity.CENTER_VERTICAL);
-        toolbar.setPadding(dp(8), dp(5), dp(8), dp(5));
-        toolbar.setBackgroundColor(Color.rgb(18,34,39));
-
-        TextView brand = new TextView(this);
-        brand.setText("WEB3 VISION");
-        brand.setTextColor(Color.rgb(238,211,157));
-        brand.setTextSize(13);
-        brand.setTypeface(null, android.graphics.Typeface.BOLD);
-        toolbar.addView(brand, new LinearLayout.LayoutParams(0, dp(42), 1));
-
-        root.addView(toolbar, new LinearLayout.LayoutParams(-1, dp(52)));
 
         refreshLayout = new SwipeRefreshLayout(this);
         refreshLayout.setColorSchemeColors(Color.rgb(0,190,170), Color.rgb(80,190,255));
@@ -105,8 +82,7 @@ public class MainActivity extends Activity {
         refreshLayout.addView(webView, new ViewGroup.LayoutParams(-1,-1));
         refreshLayout.setOnRefreshListener(() -> webView.reload());
         refreshLayout.setOnChildScrollUpCallback((parent, child) -> webView.getScrollY() > 0);
-        root.addView(refreshLayout, new LinearLayout.LayoutParams(-1,0,1));
-        setContentView(root);
+        setContentView(refreshLayout);
 
         if (state == null) webView.loadUrl(HOME_URL);
         else webView.restoreState(state);
