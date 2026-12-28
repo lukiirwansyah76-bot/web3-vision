@@ -152,6 +152,8 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(24,39,43));
 
         refreshLayout = new SwipeRefreshLayout(this);
+        // Match the hidden WebView's startup surface to the finished page to avoid a launch-color flash.
+        refreshLayout.setBackgroundColor(Color.rgb(24,39,43));
         refreshLayout.setColorSchemeColors(Color.rgb(0,190,170), Color.rgb(80,190,255));
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(24,39,43));
