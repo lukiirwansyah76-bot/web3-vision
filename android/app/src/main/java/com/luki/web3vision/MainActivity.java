@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
             ".market-preview-chart svg{height:105px!important}" +
             ".chart-label,.chart-foot{font-size:8px!important;letter-spacing:0!important}" +
             ".market-preview-note{font-size:9px!important;line-height:1.35!important}" +
-            "#home>.hero{padding-top:8px!important;padding-bottom:8px!important;margin-top:0!important}.market-preview{padding-top:0!important;padding-bottom:8px!important}.market-preview-head{margin-bottom:7px!important;gap:6px!important}.section{padding-top:10px!important;padding-bottom:20px!important}.section-heading{margin-bottom:12px!important}.principles{padding-top:16px!important;padding-bottom:18px!important}footer{margin-top:0!important;padding-top:14px!important;padding-bottom:14px!important}" +
+            "#home{padding-top:0!important;margin-top:0!important}#home>.hero{padding-top:4px!important;padding-bottom:6px!important;margin-top:-42px!important}.market-preview{padding-top:0!important;padding-bottom:5px!important}.market-preview-head{margin-bottom:5px!important;gap:5px!important}.section{padding-top:8px!important;padding-bottom:16px!important}.section-heading{margin-bottom:9px!important}.principles{padding-top:12px!important;padding-bottom:14px!important}footer{margin-top:0!important;padding-top:12px!important;padding-bottom:12px!important}" +
             "@media(max-width:340px){.grid{gap:7px!important}.feature{padding:10px!important}.feature p{font-size:10px!important}.module-link{font-size:9px!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
