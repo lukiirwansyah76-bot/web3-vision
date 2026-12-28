@@ -83,6 +83,7 @@ jobs:
                 .hero .intro{font-size:11px!important;line-height:1.35!important;margin-top:3px!important;margin-bottom:4px!important;max-width:100%!important}
                 .hero-actions{margin-top:3px!important;margin-bottom:0!important}
                 .hero .parent-note{margin-top:4px!important}
+                .market-preview{margin-top:24px!important}
                 .hero h1 span{display:inline-block!important;white-space:nowrap!important;font-size:13px!important;line-height:1.2!important}
                 .hero-actions{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:8px!important;max-width:100%!important}
                 .hero-actions a.button{display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
