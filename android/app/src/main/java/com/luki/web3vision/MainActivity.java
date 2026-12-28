@@ -52,6 +52,13 @@ public class MainActivity extends Activity {
             ".hero-actions{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:100%!important;overflow:visible!important;white-space:nowrap!important}" +
             ".hero-actions a.button{display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:auto!important;max-width:none!important;padding:6px 5px!important;font-size:7px!important;line-height:1.15!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}" +
             ".parent-note{display:block!important;width:100%!important;max-width:100%!important;margin-top:8px!important;font-size:7px!important;line-height:1.2!important;white-space:nowrap!important;letter-spacing:-.15px!important}" +
+            ".market-preview-head .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}" +
+            ".market-preview-head h2{font-size:6px!important;line-height:1.15!important;margin:3px 0!important}" +
+            ".market-preview-head p:not(.eyebrow){font-size:6px!important;line-height:1.2!important;margin:0!important;max-width:none!important;white-space:nowrap!important;letter-spacing:-.15px!important}" +
+            ".market-preview-head .market-cta{font-size:6px!important;line-height:1.2!important;padding:5px 7px!important}" +
+            ".market-preview-info .market-live,.market-preview-info .market-asset strong,.market-preview-info .market-asset small,.market-preview-info .market-price,.market-preview-info .market-change,.market-preview-info .market-updated,.market-preview-chart .chart-label,.market-preview-chart .chart-foot,.market-preview-note{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important}" +
+            ".market-preview-chart svg text{font-size:6px!important}" +
+            ".market-preview-info .market-coin-mark{font-size:14px!important}" +
             ".hero .intro{font-size:11px!important;line-height:1.35!important}" +
             ".hero h1 span{font-size:18px!important;line-height:1.2!important;white-space:nowrap!important}" +
             ".grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}" +
