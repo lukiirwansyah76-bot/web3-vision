@@ -171,6 +171,18 @@ jobs:
                 .market-preview .market-preview-info .market-coin-mark{font-size:14px!important}
                 #explore>.section-heading>.eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important}
                 #explore>.section-heading>p:last-child{font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;margin-top:3px!important}
+                .market-preview{padding-top:0!important;padding-bottom:20px!important;margin-bottom:0!important}
+                .market-preview-head{margin-bottom:14px!important;gap:10px!important}
+                .market-preview-head h2{margin:8px 0!important}
+                .market-preview-head p:not(.eyebrow){margin-top:5px!important;margin-bottom:0!important}
+                .market-preview-card{margin-top:10px!important;gap:14px!important;padding:16px!important}
+                .market-preview-info .market-live{display:block!important;margin-bottom:10px!important}
+                .market-preview-info .market-asset{margin:14px 0!important}
+                .market-preview-info .market-updated{display:block!important;margin-top:8px!important}
+                .section{padding-top:16px!important;padding-bottom:22px!important}
+                .section-heading{margin-bottom:14px!important}
+                .principles{padding-top:18px!important;padding-bottom:22px!important}
+                footer{margin-top:14px!important;padding-top:16px!important;padding-bottom:16px!important}
               ` });
               await page.waitForTimeout(250);
               const metrics = await page.evaluate(() => {
