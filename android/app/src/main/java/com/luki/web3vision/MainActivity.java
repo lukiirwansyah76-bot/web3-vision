@@ -101,6 +101,18 @@ public class MainActivity extends Activity {
             ".chart-label,.chart-foot{font-size:8px!important;letter-spacing:0!important}" +
             ".market-preview-note{font-size:9px!important;line-height:1.35!important}" +
             "#home{padding-top:0!important;margin-top:0!important}#home>.hero{padding-top:4px!important;padding-bottom:6px!important;margin-top:-8px!important}.market-preview{padding-top:0!important;padding-bottom:5px!important}.market-preview-head{margin-bottom:5px!important;gap:5px!important}.section{padding-top:8px!important;padding-bottom:16px!important}.section-heading{margin-bottom:9px!important}.principles{padding-top:12px!important;padding-bottom:14px!important}footer{margin-top:0!important;padding-top:12px!important;padding-bottom:12px!important}" +
+            ".market-preview{padding-top:0!important;padding-bottom:20px!important;margin-bottom:0!important}" +
+            ".market-preview-head{margin-bottom:14px!important;gap:10px!important}" +
+            ".market-preview-head h2{margin:8px 0!important}" +
+            ".market-preview-head p:not(.eyebrow){margin-top:5px!important;margin-bottom:0!important}" +
+            ".market-preview-card{margin-top:10px!important;gap:14px!important;padding:16px!important}" +
+            ".market-preview-info .market-live{display:block!important;margin-bottom:10px!important}" +
+            ".market-preview-info .market-asset{margin:14px 0!important}" +
+            ".market-preview-info .market-updated{display:block!important;margin-top:8px!important}" +
+            ".section{padding-top:16px!important;padding-bottom:22px!important}" +
+            ".section-heading{margin-bottom:14px!important}" +
+            ".principles{padding-top:18px!important;padding-bottom:22px!important}" +
+            "footer{margin-top:14px!important;padding-top:16px!important;padding-bottom:16px!important}" +
             "@media(max-width:340px){.grid{gap:7px!important}.feature{padding:10px!important}.feature p{font-size:10px!important}.module-link{font-size:9px!important}.market-preview-card{grid-template-columns:1fr!important}.market-preview-chart svg{height:115px!important}}";
         String js =
             "(function(){var id='web3-android-layout',s=document.getElementById(id);" +
