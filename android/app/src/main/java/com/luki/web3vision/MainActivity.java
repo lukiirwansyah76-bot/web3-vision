@@ -67,7 +67,16 @@ public class MainActivity extends Activity {
             "#web3-app-bottom-nav a,#web3-app-bottom-nav button{min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#a9bec2!important;text-decoration:none!important;font:600 10px/1.15 system-ui,sans-serif!important}" +
             "#web3-app-bottom-nav .nav-icon{font:22px/1 system-ui,sans-serif!important}" +
             "#web3-app-bottom-nav a.active,#web3-app-bottom-nav button.active{background:#263f43!important;color:#f1d18d!important}" +
-            "@media(min-width:700px){#web3-app-bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(680px,100%)!important;border:1px solid #557078!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}";
+
+            "@media(min-width:700px){#web3-app-bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(680px,100%)!important;border:1px solid #557078!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}" +
+            "#home>.hero{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;max-width:900px!important;margin:0 auto!important;padding:178px 0 48px!important;padding-right:0!important}" +
+            "#home>.hero>.ldvw-hero-launcher{position:absolute!important;left:50%!important;right:auto!important;top:10px!important;transform:translateX(-50%)!important;width:156px!important;height:156px!important;min-height:156px!important;margin:0!important;padding:0!important}" +
+            "#home>.hero>.ldvw-hero-launcher .ldvw-globe-wrap{width:156px!important;height:156px!important;flex:0 0 156px!important}" +
+            "#home>.hero>.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:92px!important;height:92px!important}" +
+            "#home>.hero>.eyebrow,#home>.hero>h1,#home>.hero>.intro,#home>.hero>.hero-actions,#home>.hero>.parent-note{width:100%!important;text-align:center!important}" +
+            "#home>.hero>.hero-actions{justify-content:center!important}" +
+            "#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}" +
+            "@media(max-width:700px){#home>.hero{padding:108px 0 48px!important;padding-right:0!important}#home>.hero>.ldvw-hero-launcher{top:6px!important;width:88px!important;height:88px!important;min-height:88px!important}#home>.hero>.ldvw-hero-launcher .ldvw-globe-wrap{width:88px!important;height:88px!important;flex:0 0 88px!important}#home>.hero>.ldvw-hero-launcher .ldvw-globe-wrap>.ldvw-orb{width:52px!important;height:52px!important}#home>.hero>.ldvw-hero-launcher .ldvw-orb-ring{font-size:5.7px!important;letter-spacing:.45px!important}#home #explore .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#home #explore .feature{padding:15px!important}};
         String js = "(function(){var id='web3-android-layout',s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;document.head.appendChild(s);}s.textContent=" +
             org.json.JSONObject.quote(css) + ";" +
             "var n=document.getElementById('web3-app-bottom-nav');if(!n){n=document.createElement('nav');n.id='web3-app-bottom-nav';n.setAttribute('aria-label','Navigasi aplikasi');" +
