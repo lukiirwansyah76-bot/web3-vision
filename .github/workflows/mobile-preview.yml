@@ -134,7 +134,7 @@ jobs:
                 .hero-actions{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:calc(100% + 100px)!important;max-width:none!important;margin-right:-100px!important;overflow:visible!important}
                 .hero-actions a.button{flex:0 0 auto!important;padding:7px 5px!important;min-height:0!important;font-size:8px!important;line-height:1.15!important;border-radius:6px!important;white-space:nowrap!important}
                 .hero .parent-note{display:block!important;width:calc(100% + 100px)!important;max-width:none!important;margin-top:13px!important;font-size:6px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
-                .hero .eyebrow{margin:0 0 5px!important}.hero h1{margin:0 0 8px!important}.hero .intro{margin:0 0 9px!important}.hero-actions{margin:0!important;gap:4px!important}.hero .parent-note{margin-top:5px!important}
+                .hero .eyebrow{font-size:6px!important;line-height:1.1!important;letter-spacing:.05em!important;margin:0 0 5px!important}.hero h1{margin:0 0 8px!important}.hero .intro{margin:0 0 9px!important}.hero-actions{margin:0!important;gap:4px!important}.hero .parent-note{margin-top:5px!important}
               ` });
               await page.waitForTimeout(900);
               // Mirror MainActivity: place the full-market action above the chart, aligned right.
