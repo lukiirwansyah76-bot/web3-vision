@@ -45,12 +45,12 @@ jobs:
           AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
           test -n "$AAPT"
           "$AAPT" dump badging "$APK" | tee /tmp/apk-badging.txt
-          grep -q "package: name='com.luki.web3vision' versionCode='22' versionName='1.0.22'" /tmp/apk-badging.txt
+          grep -q "package: name='com.luki.web3vision' versionCode='23' versionName='1.0.23'" /tmp/apk-badging.txt
 
       - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WEB3-VISION-Android-1.0.22
+          name: WEB3-VISION-Android-1.0.23
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

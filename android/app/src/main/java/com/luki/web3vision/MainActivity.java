@@ -23,7 +23,19 @@ public class MainActivity extends Activity {
             "z-index:auto!important;background:transparent!important;" +
             "backdrop-filter:none!important}" +
             "body{padding-bottom:0!important}" +
-            "#web3-app-bottom-nav{display:none!important}";
+            "#web3-app-bottom-nav{display:none!important}" +
+            "@media(max-width:900px){" +
+            "#home>.hero h1{font-size:clamp(1.65rem,7.2vw,2.15rem)!important;" +
+            "line-height:1.16!important;letter-spacing:-.025em!important}" +
+            ".hero .eyebrow,.eyebrow{font-size:11px!important;letter-spacing:.12em!important}" +
+            ".hero .intro{font-size:14px!important;line-height:1.65!important}" +
+            ".section-heading h2,.principles h2,.market-preview-head h2{" +
+            "font-size:clamp(1.3rem,5.4vw,1.7rem)!important;line-height:1.22!important}" +
+            ".feature h3{font-size:1.05rem!important;line-height:1.3!important}" +
+            ".feature p,.section-heading>p:last-child,.principles>p:last-child{" +
+            "font-size:14px!important;line-height:1.6!important}" +
+            ".site-header nav a{font-size:12px!important}" +
+            "}" ;
 
         String js =
             "(function(){" +
