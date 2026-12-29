@@ -1,30 +1,38 @@
 name: Build WEB3 VISION APK
+
 on:
   workflow_dispatch:
   push:
     paths:
       - 'android/**'
       - '.github/workflows/build-web3-apk.yml'
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Build standalone APK
         working-directory: android
         run: gradle --no-daemon assembleDebug
+
       - name: Verify APK structure and package identity
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
@@ -37,20 +45,12 @@ jobs:
           AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
           test -n "$AAPT"
           "$AAPT" dump badging "$APK" | tee /tmp/apk-badging.txt
-          grep -q "package: name='com.luki.web3vision'" /tmp/apk-badging.txt
+          grep -q "package: name='com.luki.web3vision' versionCode='22' versionName='1.0.22'" /tmp/apk-badging.txt
+
       - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WEB3-VISION-Android-APK
+          name: WEB3-VISION-Android-1.0.22
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish standalone APK download
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: web3-vision-android-v1.0.19
-          name: WEB3 VISION Android 1.0.19
-          body: "WEB3 VISION Android 1.0.19. Restored the website's native responsive mobile viewport; desktop viewport remains optional; adjustable text size retained. Package: com.luki.web3vision."
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-          overwrite_files: true
-          make_latest: true
